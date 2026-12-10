@@ -45,7 +45,7 @@
     "ko": [
       { "title": "자동 전투와 추가 공격", "text": "주인공이 알아서 달리고 베며 사냥합니다. 화면을 누르면 추가 공격, 피버 게이지가 차면 골드가 쏟아집니다." },
       { "title": "70장 1,050스테이지", "text": "들판에서 화산, 하늘섬, 마왕성, 수정 동굴, 해저, 별빛 평원을 지나 심연까지. 23개 테마마다 배경과 몬스터가 다릅니다." },
-      { "title": "80종이 넘는 몬스터", "text": "픽셀 몬스터와 얼음, 용암, 유령, 황금 등 색 변형 몬스터. 도감을 채우면 능력치가 오릅니다." },
+      { "title": "80종이 넘는 몬스터", "text": "픽셀 몬스터와 얼음, 용암, 유령, 금빛 등 색 변형 몬스터. 도감을 채우면 능력치가 오릅니다." },
       { "title": "스킬과 장비", "text": "불꽃, 번개, 얼음, 회오리, 보호막 등 11가지 스킬. 무기, 갑옷, 반지는 일반부터 전설까지 5등급." },
       { "title": "요정과 환생", "text": "함께 싸우는 동료 요정. 벽에 막히면 환생해 환생석으로 공격력, 체력, 골드를 영구히 올리세요." },
       { "title": "매일 할 거리", "text": "일일 임무와 업적, 황금 사냥터, 몬스터 무리 습격, 하늘을 날아가는 보물 상자." }
@@ -53,8 +53,8 @@
     "en": [
       { "title": "Auto battle with a punch", "text": "Your hero runs, slashes, and hunts automatically. Tap for extra strikes and fill the Fever gauge to rain down gold." },
       { "title": "70 chapters, 1,050 stages", "text": "From the meadows through volcanoes, sky isles, the Demon Castle, crystal caves, the deep sea, and starlight plains, down to the Abyss. 23 themes, each with its own scenery and monsters." },
-      { "title": "Over 80 monsters", "text": "Pixel monsters plus frost, lava, ghost, golden, and more variants. Fill the Monster Book to boost your stats." },
-      { "title": "Skills and gear", "text": "11 skills including Fire, Bolt, Ice, Wind, and Barrier. Weapons, armor, and rings in 5 grades from Common to Legendary." },
+      { "title": "Over 80 monsters", "text": "Pixel monsters plus frost, lava, ghost, gilded, and more variants. Fill the Monster Book to boost your stats." },
+      { "title": "Skills and gear", "text": "11 skills including Fire, Bolt, Ice, Whirlwind, and Barrier. Weapons, armor, and rings in 5 grades from Common to Legendary." },
       { "title": "Fairy and rebirth", "text": "A fairy companion fights by your side. Hit a wall? Rebirth for stones that permanently boost Attack, HP, and gold." },
       { "title": "Something every day", "text": "Daily missions and achievements, Golden Hunt, monster hordes, and treasure chests flying across the sky." }
     ]

@@ -4,8 +4,8 @@
     "en": "Secret Exorcist"
   },
   "description": {
-    "ko": "암행 퇴마사. 조선의 암행 퇴마사가 되어 요괴 소굴의 귀신 떼를 베어 내는 핵앤슬래시 액션 RPG. 마을 5곳, 던전 15곳, 무기 8종.",
-    "en": "Secret Exorcist. Slash through hordes of Korean ghosts and yokai as a secret royal exorcist. 5 villages, 15 dungeons and 8 weapons."
+    "ko": "암행 퇴마사. 조선의 암행 퇴마사가 되어 요괴 소굴의 귀신 떼를 베어 내는 핵앤슬래시 액션 RPG. 마을 10곳, 던전 30곳, 무기 10종.",
+    "en": "Secret Exorcist. Slash through hordes of Korean ghosts and yokai as a secret royal exorcist. 10 villages, 30 dungeons and 10 weapons."
   },
   "notice": {
     "ko": "",
@@ -16,26 +16,26 @@
     "en": "Slash through hordes of Korean ghosts and yokai as a secret royal exorcist."
   },
   "lead": {
-    "ko": "조선 팔도에 밤마다 귀신이 나타나 마을을 덮칩니다. 조정은 이 일을 백성들에게 알리지 않고, 은밀히 퇴마사들을 모아 암행 조직을 꾸렸습니다. 마패를 찬 암행 퇴마사가 되어 던전 깊은 곳의 요괴를 봉인합니다. 수십, 수백 마리의 요괴 떼를 무기 하나로 쓸어 내는 핵앤슬래시 액션 RPG입니다. 던전을 내려가며 쓰러뜨린 귀신의 혼으로 무기를 소환하고, 도력을 올리고, 층마다 기다리는 우두머리와 던전 보스를 쓰러뜨립니다.",
-    "en": "Night after night, ghosts rise across Joseon and fall upon its villages. The royal court keeps it hidden from the people and sends a secret order of exorcists instead. Take up the royal horse tablet of a secret exorcist and seal the evil deep below. Secret Exorcist is a hack-and-slash action RPG where one weapon carves through dozens, even hundreds, of monsters at once. Dive floor by floor, offer the souls of slain ghosts to summon new weapons, grow your power, and defeat the chieftain on every floor and the boss waiting at the bottom."
+    "ko": "조선 팔도에 밤마다 귀신이 나타나 마을을 덮칩니다. 조정은 이 일을 백성들에게 알리지 않고, 은밀히 퇴마사들을 모아 암행 조직을 꾸렸습니다. 마패를 찬 암행 퇴마사가 되어 던전 깊은 곳의 요괴를 봉인합니다. 수십, 수백 마리의 요괴 떼를 무기 하나로 쓸어 내는 핵앤슬래시 액션 RPG입니다. 던전을 내려가며 쓰러뜨린 귀신의 혼으로 무기를 소환하고, 도력을 올리고, 층마다 기다리는 우두머리와 던전 보스를 쓰러뜨립니다. 마지막에는 궁궐 깊은 곳에서 귀신을 풀어놓은 흑막과 맞섭니다.",
+    "en": "Night after night, ghosts rise across Joseon and fall upon its villages. The royal court keeps it hidden from the people and sends a secret order of exorcists instead. Take up the royal horse tablet of a secret exorcist and seal the evil deep below. Secret Exorcist is a hack-and-slash action RPG where one weapon carves through dozens, even hundreds, of monsters at once. Dive floor by floor, offer the souls of slain ghosts to summon new weapons, grow your power, and defeat the chieftain on every floor and the boss waiting at the bottom. At the end, face the mastermind who loosed the ghosts, deep inside the palace."
   },
   "features": {
     "ko": [
       {
         "title": "던전과 마을",
-        "text": "마을 5곳과 던전 15곳. 폐사찰 아래 요괴 소굴부터 저승 문까지, 던전마다 요괴와 지형이 다르고 층마다 우두머리, 마지막 층에는 던전 보스가 있습니다. 지도는 들어갈 때마다 새로 만들어집니다."
+        "text": "마을 10곳과 던전 30곳. 폐사찰 아래 요괴 소굴부터 관혼감 지하 제단까지, 던전마다 요괴와 지형이 다르고 층마다 우두머리, 마지막 층에는 던전 보스가 있습니다. 지도는 들어갈 때마다 새로 만들어집니다."
       },
       {
         "title": "요괴 보스",
-        "text": "구미호, 도깨비 대왕, 이무기, 저승 대차사 등 보스마다 고유 공격 패턴과 분노 단계가 있습니다."
+        "text": "구미호, 도깨비 대왕, 이무기, 저승 대차사부터 최종 보스 엄상월과 흑월귀왕까지, 보스마다 고유 공격 패턴과 분노 단계가 있습니다. 층마다 나오는 우두머리도 호위를 거느리고 돌진하며 분노합니다."
       },
       {
-        "title": "무기 8종",
-        "text": "환도, 사인검, 참마도, 월도, 당파창, 벽력 철퇴, 도깨비 방망이, 각궁. 무기마다 기본 공격 2종과 고유 스킬 2종이 있습니다."
+        "title": "무기 10종",
+        "text": "환도, 사인검, 참마도, 월도, 당파창, 벽력 철퇴, 도깨비 방망이, 부월, 쌍검, 각궁. 무기마다 기본 공격 2종과 고유 스킬 2종이 있습니다. 과충전 버튼을 누르면 8초 동안 광폭 상태가 되어 공격과 스킬이 빨라지고 받는 피해가 줄어듭니다."
       },
       {
         "title": "등급과 옵션",
-        "text": "일반부터 전설까지 5등급과 무작위 옵션이 있습니다. 전설 무기는 불꽃, 번개, 냉기, 흡수, 검기 중 고유 효과 하나를 가집니다."
+        "text": "일반부터 전설까지 5등급과 무작위 옵션이 있습니다. 전설 무기는 옵션 4개와 세 번째 스킬, 그리고 불꽃, 번개, 냉기, 흡수, 검기 중 고유 효과 하나를 가집니다."
       },
       {
         "title": "성장",
@@ -43,25 +43,25 @@
       },
       {
         "title": "마을과 조사",
-        "text": "마을 사람들에게 소문을 듣고 던전 입구를 조사해 봉인 퀘스트를 시작합니다. 상인에게 산삼을 사고, 무당에게 엽전을 내고 무기 옵션을 다시 뽑습니다."
+        "text": "마을 사람들에게 소문을 듣고 던전 입구를 조사해 봉인 퀘스트를 시작합니다. 상인에게 산삼을 사고, 무당에게 엽전을 내고 무기 옵션을 다시 뽑습니다. 스님에게 받은 귀환 부적을 던전에서 태우면 얻은 것을 그대로 지닌 채 마을로 돌아옵니다."
       }
     ],
     "en": [
       {
         "title": "Dungeons and villages",
-        "text": "5 villages and 15 dungeons, from the Yokai Den Beneath the Ruined Temple to the Gate of the Underworld. Each dungeon has its own monsters and terrain, a chieftain on every floor, and a boss on the last floor. A new map is generated every time you enter."
+        "text": "10 villages and 30 dungeons, from the Yokai Den Beneath the Ruined Temple to the Gwanhongam Underground Altar. Each dungeon has its own monsters and terrain, a chieftain on every floor, and a boss on the last floor. A new map is generated every time you enter."
       },
       {
         "title": "Folklore bosses",
-        "text": "The Gumiho, the Goblin King, the Imugi Serpent, the Grand Reaper and more, each with unique attacks and an enraged phase."
+        "text": "From the Gumiho, the Goblin King, the Imugi Serpent and the Grand Reaper to the final bosses Eom Sang-wol and the Black Moon Ghost King, each boss has unique attacks and an enraged phase. Floor chieftains bring escorts, charge, and fly into a rage too."
       },
       {
-        "title": "8 weapons",
-        "text": "Hwando Saber, Saingeom Star Sword, Chammado Greatblade, Moon Glaive, Dangpa Trident, Thunder Hammer, Dokkaebi Club and Horn Bow, each with 2 basic attacks and 2 unique skills."
+        "title": "10 weapons",
+        "text": "Hwando Saber, Saingeom Star Sword, Chammado Greatblade, Moon Glaive, Dangpa Trident, Thunder Hammer, Dokkaebi Club, Battle Axe, Twin Sabers and Horn Bow, each with 2 basic attacks and 2 unique skills. Press Overdrive to go berserk for 8 seconds, with faster attacks and skills and less damage taken."
       },
       {
         "title": "Rarities and options",
-        "text": "5 rarities from Common to Legendary with random options. Legendary weapons carry a special effect: fire, lightning, frost, life drain or blade waves."
+        "text": "5 rarities from Common to Legendary with random options. Legendary weapons have 4 options, a third skill, and a special effect: fire, lightning, frost, life drain or blade waves."
       },
       {
         "title": "Growth",
@@ -69,7 +69,7 @@
       },
       {
         "title": "Villages and investigation",
-        "text": "Hear rumors from villagers and investigate dungeon entrances to start seal quests. Buy wild ginseng from the merchant, and pay the shaman coins to reroll weapon options."
+        "text": "Hear rumors from villagers and investigate dungeon entrances to start seal quests. Buy wild ginseng from the merchant, and pay the shaman coins to reroll weapon options. Burn a Recall Talisman from the monk in a dungeon to return to the village with everything you found."
       }
     ]
   },

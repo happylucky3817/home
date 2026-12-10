@@ -1,9 +1,10 @@
 {
   "effective": "2026-10-11",
-  "updated": "2026-11-18",
+  "updated": "2026-12-10",
   "local_data": {
     "ko": [
-      "테마별 클리어한 스테이지",
+      "챕터별 클리어한 스테이지",
+      "광고를 보거나 광고 제거 구매로 연 챕터",
       "포인트(게임 안 재화)",
       "보상형 광고를 본 날짜, 그날 본 횟수, 마지막으로 본 시각",
       "광고 제거 상품 구매 여부",
@@ -13,7 +14,8 @@
       "개발자가 시험용으로 쓰는 운영자 설정(일반 사용자에게는 쓰이지 않습니다)"
     ],
     "en": [
-      "Stages cleared in each theme",
+      "Stages cleared in each chapter",
+      "Chapters you unlocked by watching an ad or with Remove Ads",
       "Points (in-game currency)",
       "The date you watched rewarded ads, how many you watched that day, and when you last watched one",
       "Whether you have bought Remove Ads",
@@ -36,8 +38,8 @@
     "interstitial": false,
     "rewarded": true,
     "detail": {
-      "ko": "본 앱의 광고는 보상형 광고뿐이며, 사용자가 광고 버튼을 직접 눌렀을 때만 재생됩니다. 포인트 충전, 잠긴 대기 칸 열기, 대기 칸이 가득 찼을 때 이어하기, 저장하고 나가기에 쓰입니다. 배너 광고와 전면 광고는 사용하지 않습니다. 광고 제거 상품을 구매하면 광고가 나오지 않습니다.",
-      "en": "The only ads in the app are rewarded ads, and they play only when you tap an ad button yourself. They are used to refill points, open a locked holding slot, continue when the holding slots are full, and save and quit. The app does not use banner or interstitial (full-screen) ads. If you buy Remove Ads, no ads are shown."
+      "ko": "본 앱의 광고는 보상형 광고뿐이며, 사용자가 광고 버튼을 직접 눌렀을 때만 재생됩니다. 포인트 충전, 잠긴 대기 칸 열기, 대기 칸이 가득 찼을 때 이어하기, 저장하고 나가기, 잠긴 챕터 열기에 쓰입니다. 배너 광고와 전면 광고는 사용하지 않습니다. 광고 제거 상품을 구매하면 광고가 나오지 않습니다.",
+      "en": "The only ads in the app are rewarded ads, and they play only when you tap an ad button yourself. They are used to refill points, open a locked holding slot, continue when the holding slots are full, save and quit, and unlock a locked chapter. The app does not use banner or interstitial (full-screen) ads. If you buy Remove Ads, no ads are shown."
     }
   },
   "ump": {
@@ -45,6 +47,10 @@
     "en": "the ad privacy settings button in the app's Settings (shown only in regions where the consent form applies)"
   },
   "version_check": true,
+  "network_extra": {
+    "ko": "지금 인앱 상품을 구매할 수 있는지 확인하기 위해 앱을 실행할 때와 구매 버튼을 누를 때 https://happylucky3817.github.io/home/iap.json 파일도 요청합니다. 이 요청에도 사용자 정보가 담기지 않으며, 접속 기록은 위와 같이 GitHub 개인정보 처리방침을 따릅니다.",
+    "en": "The app also requests https://happylucky3817.github.io/home/iap.json when it starts and when you tap a purchase button, to check whether in-app items can be bought right now. This request also contains no user information, and access logs fall under the GitHub Privacy Statement as described above."
+  },
   "permissions": [
     { "name": "INTERNET", "ko": "광고를 불러오고 새 버전이 있는지 확인합니다.", "en": "To load ads and check for a newer version." },
     { "name": "com.android.vending.BILLING", "ko": "Google Play 결제로 광고 제거 상품을 구매하고 구매 내역을 확인합니다.", "en": "To buy Remove Ads through Google Play billing and check your purchases." },

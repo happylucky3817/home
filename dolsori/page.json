@@ -6,8 +6,8 @@
   },
   "theme": { "bg": "#120d09", "bg2": "#1a130e", "card": "#1f1712", "line": "#3d2e22", "accent": "#e3b26a", "button": "#c98a3a", "outline": "#2a1a0e" },
   "notice": {
-    "ko": "비공개 테스트 중입니다. 테스터로 등록된 계정만 설치할 수 있습니다.",
-    "en": "Now in closed testing. Only accounts registered as testers can install it."
+    "ko": "",
+    "en": ""
   },
   "tagline": {
     "ko": "오목, 바둑, 장기, 알까기를 하나의 3D 보드에서. AI 대전과 같은 WiFi 2인 대전.",
@@ -41,20 +41,20 @@
   },
   "features": {
     "ko": [
-      { "title": "오목", "text": "19줄 보드에서 다섯 개 이상 이으면 승리합니다. 흑·백 모두 3·3 금지이며, 한 번 눌러 미리 보고 한 번 더 눌러 착수합니다." },
-      { "title": "바둑", "text": "9줄, 13줄, 19줄 보드. 따냄, 패, 패스, 중국식 계가와 덤 7.5. AI는 사람의 기보로 학습한 KataGo Human-SL 신경망이며 20급부터 9단까지 기력을 고릅니다. 계가 단계에서 죽은 돌을 자동으로 추정하고, 점수를 돌과 집, 덤으로 나눠 보여 줍니다." },
-      { "title": "장기", "text": "초와 한이 마주 보는 한국 장기입니다. 궁성 대각선 규칙, 장군과 외통, 상차림 4종 선택, 200수가 되면 기물 점수로 판정합니다." },
+      { "title": "오목", "text": "19줄 보드에서 정확히 다섯 개를 이으면 승리합니다(장목은 승리가 아닙니다). 기본 규칙은 흑·백 모두 3·3 금지이고, AI 대전에서는 흑만 3·3, 4·4, 장목을 금지하는 렌주 규칙도 고를 수 있습니다. 한 번 눌러 미리 보고 한 번 더 눌러 착수합니다." },
+      { "title": "바둑", "text": "9줄, 13줄, 19줄 보드. 따냄, 패, 패스, 중국식 계가와 덤 7.5. AI 대전에서는 치석 2~9점(9줄은 5점까지), 덤 0.5의 접바둑을 두고, 치석을 받는 쪽을 나와 AI 중에서 고릅니다. AI는 사람의 기보로 학습한 KataGo Human-SL 신경망이며 20급부터 9단까지 기력을 고릅니다. 계가 단계에서 죽은 돌을 자동으로 추정하고, 점수를 돌과 집, 덤으로 나눠 보여 줍니다." },
+      { "title": "장기", "text": "초와 한이 마주 보는 한국 장기입니다. 궁성 대각선 규칙, 장군과 외통, 빅장, 같은 국면을 세 번 만드는 수 금지, 상차림 4종 선택, 200수가 되면 기물 점수로 판정합니다. AI 대전에서는 AI와 나 각각 포 떼기, 차 떼기, 차·포 떼기를 고를 수 있습니다." },
       { "title": "알까기", "text": "알을 당겨 놓는 새총 방식입니다. 당구처럼 타격점을 골라 휘어 치기, 밀어치기, 끌어치기를 하고 상대 알을 보드 밖으로 모두 내보내면 승리합니다." },
-      { "title": "AI 대전", "text": "오목, 장기, 알까기는 입문, 초급, 중급, 고급, 고수 5단계, 바둑은 20급부터 9단까지 고릅니다. 되돌리기, 기권, 다시 시작, 막힐 때 추천 수를 보여 주는 힌트(1포인트)를 지원하고, 게임별·난이도별 전적과 승률을 기록합니다." },
+      { "title": "AI 대전", "text": "오목, 장기, 알까기는 입문, 초급, 중급, 고급, 고수 5단계, 바둑은 20급부터 9단까지 고릅니다. 시작 전에 내 돌이나 진영을 선, 후, 무작위 중에서 고릅니다. 되돌리기, 기권, 다시 시작, 막힐 때 추천 수를 보여 주는 힌트(1포인트)를 지원하고, 게임별·난이도별 전적과 승률을 기록합니다. 오목, 바둑, 장기는 끝난 대국을 기보로 최근 50개까지 저장해 다시 볼 수 있습니다." },
       { "title": "WiFi 2인 대전", "text": "인터넷 서버를 거치지 않고 같은 WiFi 안의 두 기기가 직접 연결됩니다. 연결이 끊기면 다시 연결하는 동안 AI가 대신 진행합니다." },
       { "title": "보드 보기", "text": "핀치로 확대하고, 버튼 하나로 바로 위에서 보는 평면 시점과 입체 시점을 바꿉니다." }
     ],
     "en": [
-      { "title": "Omok (Gomoku)", "text": "Connect five or more stones on a 19x19 board to win. Double three is forbidden for both colors. Tap once to preview, tap again to place." },
-      { "title": "Go (Baduk)", "text": "9x9, 13x13 and 19x19 boards. Captures, ko, pass, and area scoring with 7.5 komi. The AI is KataGo Human-SL, a neural network trained on human games, and you can set its strength from 20 kyu to 9 dan. Dead stones are estimated automatically at the end, and the score is shown as stones, territory and komi." },
-      { "title": "Janggi (Korean chess)", "text": "Cho faces Han. Diagonal moves inside the palace, check and checkmate, four starting setups, and a material-point decision after 200 moves." },
+      { "title": "Omok (Gomoku)", "text": "Connect exactly five stones on a 19x19 board to win (an overline of six or more does not win). Under the basic rule, double three is forbidden for both colors; against the AI you can also choose Renju, where only black is barred from double three, double four and overlines. Tap once to preview, tap again to place." },
+      { "title": "Go (Baduk)", "text": "9x9, 13x13 and 19x19 boards. Captures, ko, pass, and area scoring with 7.5 komi. Against the AI you can play handicap games with 2 to 9 stones (up to 5 on 9x9) and 0.5 komi, and choose whether you or the AI takes the stones. The AI is KataGo Human-SL, a neural network trained on human games, and you can set its strength from 20 kyu to 9 dan. Dead stones are estimated automatically at the end, and the score is shown as stones, territory and komi." },
+      { "title": "Janggi (Korean chess)", "text": "Cho faces Han. Diagonal moves inside the palace, check and checkmate, bikjang, no move that repeats the same position a third time, four starting setups, and a material-point decision after 200 moves. Against the AI, you and the AI can each play without a cannon, a chariot, or both." },
       { "title": "Alkkagi (stone flicking)", "text": "Pull back and release your stone like a slingshot. Pick a spin point, just like billiards, to curve, follow through or draw back, and knock every opposing stone off the board." },
-      { "title": "Play against the AI", "text": "Five levels from Beginner to Expert for Omok, Janggi and Alkkagi, and 20 kyu to 9 dan for Go. Undo, resign, restart, and a hint that shows a suggested move when you are stuck (1 point). Wins, losses and win rates are recorded for each game and level." },
+      { "title": "Play against the AI", "text": "Five levels from Beginner to Expert for Omok, Janggi and Alkkagi, and 20 kyu to 9 dan for Go. Before each game, choose to move first, second, or at random. Undo, resign, restart, and a hint that shows a suggested move when you are stuck (1 point). Wins, losses and win rates are recorded for each game and level. Finished Omok, Go and Janggi games are saved as records (the latest 50) that you can replay." },
       { "title": "Two-player WiFi Match", "text": "Two devices on the same WiFi connect directly, with no internet server in between. If the connection drops, the AI keeps the game going while you reconnect." },
       { "title": "Board view", "text": "Pinch to zoom, and switch between a top-down view and a 3D view with one button." }
     ]

@@ -152,8 +152,8 @@
       "name": { "ko": "매치엔서브", "en": "Match & Serve" },
       "genre": { "ko": "퍼즐", "en": "Puzzle" },
       "summary": {
-        "ko": "재료를 맞추고 음료를 만들어, 카페 12곳의 손님을 대접하세요",
-        "en": "Match fruit, mix drinks, serve happy customers across 12 cozy cafes."
+        "ko": "재료를 맞추고 주문을 완성해 카페 12곳의 손님을 대접하세요",
+        "en": "Match ingredients, fill orders and serve customers across 12 cozy cafes."
       }
     },
     {
@@ -236,8 +236,8 @@
       "name": { "ko": "스윗 라켓", "en": "Sweet Racket" },
       "genre": { "ko": "벽돌 깨기", "en": "Brick Breaker" },
       "summary": {
-        "ko": "테니스 공을 쳐서 과자 블록 속 동굴을 부수는 벽돌 깨기",
-        "en": "Swing your racket and smash through tunnels of cookie blocks."
+        "ko": "테니스 공을 쳐서 하늘의 과자 덩어리를 부수는 벽돌 깨기",
+        "en": "Swing your racket and smash candy clouds in the sky."
       }
     },
     {
@@ -250,8 +250,8 @@
       "name": { "ko": "포토 퍼즐 플러스", "en": "Photo Puzzle Plus" },
       "genre": { "ko": "퍼즐", "en": "Puzzle" },
       "summary": {
-        "ko": "동물, 디저트, 장난감 사진으로 즐기는 슬라이딩 퍼즐과 직소 퍼즐",
-        "en": "Sliding and jigsaw puzzles made from photos of animals, desserts and toys."
+        "ko": "사진 60장으로 즐기는 퍼즐 4종과 틀린 그림 찾기",
+        "en": "Four photo puzzle modes and Spot the Difference, with 60 photos."
       }
     },
     {

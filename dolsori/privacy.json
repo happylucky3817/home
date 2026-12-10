@@ -1,6 +1,6 @@
 {
   "effective": "2026-10-11",
-  "updated": "2026-11-18",
+  "updated": "2026-12-10",
   "local_data": {
     "ko": [
       "남은 포인트",
@@ -10,6 +10,8 @@
       "WiFi 대전에서 쓰는 캐릭터 번호와 표시 이름",
       "게임별·난이도별 AI 대전 전적(승, 패, 무)",
       "게임별 AI 난이도, 바둑 AI 기력과 보드 줄 수, 장기 상차림, 보드 시점(평면/입체) 설정",
+      "게임별 내 돌·진영, 오목 규칙, 바둑 치석, 장기 기물 떼기 설정",
+      "오목, 바둑, 장기 기보 최근 50개(게임, 날짜, 결과, 수 순서, AI 난이도 또는 WiFi 대전 상대의 표시 이름)",
       "언어 설정",
       "앱 점검용 설정"
     ],
@@ -21,6 +23,8 @@
       "The character number and display name used in WiFi Match",
       "Your AI match record (wins, losses, draws) for each game and level",
       "AI difficulty for each game, Go AI strength and board size, Janggi starting setup, and board view (top-down or 3D)",
+      "Your stone color or side for each game, Omok rule, Go handicap stones, and Janggi piece handicap settings",
+      "Records of your latest 50 Omok, Go and Janggi games (game, date, result, moves, and the AI level or your WiFi Match opponent's display name)",
       "Language setting",
       "Settings used for app testing"
     ]
@@ -35,7 +39,7 @@
   },
   "lan": {
     "ko": {
-      "intro": "본 앱은 같은 WiFi 공유기에 연결된 두 기기가 직접 통신하여 함께 할 수 있습니다. 한 사람의 기기가 방장이 되고 다른 기기가 접속하며, 개발자의 서버를 거치지 않습니다. 주고받는 데이터는 개발자나 제3자에게 전송되지 않고, 받은 기기는 대전하는 동안 메모리에만 두며 저장하지 않습니다.",
+      "intro": "본 앱은 같은 WiFi 공유기에 연결된 두 기기가 직접 통신하여 함께 할 수 있습니다. 한 사람의 기기가 방장이 되고 다른 기기가 접속하며, 개발자의 서버를 거치지 않습니다. 주고받는 데이터는 개발자나 제3자에게 전송되지 않습니다. 대전이 끝나면 두 기기 모두 상대의 표시 이름과 그 대전의 수 순서, 결과를 기기 안의 기보에 저장하며, 그 밖에 받은 데이터는 대전하는 동안 메모리에만 두고 저장하지 않습니다.",
       "visible": [
         "게임 안 표시 이름(8자 이하)과 캐릭터 번호",
         "남은 포인트 수와 광고를 보는 중인지 여부",
@@ -45,7 +49,7 @@
       "detail": "WiFi 대전 대기실에 있는 동안 상대를 찾기 위해 같은 네트워크 안으로 약 1초마다 신호를 보내며, 여기에 표시 이름, 캐릭터 번호, 무작위 ID 가 담깁니다. 기기끼리 연결하기 위해 앱이 내부적으로 상대 기기의 사설 IP 주소(같은 공유기 안에서만 쓰는 주소)를 사용하지만, 이 주소는 화면에 표시하지 않습니다. 통신은 가정이나 사무실 공유기 안의 사설 네트워크에서만 이루어지고 인터넷으로 나가지 않으며, 별도로 암호화하지 않습니다. 채팅, 온라인 매칭, 순위표는 없고 위치, 기기 ID, 광고 ID 는 보내지 않습니다. 이름을 보이고 싶지 않다면 WiFi 대전을 시작하기 전에 게임 안에서 표시 이름을 바꾸십시오. 혼자 하는 동안에는 이 신호를 보내지 않습니다."
     },
     "en": {
-      "intro": "The app lets two devices connected to the same WiFi router play together by talking to each other directly. One device hosts the game and the other joins; no developer server is involved. None of this data is sent to the developer or any third party, and the receiving device keeps it only in memory during the match without saving it.",
+      "intro": "The app lets two devices connected to the same WiFi router play together by talking to each other directly. One device hosts the game and the other joins; no developer server is involved. None of this data is sent to the developer or any third party. When a match ends, each device saves the opponent's display name and the moves and result of that match in its game records on the device; any other data received is kept only in memory during the match and not saved.",
       "visible": [
         "Your in-game display name (up to 8 characters) and character number",
         "Your remaining points and whether you are watching an ad",
@@ -69,6 +73,10 @@
     "en": "the ad privacy button in the app's Settings (shown only in regions where the consent form applies)"
   },
   "version_check": true,
+  "network_extra": {
+    "ko": "본 앱은 실행할 때와 광고 제거 구매 버튼을 누를 때 지금 구매할 수 있는지 확인하기 위해 https://happylucky3817.github.io/home/iap.json 파일을 요청합니다. 이 요청에는 사용자 정보가 담기지 않으며, 접속 기록은 위 새 버전 확인 요청과 같이 GitHub 개인정보 처리방침을 따릅니다. 이미 구매한 혜택과 복원에는 영향을 주지 않습니다.",
+    "en": "When the app starts and when you tap the Remove Ads purchase button, it requests https://happylucky3817.github.io/home/iap.json to check whether purchases are currently available. The request contains no user information, and access logs are handled under the GitHub Privacy Statement in the same way as the version check above. This does not affect purchases you have already made or restoring them."
+  },
   "permissions": [
     {
       "name": "INTERNET",

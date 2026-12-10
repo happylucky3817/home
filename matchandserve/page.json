@@ -1,14 +1,14 @@
 {
   "name": { "ko": "매치엔서브", "en": "Match & Serve" },
   "description": {
-    "ko": "매치엔서브. 재료를 맞추고 음료를 만들어 손님을 대접하는 매치-3 카페 게임. 가게 12곳, 360스테이지, 인앱 결제 없음.",
+    "ko": "매치엔서브. 재료를 맞추고 주문을 완성해 손님을 대접하는 매치-3 카페 게임. 가게 12곳, 360스테이지, 인앱 결제 없음.",
     "en": "Match & Serve. A cozy match-3 cafe game. Match ingredients, serve customers and unlock 12 cafes across 360 stages, with no in-app purchases."
   },
   "theme": { "bg": "#1a110b", "bg2": "#241810", "card": "#2c1e14", "line": "#4d3423", "accent": "#ffab66", "button": "#ef8a3c", "outline": "#3a1d0b" },
   "notice": { "ko": "", "en": "" },
   "tagline": {
-    "ko": "재료를 맞추고 음료를 만들어, 카페 12곳의 손님을 대접하세요.",
-    "en": "Match fruit, mix drinks, serve happy customers across 12 cozy cafes."
+    "ko": "재료를 맞추고 주문을 완성해 카페 12곳의 손님을 대접하세요.",
+    "en": "Match ingredients, fill orders and serve customers across 12 cozy cafes."
   },
   "screenshots": {
     "ko": [

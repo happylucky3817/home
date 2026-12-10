@@ -4,20 +4,20 @@
     "en": "Photo Puzzle Plus"
   },
   "description": {
-    "ko": "포토 퍼즐 플러스. 동물, 디저트, 장난감 사진 36장으로 즐기는 슬라이딩 퍼즐과 직소 퍼즐.",
-    "en": "Photo Puzzle Plus. Sliding and jigsaw puzzles made from 36 photos of animals, desserts and toys."
+    "ko": "포토 퍼즐 플러스. 사진 60장으로 즐기는 슬라이딩, 직소, 회전, 자리 바꾸기 퍼즐과 틀린 그림 찾기.",
+    "en": "Photo Puzzle Plus. Sliding, jigsaw, rotate and swap puzzles plus Spot the Difference, with 60 photos."
   },
   "notice": {
     "ko": "",
     "en": ""
   },
   "tagline": {
-    "ko": "동물, 디저트, 장난감 사진으로 즐기는 슬라이딩 퍼즐과 직소 퍼즐입니다.",
-    "en": "Sliding and jigsaw puzzles made from photos of animals, desserts and toys."
+    "ko": "동물, 디저트, 장난감, 바다, 정원 사진으로 즐기는 퍼즐 4종과 틀린 그림 찾기입니다.",
+    "en": "Four puzzle modes and Spot the Difference, made from photos of animals, desserts, toys, the sea and gardens."
   },
   "lead": {
-    "ko": "동물, 디저트, 장난감 사진으로 푸는 슬라이딩 퍼즐과 직소 퍼즐입니다. 조각을 밀어 맞추는 슬라이딩 퍼즐과 조각을 끼워 맞추는 직소 퍼즐, 두 가지 방식으로 같은 사진을 완성합니다. 사진 하나를 완성하면 같은 테마의 다음 사진이 열립니다.",
-    "en": "Solve sliding puzzles and jigsaw puzzles made from photos of animals, desserts and toys. Every photo can be finished two ways: slide the tiles into place, or fit the pieces together. Complete a photo to unlock the next one in the same theme."
+    "ko": "동물, 디저트, 장난감, 바다 속, 꽃 정원 사진으로 푸는 사진 퍼즐입니다. 조각을 밀어 맞추는 슬라이딩 퍼즐, 조각을 끼워 맞추는 직소 퍼즐, 돌아간 조각을 바로 세우는 회전 퍼즐, 섞인 조각의 자리를 바꾸는 자리 바꾸기 퍼즐, 위아래 두 사진에서 다른 곳을 찾는 틀린 그림 찾기까지 다섯 가지 방식으로 즐깁니다. 사진 하나를 완성하면 같은 테마의 다음 사진이 열립니다.",
+    "en": "A photo puzzle game with pictures of animals, desserts, toys, the sea and flower gardens. Play five ways: slide the tiles into place, fit jigsaw pieces together, turn rotated tiles upright, swap mixed-up tiles back into place, or find the differences between two photos. Complete a photo to unlock the next one in the same theme."
   },
   "features": {
     "ko": [
@@ -30,8 +30,20 @@
         "text": "아래 조각 상자에서 조각을 들어 보드 위 제자리에 끼웁니다. 보드의 옅은 밑그림과 조각 모양 선을 보며 위치를 찾습니다. 난이도는 3×3, 4×4, 6×6입니다."
       },
       {
-        "title": "사진 테마 3종, 36장",
-        "text": "동물 사진, 달콤한 디저트, 장난감 상자 테마마다 사진 12장이 있습니다. 슬라이딩 퍼즐과 직소 퍼즐의 진행은 따로 저장됩니다."
+        "title": "회전 퍼즐",
+        "text": "제자리에서 돌아가 있는 조각을 눌러 시계 방향으로 90도씩 돌립니다. 모든 조각을 바로 세우면 완성입니다. 난이도는 3×3, 4×4, 5×5입니다."
+      },
+      {
+        "title": "자리 바꾸기 퍼즐",
+        "text": "두 조각을 차례로 누르거나 한 조각을 다른 조각 위로 끌어 서로 자리를 바꿉니다. 모든 조각을 제자리에 놓으면 완성입니다. 난이도는 4×4, 5×5, 6×6입니다."
+      },
+      {
+        "title": "틀린 그림 찾기",
+        "text": "위아래 두 사진에서 다른 곳을 찾아 누릅니다. 사진마다 다른 곳이 5~7곳 있고, 어느 사진을 눌러도 됩니다. 기록은 시간과 틀린 횟수로 남습니다."
+      },
+      {
+        "title": "사진 테마 5종, 60장",
+        "text": "동물 사진, 달콤한 디저트, 장난감 상자, 바다 속 세상, 꽃과 정원 테마마다 사진 12장이 있습니다."
       },
       {
         "title": "미리보기와 기록",
@@ -52,8 +64,20 @@
         "text": "Pick up pieces from the tray and drop them into place. A faint outline and the piece shapes on the board help you find each spot. Sizes: 3×3, 4×4 and 6×6."
       },
       {
-        "title": "3 themes, 36 photos",
-        "text": "Animal Photos, Sweet Desserts and Toy Box, with 12 photos each. Sliding and jigsaw progress are saved separately."
+        "title": "Rotate puzzle",
+        "text": "Every tile is in its place but turned. Tap a tile to turn it 90 degrees clockwise, and turn every tile upright to finish. Sizes: 3×3, 4×4 and 5×5."
+      },
+      {
+        "title": "Swap puzzle",
+        "text": "Tap two tiles one after the other, or drag a tile onto another, to swap them. Put every tile in its place to finish. Sizes: 4×4, 5×5 and 6×6."
+      },
+      {
+        "title": "Spot the Difference",
+        "text": "Find and tap the differences between the top and bottom photos. Each photo has 5 to 7 differences, and you can tap either photo. Your time and misses are recorded."
+      },
+      {
+        "title": "5 themes, 60 photos",
+        "text": "Animal Photos, Sweet Desserts, Toy Box, Under the Sea and Flower Garden, with 12 photos each."
       },
       {
         "title": "Preview and records",

@@ -29,8 +29,8 @@
     ]
   },
   "lead": {
-    "ko": "전사, 마법사, 힐러, 궁수. 내가 뽑고 키운 넷이 함께 싸웁니다. 검을 맞추면 전사가 달려들고, 구슬을 맞추면 마법사가 주문을 씁니다. 퍼즐을 맞추는 대로 파티가 움직입니다.",
-    "en": "Warrior, Mage, Healer, Archer. The four you pulled and raised fight together. Match swords and the Warrior charges in. Match orbs and the Mage casts. Your party moves the way you match."
+    "ko": "전사, 마법사, 힐러, 궁수. 내가 뽑고 키운 넷이 함께 싸웁니다. 칼을 맞추면 전사가 달려들고, 지팡이를 맞추면 마법사가 주문을 씁니다. 퍼즐을 맞추는 대로 파티가 움직입니다.",
+    "en": "Warrior, Mage, Healer, Archer. The four you pulled and raised fight together. Match blades and the Warrior charges in. Match staffs and the Mage casts. Your party moves the way you match."
   },
   "features": {
     "ko": [
@@ -39,7 +39,7 @@
       { "title": "약점을 노리세요", "text": "중갑에는 마법사, 언데드에는 힐러. 적 타입마다 잘 드는 직업이 다릅니다. 회복만 하던 힐러가 언데드 앞에서는 가장 강한 딜러가 됩니다." },
       { "title": "카드 100장", "text": "직업마다 25장, 모두 100장. 뽑고, 키우고, 넷을 골라 내보냅니다. 카드마다 짧은 이야기가 하나씩 붙어 있습니다." },
       { "title": "적 60종", "text": "중갑, 마법생물, 비행, 언데드, 야수 다섯 타입. 정예와 보스는 한 턴에 두 번 움직입니다." },
-      { "title": "매일 할 거리", "text": "스테이지마다 별 세 개, 출석 보상과 일일 임무. 챕터는 계속 늘어납니다." }
+      { "title": "매일 할 거리", "text": "스테이지마다 별 세 개, 출석 보상과 일일 임무. 챕터 30개, 스테이지 300개가 있습니다." }
     ],
     "en": [
       { "title": "A party driven by puzzles", "text": "Match three or more of a kind on the 7x7 board to fill that class's skill gauge. When the gauge is full, the card unleashes its skill." },
@@ -47,7 +47,7 @@
       { "title": "Hit them where it hurts", "text": "Mages against Armored. Healers against Undead. Every enemy type has a class that cuts through it, and the Healer who only ever mends becomes your hardest hitter against the Undead." },
       { "title": "100 cards", "text": "Twenty-five per class, one hundred in all. Pull them, raise them, and pick four to send out." },
       { "title": "60 enemies", "text": "Five types: Armored, Magical, Flying, Undead, and Beast. Elites and bosses act twice a turn." },
-      { "title": "Something every day", "text": "Three stars to earn on every stage, daily check-in rewards, and daily missions. More chapters keep coming." }
+      { "title": "Something every day", "text": "Three stars to earn on every stage, daily check-in rewards, and daily missions. 30 chapters and 300 stages." }
     ]
   },
   "note": {

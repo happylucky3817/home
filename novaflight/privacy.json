@@ -1,6 +1,6 @@
 {
   "effective": "2026-10-11",
-  "updated": "2026-11-18",
+  "updated": "2026-12-10",
   "local_data": {
     "ko": [
       "골드(게임 안 재화)",
@@ -56,8 +56,8 @@
   },
   "version_check": true,
   "network_extra": {
-    "ko": "본 앱에는 다른 사용자와 대화하거나 데이터를 주고받는 기능이 없습니다.",
-    "en": "The app has no features for chatting or exchanging data with other users."
+    "ko": "본 앱에는 다른 사용자와 대화하거나 데이터를 주고받는 기능이 없습니다. 지금 인앱 상품을 구매할 수 있는지 확인하기 위해 앱을 실행할 때와 구매 버튼을 누를 때 https://happylucky3817.github.io/home/iap.json 파일도 요청합니다. 이 요청에도 사용자 정보가 담기지 않으며, 접속 기록은 위와 같이 GitHub 개인정보 처리방침을 따릅니다.",
+    "en": "The app has no features for chatting or exchanging data with other users. The app also requests https://happylucky3817.github.io/home/iap.json when it starts and when you tap a purchase button, to check whether in-app items can be bought right now. This request also contains no user information, and access logs fall under the GitHub Privacy Statement as described above."
   },
   "permissions": [
     {

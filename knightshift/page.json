@@ -6,8 +6,8 @@
   },
   "theme": { "bg": "#121012", "bg2": "#1b1617", "card": "#221b1c", "line": "#43312c", "accent": "#f4c445", "button": "#d2462c", "outline": "#3a1208" },
   "notice": {
-    "ko": "비공개 테스트 중입니다. 테스터로 등록된 계정만 설치할 수 있습니다.",
-    "en": "Now in closed testing. Only accounts registered as testers can install it."
+    "ko": "",
+    "en": ""
   },
   "tagline": {
     "ko": "몰려오는 몬스터를 기사가 자동으로 베어 나갑니다. 장비와 능력치를 키워 50개 지역을 돌파하세요.",
@@ -62,7 +62,7 @@
     ]
   },
   "note": {
-    "ko": "한국어와 영어를 지원합니다. 세로 화면, 한 손 조작. 광고가 포함되어 있으며, 보상형 광고는 원할 때만 봅니다. 광고 제거 인앱 결제(선택)가 있습니다. 계정 가입 없이 진행 기록은 기기에 저장됩니다.",
-    "en": "Available in English and Korean. Portrait mode, one-handed play. Contains ads; rewarded ads play only when you choose. Optional in-app purchase to remove ads. No account needed; progress is saved on your device."
+    "ko": "한국어와 영어를 지원합니다. 세로 화면, 한 손 조작. 전투는 계속 진행하면서 화면을 검게 덮는 절전 모드가 있고, 조작이 없을 때 자동으로 들어가는 시간(끔, 5분, 10분, 30분)을 환경설정에서 고릅니다. 광고가 포함되어 있으며, 보상형 광고는 원할 때만 봅니다. 광고 제거 인앱 결제(선택)가 있습니다. 계정 가입 없이 진행 기록은 기기에 저장됩니다.",
+    "en": "Available in English and Korean. Portrait mode, one-handed play. Sleep Mode covers the screen in black while the battle keeps going, and Auto Sleep in Settings turns it on after a set idle time (off, 5, 10 or 30 minutes). Contains ads; rewarded ads play only when you choose. Optional in-app purchase to remove ads. No account needed; progress is saved on your device."
   }
 }

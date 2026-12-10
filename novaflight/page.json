@@ -6,8 +6,8 @@
   },
   "theme": { "bg": "#080a1f", "bg2": "#0f1338", "card": "#141a42", "line": "#2c3678", "accent": "#5ed8ff", "button": "#ff8a3d", "outline": "#3a1a08" },
   "notice": {
-    "ko": "비공개 테스트 중입니다. 테스터로 등록된 계정만 설치할 수 있습니다.",
-    "en": "Now in closed testing. Only accounts registered as testers can install it."
+    "ko": "",
+    "en": ""
   },
   "tagline": {
     "ko": "보스의 탄막을 피하고 레벨 업 강화로 전투기를 키우는 360도 이동 우주 슈팅입니다.",

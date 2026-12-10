@@ -36,19 +36,19 @@
   },
   "features": {
     "ko": [
-      { "title": "링크(공명) 시스템", "text": "인접한 룬 2~4개가 이어지면 링크가 발동합니다. 같은 속성끼리는 사거리가 늘고, 다른 속성끼리는 폭풍화염, 대지균열, 빙결, 용암 같은 광역 공명이 터집니다." },
+      { "title": "링크(공명) 시스템", "text": "인접한 룬 2~4개가 이어지면 링크가 발동합니다. 같은 속성끼리는 사거리가 늘고, 다른 속성끼리는 화염선풍, 균열대지, 빙결기류, 용암기운 같은 광역 공명이 터집니다." },
       { "title": "속성 상성", "text": "강점 속성에는 2배, 약점 속성에는 0.3배 피해. 스테이지마다 적 속성이 치우쳐 있어 그에 맞는 조합을 새로 짜야 합니다." },
       { "title": "비전룬", "text": "룬을 길게 누르면 비전룬으로 바뀝니다. 피해는 없지만 무장해제, 감속, 약화, 기절을 광역으로 걸고 무적과 상태이상 면역까지 뚫습니다." },
       { "title": "10개 장 100스테이지", "text": "장마다 경로와 적이 다릅니다. 분열, 소환, 자폭, 잠수, 부활, 결계 등 20종이 넘는 특수 능력과 스테이지마다 다른 100종의 보스가 등장합니다." },
-      { "title": "합성과 영구 강화", "text": "같은 룬을 겹쳐 최대 5단계까지 합성합니다. 클리어로 얻은 코어는 8개 강화 트리에 투자하고, 40개 도전과제는 각각 40단계까지 이어집니다." },
+      { "title": "합성과 영구 강화", "text": "같은 룬을 겹쳐 최대 5단계까지 합성합니다. 클리어로 얻은 코어는 8개 강화 트리에 투자하고, 40개 도전과제는 최대 40단계까지 이어집니다." },
       { "title": "난이도 3종과 튜토리얼", "text": "쉬움, 보통, 어려움은 진행도와 강화가 따로 저장됩니다. 처음이라면 실제 맵에서 따라 하는 10웨이브 튜토리얼로 시작하세요." }
     ],
     "en": [
-      { "title": "Link (Resonance) system", "text": "Connect 2 to 4 adjacent runes to trigger a link. Same-element links extend range, while mixed-element links unleash area blasts like Storm Flame, Earth Crack, Freeze and Lava." },
+      { "title": "Link (Resonance) system", "text": "Connect 2 to 4 adjacent runes to trigger a link. Same-element links extend range, while mixed-element links unleash area blasts like Firestorm, Earth Crack, Ice Flow and Lava Aura." },
       { "title": "Elemental matchups", "text": "Deal twice the damage to a weak element and a third of it to a strong one. Each stage leans toward certain enemy elements, so you rebuild for every stage." },
       { "title": "Arcane Rune", "text": "Long-press a rune to turn it into an Arcane Rune. It deals no damage, but applies Disarm, Slow, Weaken or Stun over an area and breaks through invulnerability and status immunity." },
       { "title": "100 stages, 10 chapters", "text": "Every chapter brings new paths and enemies. Splitters, summoners, bombers, divers, revivers, wards and more, over 20 special abilities, plus 100 unique bosses." },
-      { "title": "Merging and upgrades", "text": "Stack identical runes to merge them up to level 5. Invest cores from clears across 8 upgrade trees, and work through 40 achievements with 40 tiers each." },
+      { "title": "Merging and upgrades", "text": "Stack identical runes to merge them up to level 5. Invest cores from clears across 8 upgrade trees, and work through 40 achievements with up to 40 tiers each." },
       { "title": "Three difficulties and a tutorial", "text": "Easy, Normal and Hard each keep their own progress and upgrades. New to the genre? A hands-on 10-wave tutorial on a real map shows you the ropes." }
     ]
   },

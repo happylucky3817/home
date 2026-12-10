@@ -1,6 +1,6 @@
 {
     "effective":  "2026-10-08",
-    "updated":  "2026-10-08",
+    "updated":  "2026-12-10",
     "local_data":  {
                        "ko":  [
                                   "선택한 주인공과 사용자가 입력한 주인공 이름",
@@ -26,8 +26,8 @@
                 "interstitial":  true,
                 "rewarded":  true,
                 "detail":  {
-                               "ko":  "배너 광고는 화면 아래에 표시되며 태블릿에서는 표시하지 않습니다. 전면 광고는 보스를 물리친 뒤 가끔 표시되며 연속으로 나오지 않도록 간격을 둡니다. 보상형 광고는 황금 사냥터, 골드 주머니, 장비 상자, 골드 2배, 환생석 2배를 사용자가 직접 선택했을 때만 재생됩니다. 진행 기록은 게임 안의 초기화 기능으로 지울 수 있습니다.",
-                               "en":  "A banner ad is shown at the bottom of the screen, except on tablets. An interstitial ad appears occasionally after defeating a boss, with a minimum interval between them. Rewarded ads play only when you choose them for the Golden Hunt, gold pouch, equipment chest, double gold, or double rebirth stones. You can erase your progress with the reset option in the game."
+                               "ko":  "배너 광고는 화면 아래에 표시되며 태블릿에서는 표시하지 않습니다. 전면 광고는 보스를 물리친 뒤 가끔 표시되며 연속으로 나오지 않도록 간격을 둡니다. 보상형 광고는 황금 사냥터, 골드 주머니, 장비 상자, 골드 2배, 환생석 2배, 쓰러졌을 때 이어 하기, 장 클리어 골드 2배를 사용자가 직접 선택했을 때만 재생됩니다. 진행 기록은 게임 안의 초기화 기능으로 지울 수 있습니다.",
+                               "en":  "A banner ad is shown at the bottom of the screen, except on tablets. An interstitial ad appears occasionally after defeating a boss, with a minimum interval between them. Rewarded ads play only when you choose them for the Golden Hunt, gold pouch, equipment chest, double gold, double rebirth stones, continuing after a defeat, or double gold for a chapter clear. You can erase your progress with the reset option in the game."
                            }
             },
     "ump":  {

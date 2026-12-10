@@ -37,7 +37,7 @@
       },
       {
         "title": "아이템 12종",
-        "text": "멀티볼, 공 추가, 붙잡기, 넓은 코트, 느린 공, 큰 공, 바닥 보호막, 유도 공, 목숨 추가와 모드 전용 아이템이 있습니다. 멀티볼, 공 추가, 바닥 보호막은 아이템 칸에 보관했다가 원하는 때 씁니다."
+        "text": "멀티볼, 공 추가, 붙잡기, 넓은 코트, 느린 공, 큰 공, 바닥 보호막, 과녁 공, 하트 추가와 모드 전용 아이템이 있습니다. 멀티볼, 공 추가, 바닥 보호막, 과녁 공은 아이템 칸에 3개까지 보관했다가 원하는 때 씁니다."
       },
       {
         "title": "다양한 과자 덩어리",
@@ -49,7 +49,7 @@
       },
       {
         "title": "별 목표와 기록",
-        "text": "스테이지마다 클리어, 목숨을 잃지 않고 클리어, 기준 시간 안에 클리어의 별 3개가 있습니다. 결과 창에서 클리어 시간, 최대 콤보, 부순 블록 수를 확인합니다."
+        "text": "스테이지마다 클리어, 하트를 잃지 않고 클리어, 기준 시간 안에 클리어의 별 3개가 있습니다. 결과 창에서 클리어 시간, 최대 콤보, 부순 블록 수를 확인합니다."
       },
       {
         "title": "간단한 조작",
@@ -63,7 +63,7 @@
       },
       {
         "title": "12 power-ups",
-        "text": "Multi Ball, Extra Balls, Catch, Wide Court, Slow Ball, Big Ball, Floor Shield, Homing Ball, Extra Life and mode power-ups. Store a Multi Ball, Extra Balls or Floor Shield in your item slot and use it whenever you like."
+        "text": "Multi Ball, Extra Balls, Catch, Wide Court, Slow Ball, Big Ball, Floor Shield, Target Ball, Extra Heart and mode power-ups. Keep up to 3 Multi Ball, Extra Balls, Floor Shield or Target Ball items in your item slot and use them whenever you like."
       },
       {
         "title": "Shapes and blocks",
@@ -75,7 +75,7 @@
       },
       {
         "title": "Stars and records",
-        "text": "Earn up to 3 stars per stage: clear it, clear it without losing a life, and clear it within the target time. Check your time, best combo and blocks broken."
+        "text": "Earn up to 3 stars per stage: clear it, clear it without losing a heart, and clear it within the target time. Check your time, best combo and blocks broken."
       },
       {
         "title": "Simple controls",

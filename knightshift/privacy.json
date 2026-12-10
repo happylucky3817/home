@@ -1,6 +1,6 @@
 {
   "effective": "2026-10-11",
-  "updated": "2026-11-18",
+  "updated": "2026-12-10",
   "local_data": {
     "ko": [
       "스테이지 진행, 회차, 골드와 강화석",
@@ -9,7 +9,7 @@
       "상점 보상의 다음 이용 가능 시각, 광고 효과 남은 시간, 오늘 본 광고 횟수",
       "게임 안 영웅 이름과 외형",
       "명예의 전당 기록(영웅 이름, 외형, 도달한 회차와 스테이지)",
-      "배경음악과 효과음 크기, 진동, 언어 설정",
+      "배경음악과 효과음 크기, 진동, 자동 절전 시간, 언어 설정",
       "광고 제거 상품 구매 여부"
     ],
     "en": [
@@ -19,7 +19,7 @@
       "Next available times for shop rewards, remaining ad boost time, and the number of ads watched today",
       "Your in-game hero name and appearance",
       "Hall of Fame records (hero name, appearance, and the loop and stage reached)",
-      "Music and sound effect volume, vibration, and language settings",
+      "Music and sound effect volume, vibration, Auto Sleep time, and language settings",
       "Whether you have bought Remove Ads"
     ]
   },
@@ -41,6 +41,10 @@
     "en": "the Ad Privacy button in the app's Settings (shown only in regions where the consent form applies)"
   },
   "version_check": true,
+  "network_extra": {
+    "ko": "본 앱은 실행할 때와 광고 제거 구매 버튼을 누를 때 지금 구매할 수 있는지 확인하기 위해 https://happylucky3817.github.io/home/iap.json 파일을 요청합니다. 이 요청에는 사용자 정보가 담기지 않으며, 접속 기록은 위 새 버전 확인 요청과 같이 GitHub 개인정보 처리방침을 따릅니다. 이미 구매한 혜택과 복원에는 영향을 주지 않습니다.",
+    "en": "When the app starts and when you tap the Remove Ads purchase button, it requests https://happylucky3817.github.io/home/iap.json to check whether purchases are currently available. The request contains no user information, and access logs are handled under the GitHub Privacy Statement in the same way as the version check above. This does not affect purchases you have already made or restoring them."
+  },
   "permissions": [
     { "name": "INTERNET", "ko": "광고를 불러오고 새 버전이 있는지 확인합니다.", "en": "To load ads and check for a newer version." },
     { "name": "com.android.vending.BILLING", "ko": "Google Play 결제로 광고 제거 상품을 구매하고 구매 내역을 확인합니다.", "en": "To buy Remove Ads through Google Play billing and check your purchases." },
