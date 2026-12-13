@@ -267,6 +267,19 @@
         "ko": "조선의 암행 퇴마사가 되어 요괴 던전을 봉인하는 한국풍 액션 RPG",
         "en": "A Korean folklore action RPG. Seal haunted dungeons as a secret royal exorcist."
       }
+    },
+    {
+      "id": "gwinongdiary",
+      "date": "2026-12-12",
+      "package": "com.happylucky.gwinongdiary",
+      "type": "game",
+      "status": "dev",
+      "name": { "ko": "귀농일기", "en": "Country Farm Diary" },
+      "genre": { "ko": "농장 경영", "en": "Farm Sim" },
+      "summary": {
+        "ko": "작은 땅에서 논밭과 과수원, 목장을 갖춘 큰 농가로 키워 가는 한국 시골 농장 경영 시뮬레이션",
+        "en": "Grow a small countryside plot into a Korean farm with paddies, orchards and ranches."
+      }
     }
   ]
 }

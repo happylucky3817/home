@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>귀농일기 (Country Farm Diary)</title>
+<meta name="description" content="귀농일기. 귀농한 작은 땅에서 논밭과 과수원, 목장을 갖춘 큰 농가로 키워 가는 한국 시골 농장 경영 시뮬레이션. 실제 영농 달력, 농기계 9종, 날씨와 시세.">
+<meta property="og:title" content="귀농일기 (Country Farm Diary)">
+<meta property="og:description" content="작은 땅에서 논밭과 과수원, 목장을 갖춘 큰 농가로 키워 가는 한국 시골 농장 경영 시뮬레이션입니다.">
+<meta property="og:image" content="img/feature_ko.jpg">
+<link rel="icon" href="img/icon.png">
+<!-- 이 파일은 tools/build_pages.ps1 이 page.json 으로 만든다. 직접 고치지 말고 page.json 을 고친다. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  /* 공통 테마는 ../theme.css. 여기는 소개 페이지에만 있는 것 */
+  .wrap{max-width:960px; margin:0 auto; padding:0 20px}
+  img.pixel{image-rendering:pixelated}
+
+  .notice{max-width:960px; margin:16px auto 0; padding:0 20px}
+  .notice p{background:var(--card); border:2.5px solid var(--line); border-radius:14px; box-shadow:0 4px 0 var(--line); padding:10px 16px; font-size:15px; font-weight:700; text-align:center}
+
+  header{text-align:center; padding:20px 0 40px}
+  .feature{width:100%; max-width:960px; border-radius:20px; border:2.5px solid var(--line); box-shadow:0 6px 0 var(--line); display:block; margin:0 auto}
+  .tagline{color:var(--muted); font-size:18px; font-weight:700; margin-top:24px}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; margin-top:22px; padding:11px 26px 11px 14px; border-radius:999px; font-weight:800; font-size:18px;
+    background:var(--green); color:#fff; border:2.5px solid var(--line); box-shadow:0 5px 0 var(--line); transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{text-decoration:none; transform:translateY(-2px); box-shadow:0 7px 0 var(--line)}
+  .btn svg{width:34px; height:34px; flex:none; padding:6px 6px 6px 8px; background:#fff; border-radius:50%}
+  .btn.off{cursor:default; user-select:none; opacity:.45; filter:grayscale(1)}
+  .btn.off:hover{transform:none; box-shadow:0 5px 0 var(--line)}
+  .btn-note{color:var(--muted); font-size:13px; font-weight:700; margin-top:12px}
+
+  section{padding:40px 0}
+  .lead{color:var(--muted); margin-bottom:24px}
+  .story{padding:24px 26px; font-size:16.5px}
+  .shots{display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:16px}
+  .shots img{width:100%; border-radius:14px; border:2.5px solid var(--line); box-shadow:0 4px 0 var(--line); display:block; cursor:zoom-in; transition:transform .15s}
+  .shots img:hover{transform:translateY(-2px)}
+  .shots figure{margin:0}
+  .shots figcaption{margin-top:10px; font-size:13.5px; line-height:1.5; color:var(--muted)}
+  .shots figcaption b{display:block; color:var(--txt); font-size:14px; font-weight:800; margin-bottom:2px}
+  .shots figcaption span{display:block}
+
+  /* 스크린샷 확대 보기: 누르면 열리고, 좌우 버튼·화살표 키·밀기로 넘기고, 바깥·닫기·Esc 로 닫는다 */
+  .viewer{position:fixed; inset:0; z-index:100; background:rgba(4,6,14,.94); display:none; align-items:center; justify-content:center; touch-action:pan-y}
+  .viewer.on{display:flex}
+  .viewer img{max-width:calc(100vw - 140px); max-height:calc(100vh - 80px); border-radius:8px; box-shadow:0 10px 50px rgba(0,0,0,.7); user-select:none}
+  .viewer img.pixel{image-rendering:pixelated}
+  .viewer button{position:absolute; background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.18); border-radius:50%; width:48px; height:48px; font-size:24px; line-height:1; cursor:pointer}
+  .viewer button:hover{background:rgba(255,255,255,.18)}
+  .viewer .prev{left:20px; top:50%; transform:translateY(-50%)}
+  .viewer .next{right:20px; top:50%; transform:translateY(-50%)}
+  .viewer .close{right:20px; top:20px; font-size:22px}
+  .viewer .count{position:absolute; bottom:18px; left:0; right:0; text-align:center; color:#c9c2d6; font-size:14px; padding:0 70px}
+  .viewer .count b{color:#fff; margin-right:8px}
+  @media (max-width:600px){
+    .viewer img{max-width:100vw; max-height:calc(100vh - 110px); border-radius:0}
+    .viewer .prev, .viewer .next{top:auto; bottom:8px; transform:none; width:44px; height:44px}
+    .viewer .close{top:12px; right:12px}
+  }
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px}
+  .feat{padding:20px 22px}
+  .feat h3{font-size:17px; font-weight:800; margin-bottom:6px; color:var(--link)}
+  .feat p{color:var(--muted); font-size:15px}
+  .note{color:var(--muted); font-size:14px; margin-top:26px}
+  .credits{color:var(--muted); font-size:12px; margin-top:16px; border-top:2px solid var(--rule); padding-top:12px}
+  .credits p + p{margin-top:4px}
+
+  footer{border-top:2.5px solid var(--rule); padding:34px 0; color:var(--muted); font-size:14px; text-align:center}
+  footer p + p{margin-top:6px}
+  footer .links a{margin:0 8px; font-weight:700}
+  .divider{display:none}
+  @media (max-width:420px){ .shots{grid-template-columns:repeat(2,1fr)} }
+</style>
+</head>
+<body data-lang="ko">
+
+<div class="top">
+  <a class="home" href="../">&larr; HappyLucky</a>
+  <div class="lang">
+    <button id="b-ko" class="on" onclick="setLang('ko')">한국어</button>
+    <button id="b-en" onclick="setLang('en')">English</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <img class="feature ko" src="img/feature_ko.jpg" alt="귀농일기">
+    <img class="feature en" src="img/feature_en.jpg" alt="Country Farm Diary">
+    <p class="tagline ko">작은 땅에서 논밭과 과수원, 목장을 갖춘 큰 농가로 키워 가는 한국 시골 농장 경영 시뮬레이션입니다.</p>
+    <p class="tagline en">Move to the countryside with one small plot and grow it into a farm with paddies, orchards and ranches.</p>
+    <span class="btn off"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#34A853" d="M1.2 .6 13.6 13l4-4L3.3.8C2.5.3 1.7.3 1.2.6z"/><path fill="#4285F4" d="M1.2.6C.9.9.7 1.4.7 2v22c0 .6.2 1.1.5 1.4L13.6 13z"/><path fill="#EA4335" d="M1.2 25.4 13.6 13l4 4-14.3 8.2c-.8.5-1.6.5-2.1.2z"/><path fill="#FBBC04" d="m17.6 9-4 4 4 4 4.6-2.6c1.1-.6 1.1-2.2 0-2.8z"/></svg>Coming Soon</span>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 class="ko">스크린샷</h2>
+    <h2 class="en">Screenshots</h2>
+    <div class="shots ko">
+      <figure><img class="" src="img/ss_ko_01.jpg" alt="농가 전경" data-desc="땅을 사서 넓힌 농가 전경: 논밭, 과수원, 농로와 수로, 축사 목장" loading="lazy"><figcaption><b>농가 전경</b><span>땅을 사서 넓힌 농가 전경: 논밭, 과수원, 농로와 수로, 축사 목장</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_02.jpg" alt="고추 따기" data-desc="계절근로자와 함께 고추를 따는 밭과 밭 정보" loading="lazy"><figcaption><b>고추 따기</b><span>계절근로자와 함께 고추를 따는 밭과 밭 정보</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_03.jpg" alt="과수원" data-desc="사과&#183;배&#183;감이 익은 과수원과 과일을 따는 계절근로자" loading="lazy"><figcaption><b>과수원</b><span>사과&#183;배&#183;감이 익은 과수원과 과일을 따는 계절근로자</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_04.jpg" alt="목장" data-desc="한우&#183;돼지 목장과 가축 고르기" loading="lazy"><figcaption><b>목장</b><span>한우&#183;돼지 목장과 가축 고르기</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_05.jpg" alt="작물 고르기" data-desc="실제 영농 시기에 맞춘 작물 9종" loading="lazy"><figcaption><b>작물 고르기</b><span>실제 영농 시기에 맞춘 작물 9종</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_06.jpg" alt="농기계" data-desc="농기계 구매와 판매, 임대&#183;위탁 요금" loading="lazy"><figcaption><b>농기계</b><span>농기계 구매와 판매, 임대&#183;위탁 요금</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_07.jpg" alt="들녘은행" data-desc="귀농 정착 창업자금과 대출 상품" loading="lazy"><figcaption><b>들녘은행</b><span>귀농 정착 창업자금과 대출 상품</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_08.jpg" alt="첫 화면" data-desc="모내기를 마친 논과 농가가 보이는 첫 화면" loading="lazy"><figcaption><b>첫 화면</b><span>모내기를 마친 논과 농가가 보이는 첫 화면</span></figcaption></figure>
+    </div>
+    <div class="shots en">
+      <figure><img class="" src="img/ss_en_01.jpg" alt="Your farm" data-desc="An expanded farm: paddies, fields, an orchard, farm roads, ditches and pastures" loading="lazy"><figcaption><b>Your farm</b><span>An expanded farm: paddies, fields, an orchard, farm roads, ditches and pastures</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_02.jpg" alt="Pepper harvest" data-desc="Seasonal workers picking chili peppers, with field details" loading="lazy"><figcaption><b>Pepper harvest</b><span>Seasonal workers picking chili peppers, with field details</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_03.jpg" alt="Orchard" data-desc="An orchard of ripe apples, pears and persimmons with pickers at work" loading="lazy"><figcaption><b>Orchard</b><span>An orchard of ripe apples, pears and persimmons with pickers at work</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_04.jpg" alt="Ranch" data-desc="Cattle and pig pastures, choosing livestock" loading="lazy"><figcaption><b>Ranch</b><span>Cattle and pig pastures, choosing livestock</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_05.jpg" alt="Crops" data-desc="Choosing a crop: 9 crops on a real farming calendar" loading="lazy"><figcaption><b>Crops</b><span>Choosing a crop: 9 crops on a real farming calendar</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_06.jpg" alt="Machines" data-desc="Farm machines: buy, sell and rental rates" loading="lazy"><figcaption><b>Machines</b><span>Farm machines: buy, sell and rental rates</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_07.jpg" alt="Local bank" data-desc="The local bank: startup loans and other loan products" loading="lazy"><figcaption><b>Local bank</b><span>The local bank: startup loans and other loan products</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_08.jpg" alt="Title screen" data-desc="The title screen, with freshly planted paddies and the farmhouse" loading="lazy"><figcaption><b>Title screen</b><span>The title screen, with freshly planted paddies and the farmhouse</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <h2 class="ko">게임 소개</h2>
+    <h2 class="en">Features</h2>
+    <p class="lead ko">귀농한 작은 땅에서 시작해 논밭과 과수원, 목장까지 갖춘 큰 농가로 키워 가는 농장 경영 시뮬레이션입니다. 지도 위에 논밭과 창고, 축사, 농로와 수로를 직접 배치하고, 계절과 날씨에 맞춰 심고 거둡니다. 트랙터가 논을 갈고 콤바인이 벼를 거두고, 계절근로자가 고추를 따고 백로가 물가를 거니는 농촌의 하루를 지켜보는 재미가 있습니다.</p>
+    <p class="lead en">Start with one small plot in the countryside and grow it into a big farm with paddies, orchards and ranches. Lay out fields, storehouses, barns, farm roads and irrigation ditches anywhere on the map, then plant and harvest with the seasons. Watch tractors till the paddies, combines bring in the rice, seasonal crews pick peppers and egrets wander along the pond.</p>
+    <div class="grid ko">
+      <div class="feat"><h3>지도 위에 짓는 농장</h3><p>넓은 지도를 끌어 넘기며 논밭, 건물, 도로, 수로, 울타리를 원하는 곳에 배치합니다. 맞닿은 땅을 사서 농장을 넓히고, 양수장과 관정, 농수로와 파이프 관로로 논밭에 물을 댑니다.</p></div>
+      <div class="feat"><h3>실제 영농 달력</h3><p>벼, 감자, 고구마, 고추, 배추, 상추, 마늘, 양파, 콩 9종을 실제 영농 시기에 맞춰 심고 거둡니다. 고추와 상추는 한 번 심어 여러 번 거두고, 사과&#183;배&#183;복숭아&#183;감나무 과수원도 가꿉니다.</p></div>
+      <div class="feat"><h3>농기계와 일손</h3><p>경운기, 트랙터, 이앙기, 관리기, 콤바인, 땅속작물 수확기, 1톤 트럭, 도정기, 방제 드론. 기계가 모자라면 임대와 위탁을 쓰고, 고추와 과일은 계절근로자가 손으로 수확합니다. 거둔 작물은 트럭이 농로를 따라 창고와 마을로 나릅니다.</p></div>
+      <div class="feat"><h3>날씨와 시세</h3><p>사흘 날씨 예보와 늦서리, 가뭄, 장마, 폭염, 태풍, 우박. 원화로 표시하는 실제 출하 단위와 날마다 오르내리는 도매 시세, 공공비축미 수매와 공익직불금이 있습니다.</p></div>
+      <div class="feat"><h3>가축</h3><p>한우, 젖소, 돼지, 닭을 우사, 돈사, 계사에서 키웁니다. 겨울이면 축사로 걸어 들어가고 봄이면 걸어 나옵니다. 날마다 사료를 먹고, 새끼가 태어나 늘어나며, 병이 들면 가축병원 수의사를 부릅니다.</p></div>
+      <div class="feat"><h3>마을과 경영</h3><p>농장이 커지면 귀농 가구가 늘어 이웃 마을에 한옥과 시골집이 들어섭니다. 들녘은행의 창업자금과 대출, 해마다 1월의 농장 평가. 경기 평야, 호남 평야, 경북 내륙, 강원 고랭지 중 지역을 골라 시작합니다.</p></div>
+    </div>
+    <div class="grid en">
+      <div class="feat"><h3>Build on the map</h3><p>Scroll a large map and place fields, buildings, roads, ditches and fences wherever you like. Buy neighboring land to expand, and water your paddies with pump houses, wells, open ditches and buried pipes.</p></div>
+      <div class="feat"><h3>A real Korean farming calendar</h3><p>Plant and harvest 9 crops on real Korean farming seasons: rice, potato, sweet potato, chili pepper, napa cabbage, lettuce, garlic, onion and soybean. Peppers and lettuce are picked again and again, and you can grow apple, pear, peach and persimmon orchards.</p></div>
+      <div class="feat"><h3>Machines and crews</h3><p>Power tiller, tractor, rice transplanter, cultivator, combine, root crop harvester, 1-ton truck, rice mill and spraying drone. Rent machines or hire contractors when you are short, and let seasonal workers pick peppers and fruit by hand. Trucks haul the harvest along your farm roads to the storehouse and into town.</p></div>
+      <div class="feat"><h3>Weather and markets</h3><p>A 3-day forecast, late spring frost, drought, monsoon, heat waves, typhoons and hail. Real shipping units in Korean won, wholesale prices that move every day, government rice purchases and yearly farm subsidies.</p></div>
+      <div class="feat"><h3>Livestock</h3><p>Raise Hanwoo cattle, dairy cows, pigs and chickens in barns, pig houses and coops. Animals walk into the barn when winter comes and back out in spring. They eat every day, herds grow as young are born, and the village vet comes when they fall sick.</p></div>
+      <div class="feat"><h3>Town and management</h3><p>As your farm grows, new families move into the village next door. Take startup loans at the local bank and get a farm review every January. Start in the Gyeonggi plains, Honam plains, Gyeongbuk inland or Gangwon highlands.</p></div>
+    </div>
+    <p class="note ko">한국어, 영어를 지원합니다. 가로 화면 전용이며 오프라인으로 플레이할 수 있습니다. 광고는 사용자가 원할 때만 보는 보상형 광고만 있습니다.</p>
+    <p class="note en">Available in English and Korean. Landscape only, and plays offline. All ads are optional rewarded ads that you choose to watch.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="links ko"><a href="privacy.html">개인정보처리방침</a> <a href="mailto:happylucky3817@gmail.com">문의</a> <a href="../">다른 게임</a></p>
+    <p class="links en"><a href="privacy.html">Privacy Policy</a> <a href="mailto:happylucky3817@gmail.com">Contact</a> <a href="../">More games</a></p>
+    <p class="biz" style="font-size:12px; word-break:keep-all">해피럭키 · 사업자등록번호 644-72-00544 · 통신판매업 신고 제2026-경기시흥-2733호</p>
+    <p>&copy; 2026 <a href="../">HappyLucky</a></p>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true">
+  <img id="v-img" alt="">
+  <button class="prev" id="v-prev" aria-label="Previous">&lsaquo;</button>
+  <button class="next" id="v-next" aria-label="Next">&rsaquo;</button>
+  <button class="close" id="v-close" aria-label="Close">&times;</button>
+  <div class="count" id="v-count"></div>
+</div>
+
+<script>
+  // 스크린샷 확대 보기. 지금 언어의 스크린샷 묶음 안에서 넘긴다.
+  (function(){
+    var v = document.getElementById('viewer'), img = document.getElementById('v-img'), count = document.getElementById('v-count');
+    var list = [], at = 0, sx = null;
+    function show(i){
+      at = (i + list.length) % list.length;
+      img.src = list[at].src; img.alt = list[at].alt; img.className = list[at].className;
+      var d = list[at].getAttribute('data-desc') || '';
+      count.innerHTML = '<b></b><span></span> <small></small>';
+      count.querySelector('b').textContent = list[at].alt; count.querySelector('span').textContent = d; count.querySelector('small').textContent = '  ' + (at + 1) + ' / ' + list.length;
+    }
+    function open(el){
+      list = Array.prototype.slice.call(el.closest('.shots').querySelectorAll('img'));
+      show(list.indexOf(el)); v.classList.add('on'); document.body.style.overflow = 'hidden';
+    }
+    function close(){ v.classList.remove('on'); document.body.style.overflow = ''; }
+    document.querySelectorAll('.shots img').forEach(function(el){ el.addEventListener('click', function(){ open(el); }); });
+    document.getElementById('v-prev').addEventListener('click', function(e){ e.stopPropagation(); show(at - 1); });
+    document.getElementById('v-next').addEventListener('click', function(e){ e.stopPropagation(); show(at + 1); });
+    document.getElementById('v-close').addEventListener('click', close);
+    v.addEventListener('click', function(e){ if (e.target === v) close(); });
+    document.addEventListener('keydown', function(e){
+      if (!v.classList.contains('on')) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(at - 1); else if (e.key === 'ArrowRight') show(at + 1);
+    });
+    v.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, { passive: true });
+    v.addEventListener('touchend', function(e){
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+    });
+  })();
+
+
+  function setLang(l){
+    document.body.setAttribute('data-lang', l);
+    document.documentElement.lang = l;
+    document.getElementById('b-ko').classList.toggle('on', l === 'ko');
+    document.getElementById('b-en').classList.toggle('on', l === 'en');
+    try { localStorage.setItem('lang', l); } catch(e){}
+  }
+  (function(){
+    var l = null;
+    try { l = localStorage.getItem('lang'); } catch(e){}
+    if (!l) l = /^ko/i.test(navigator.language || '') ? 'ko' : 'en';
+    setLang(l);
+  })();
+</script>
+<script src="../stars.js"></script>
+</body>
+</html>
