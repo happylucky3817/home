@@ -1,23 +1,29 @@
 {
   "effective": "2026-12-13",
-  "updated": "2026-12-13",
+  "updated": "2026-12-15",
   "local_data": {
     "ko": [
       "농장 진행(농장 3개까지): 날짜, 자금, 대출, 땅, 지도 위 밭·건물·도로·수로·울타리·나무, 작물과 창고 재고, 농기계, 가축, 마을 인구와 시설, 시세 기록, 연간 평가 기록",
       "광고 보상 기록: 광고로 비 부르기와 시세 올리기를 쓴 달",
       "설정: 언어, 음악·효과음·진동 켜기/끄기",
+      "프리미엄을 구매했는지 여부(앱을 켤 때마다 Google Play 구매 내역과 다시 맞춥니다)",
       "개발자용 운영자 모드 설정(일반 사용자는 쓰지 않습니다)"
     ],
     "en": [
       "Farm progress (up to 3 farms): date, money, loans, land, fields, buildings, roads, ditches, fences and trees on the map, crops and storage, machines, livestock, town population and facilities, price history, yearly reviews",
       "Ad reward history: the months in which you used an ad to call rain or raise prices",
       "Settings: language, music, sound effects and vibration on or off",
+      "Whether you bought Premium (checked again against your Google Play purchases each time the app starts)",
       "Developer-only operator mode settings (not used by players)"
     ]
   },
   "currency": {
     "ko": "본 앱의 돈(원)은 게임 안에서만 쓰는 숫자입니다. 현금이나 경품으로 바꿀 수 없고 돈으로 구매할 수도 없습니다.",
     "en": "Money (won) in the app is a number used only inside the game. It cannot be bought with real money or exchanged for cash or prizes."
+  },
+  "purchase": {
+    "ko": "본 앱은 프리미엄 상품(일회성 구매, 정기 결제 아님)을 판매합니다. 구매하면 광고를 보지 않고 보상을 바로 받고, 기본 6구역을 넘어 땅을 계속 살 수 있습니다.",
+    "en": "The app sells a Premium item (a one-time purchase, not a subscription). It gives rewards right away without watching ads and lets you keep buying land beyond the 6 plots of the base game."
   },
   "ads": {
     "banner": false,
@@ -34,8 +40,8 @@
   },
   "version_check": true,
   "network_extra": {
-    "ko": "본 앱에는 다른 사용자와 대화하거나 데이터를 주고받는 기능이 없습니다. 인앱 상품을 구매할 수 있는지 확인하기 위해 앱을 실행할 때 https://happylucky3817.github.io/home/iap.json 파일도 요청합니다(지금은 판매하는 상품이 없습니다). 이 요청에도 사용자 정보가 담기지 않으며, 접속 기록은 위와 같이 GitHub 개인정보 처리방침을 따릅니다.",
-    "en": "The app has no features for chatting or exchanging data with other users. The app also requests https://happylucky3817.github.io/home/iap.json when it starts, to check whether in-app items can be bought (no items are on sale at the moment). This request also contains no user information, and access logs fall under the GitHub Privacy Statement as described above."
+    "ko": "본 앱에는 다른 사용자와 대화하거나 데이터를 주고받는 기능이 없습니다. 인앱 상품을 지금 구매할 수 있는지 확인하기 위해 앱을 실행할 때와 구매 버튼을 누를 때 https://happylucky3817.github.io/home/iap.json 파일도 요청합니다. 이 요청에도 사용자 정보가 담기지 않으며, 접속 기록은 위와 같이 GitHub 개인정보 처리방침을 따릅니다.",
+    "en": "The app has no features for chatting or exchanging data with other users. The app also requests https://happylucky3817.github.io/home/iap.json when it starts and when you tap a purchase button, to check whether in-app items can be bought right now. This request also contains no user information, and access logs fall under the GitHub Privacy Statement as described above."
   },
   "permissions": [
     {
@@ -50,8 +56,8 @@
     },
     {
       "name": "com.android.vending.BILLING",
-      "ko": "Google Play 결제 시스템으로 인앱 상품을 구매하고 복원합니다. 지금은 판매하는 상품이 없습니다.",
-      "en": "To buy and restore in-app items through Google Play's billing system. No items are on sale at the moment."
+      "ko": "Google Play 결제 시스템으로 인앱 상품을 구매하고 복원합니다.",
+      "en": "To buy and restore in-app items through Google Play's billing system."
     },
     {
       "name": "ACCESS_NETWORK_STATE",
