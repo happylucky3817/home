@@ -3,95 +3,208 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>삐약 스쿨 (Ppiyak School) - Coming Soon</title>
-<meta name="description" content="삐약 스쿨 — 만 6~8세를 위한 학습 앱. 한글, 영어, 수학, 미술을 한 앱에서 배웁니다. 출시 준비 중입니다.">
+<title>삐약 스쿨 (Ppiyak School)</title>
+<meta name="description" content="삐약 스쿨. 만 6~8세 아이가 한글, 영어, 수학, 미술을 그림과 소리로 배우고, 공부해서 모은 별로 삐약이를 돌보는 학습 앱.">
 <meta property="og:title" content="삐약 스쿨 (Ppiyak School)">
-<meta property="og:description" content="만 6~8세를 위한 한글, 영어, 수학, 미술 학습 앱. Coming Soon">
-<meta property="og:image" content="img/icon.png">
+<meta property="og:description" content="한글, 영어, 수학, 미술을 그림과 소리로 배우고, 공부해서 모은 별로 삐약이를 돌보는 초등 저학년 학습 앱입니다.">
+<meta property="og:image" content="img/feature_ko.jpg">
 <link rel="icon" href="img/icon.png">
+<!-- 이 파일은 tools/build_pages.ps1 이 page.json 으로 만든다. 직접 고치지 말고 page.json 을 고친다. -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../theme.css">
 <style>
-  /* 공통 테마는 ../theme.css. 여기는 Coming Soon 페이지에만 있는 것 */
-  .wrap{max-width:900px; margin:0 auto; padding:0 20px}
-  .top{max-width:900px}
+  /* 공통 테마는 ../theme.css. 여기는 소개 페이지에만 있는 것 */
+  .wrap{max-width:960px; margin:0 auto; padding:0 20px}
+  img.pixel{image-rendering:pixelated}
 
-  header{text-align:center; padding:30px 0 50px}
-  .icon{width:140px; height:140px; border-radius:32px; border:2.5px solid var(--line); box-shadow:0 6px 0 var(--line); background:#fff}
-  h1{font-size:46px; font-weight:800; margin-top:18px; line-height:1.3}
-  .soon{
-    display:inline-block; margin-top:18px; padding:8px 26px; border-radius:999px;
-    font-size:20px; font-weight:800; letter-spacing:4px; color:var(--ink); background:#ffd84d;
-    border:2.5px solid var(--line); box-shadow:0 4px 0 var(--line);
+  .notice{max-width:960px; margin:16px auto 0; padding:0 20px}
+  .notice p{background:var(--card); border:2.5px solid var(--line); border-radius:14px; box-shadow:0 4px 0 var(--line); padding:10px 16px; font-size:15px; font-weight:700; text-align:center}
+
+  header{text-align:center; padding:20px 0 40px}
+  .feature{width:100%; max-width:960px; border-radius:20px; border:2.5px solid var(--line); box-shadow:0 6px 0 var(--line); display:block; margin:0 auto}
+  .tagline{color:var(--muted); font-size:18px; font-weight:700; margin-top:24px}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; margin-top:22px; padding:11px 26px 11px 14px; border-radius:999px; font-weight:800; font-size:18px;
+    background:var(--green); color:#fff; border:2.5px solid var(--line); box-shadow:0 5px 0 var(--line); transition:transform .15s, box-shadow .15s;
   }
-  .tagline{color:var(--muted); font-size:18px; font-weight:700; margin-top:22px}
+  .btn:hover{text-decoration:none; transform:translateY(-2px); box-shadow:0 7px 0 var(--line)}
+  .btn svg{width:34px; height:34px; flex:none; padding:6px 6px 6px 8px; background:#fff; border-radius:50%}
+  .btn.off{cursor:default; user-select:none; opacity:.45; filter:grayscale(1)}
+  .btn.off:hover{transform:none; box-shadow:0 5px 0 var(--line)}
+  .btn-note{color:var(--muted); font-size:13px; font-weight:700; margin-top:12px}
 
-  section{padding:10px 0 50px}
-  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px}
+  section{padding:40px 0}
+  .lead{color:var(--muted); margin-bottom:24px}
+  .story{padding:24px 26px; font-size:16.5px}
+  .shots{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:16px}
+  .shots img{width:100%; border-radius:14px; border:2.5px solid var(--line); box-shadow:0 4px 0 var(--line); display:block; cursor:zoom-in; transition:transform .15s}
+  .shots img:hover{transform:translateY(-2px)}
+  .shots figure{margin:0}
+  .shots figcaption{margin-top:10px; font-size:13.5px; line-height:1.5; color:var(--muted)}
+  .shots figcaption b{display:block; color:var(--txt); font-size:14px; font-weight:800; margin-bottom:2px}
+  .shots figcaption span{display:block}
+
+  /* 스크린샷 확대 보기: 누르면 열리고, 좌우 버튼·화살표 키·밀기로 넘기고, 바깥·닫기·Esc 로 닫는다 */
+  .viewer{position:fixed; inset:0; z-index:100; background:rgba(4,6,14,.94); display:none; align-items:center; justify-content:center; touch-action:pan-y}
+  .viewer.on{display:flex}
+  .viewer img{max-width:calc(100vw - 140px); max-height:calc(100vh - 80px); border-radius:8px; box-shadow:0 10px 50px rgba(0,0,0,.7); user-select:none}
+  .viewer img.pixel{image-rendering:pixelated}
+  .viewer button{position:absolute; background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.18); border-radius:50%; width:48px; height:48px; font-size:24px; line-height:1; cursor:pointer}
+  .viewer button:hover{background:rgba(255,255,255,.18)}
+  .viewer .prev{left:20px; top:50%; transform:translateY(-50%)}
+  .viewer .next{right:20px; top:50%; transform:translateY(-50%)}
+  .viewer .close{right:20px; top:20px; font-size:22px}
+  .viewer .count{position:absolute; bottom:18px; left:0; right:0; text-align:center; color:#c9c2d6; font-size:14px; padding:0 70px}
+  .viewer .count b{color:#fff; margin-right:8px}
+  @media (max-width:600px){
+    .viewer img{max-width:100vw; max-height:calc(100vh - 110px); border-radius:0}
+    .viewer .prev, .viewer .next{top:auto; bottom:8px; transform:none; width:44px; height:44px}
+    .viewer .close{top:12px; right:12px}
+  }
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px}
   .feat{padding:20px 22px}
-  .feat h3{font-size:18px; font-weight:800; margin-bottom:6px; color:var(--link)}
+  .feat h3{font-size:17px; font-weight:800; margin-bottom:6px; color:var(--link)}
   .feat p{color:var(--muted); font-size:15px}
-  .note{color:var(--muted); font-size:14px; margin-top:24px}
+  .note{color:var(--muted); font-size:14px; margin-top:26px}
+  .credits{color:var(--muted); font-size:12px; margin-top:16px; border-top:2px solid var(--rule); padding-top:12px}
+  .credits p + p{margin-top:4px}
 
-  footer{border-top:2.5px solid var(--rule); padding:30px 0; color:var(--muted); font-size:14px; text-align:center}
+  footer{border-top:2.5px solid var(--rule); padding:34px 0; color:var(--muted); font-size:14px; text-align:center}
   footer p + p{margin-top:6px}
-  @media (max-width:420px){ h1{font-size:36px} }
+  footer .links a{margin:0 8px; font-weight:700}
+  .divider{display:none}
+  @media (max-width:420px){ .shots{grid-template-columns:repeat(2,1fr)} }
 </style>
 </head>
 <body data-lang="ko">
 
-<div>
-  <div class="top">
-    <a class="home" href="../">&larr; HappyLucky</a>
-    <div class="lang">
-      <button id="b-ko" class="on" onclick="setLang('ko')">한국어</button>
-      <button id="b-en" onclick="setLang('en')">English</button>
-    </div>
+<div class="top">
+  <a class="home" href="../">&larr; HappyLucky</a>
+  <div class="lang">
+    <button id="b-ko" class="on" onclick="setLang('ko')">한국어</button>
+    <button id="b-en" onclick="setLang('en')">English</button>
   </div>
-  <header>
-    <div class="wrap">
-      <img class="icon" src="img/icon.png" alt="">
-      <h1 class="ko">삐약 스쿨</h1>
-      <h1 class="en">Ppiyak School</h1>
-      <div class="soon">COMING SOON</div>
-      <p class="tagline ko">만 6~8세를 위한 학습 앱. 한글, 영어, 수학, 미술 네 과목을 한 앱에서 배웁니다.</p>
-      <p class="tagline en">A learning app for ages 6 to 8. Korean, English, math, and art, all in one app.</p>
-    </div>
-  </header>
 </div>
+
+<header>
+  <div class="wrap">
+    <img class="feature ko" src="img/feature_ko.jpg" alt="삐약 스쿨">
+    <img class="feature en" src="img/feature_en.jpg" alt="Ppiyak School">
+    <p class="tagline ko">한글, 영어, 수학, 미술을 그림과 소리로 배우고, 공부해서 모은 별로 삐약이를 돌보는 초등 저학년 학습 앱입니다.</p>
+    <p class="tagline en">Korean Hangul, English, math and art for ages 6 to 8, with a chick to care for using stars earned by studying.</p>
+    <a class="btn ko" href="https://play.google.com/store/apps/details?id=com.happylucky.ppiyakschool&amp;hl=ko-KR"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#34A853" d="M1.2 .6 13.6 13l4-4L3.3.8C2.5.3 1.7.3 1.2.6z"/><path fill="#4285F4" d="M1.2.6C.9.9.7 1.4.7 2v22c0 .6.2 1.1.5 1.4L13.6 13z"/><path fill="#EA4335" d="M1.2 25.4 13.6 13l4 4-14.3 8.2c-.8.5-1.6.5-2.1.2z"/><path fill="#FBBC04" d="m17.6 9-4 4 4 4 4.6-2.6c1.1-.6 1.1-2.2 0-2.8z"/></svg>비공개 테스트</a>
+    <a class="btn en" href="https://play.google.com/store/apps/details?id=com.happylucky.ppiyakschool&amp;hl=en-US"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#34A853" d="M1.2 .6 13.6 13l4-4L3.3.8C2.5.3 1.7.3 1.2.6z"/><path fill="#4285F4" d="M1.2.6C.9.9.7 1.4.7 2v22c0 .6.2 1.1.5 1.4L13.6 13z"/><path fill="#EA4335" d="M1.2 25.4 13.6 13l4 4-14.3 8.2c-.8.5-1.6.5-2.1.2z"/><path fill="#FBBC04" d="m17.6 9-4 4 4 4 4.6-2.6c1.1-.6 1.1-2.2 0-2.8z"/></svg>Closed test</a>
+    <p class="btn-note ko">테스터로 등록된 Google 계정에서만 열립니다.</p>
+    <p class="btn-note en">Opens only for Google accounts registered as testers.</p>
+  </div>
+</header>
 
 <section>
   <div class="wrap">
-    <h2 class="ko">이렇게 배워요</h2>
-    <h2 class="en">How it works</h2>
+    <h2 class="ko">스크린샷</h2>
+    <h2 class="en">Screenshots</h2>
+    <div class="shots ko">
+      <figure><img class="" src="img/ss_ko_01.jpg" alt="홈 화면" data-desc="한글, 영어, 수학, 미술 과목 탭과 스티커북, 삐약이 방" loading="lazy"><figcaption><b>홈 화면</b><span>한글, 영어, 수학, 미술 과목 탭과 스티커북, 삐약이 방</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_02.jpg" alt="한글" data-desc="그림을 보고 빈칸에 들어갈 글자 고르기" loading="lazy"><figcaption><b>한글</b><span>그림을 보고 빈칸에 들어갈 글자 고르기</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_03.jpg" alt="영어" data-desc="그림 단어 카드와 따라 말하기 마이크" loading="lazy"><figcaption><b>영어</b><span>그림 단어 카드와 따라 말하기 마이크</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_04.jpg" alt="수학" data-desc="그림과 함께 푸는 덧셈" loading="lazy"><figcaption><b>수학</b><span>그림과 함께 푸는 덧셈</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_05.jpg" alt="미술" data-desc="물고기 색칠하기" loading="lazy"><figcaption><b>미술</b><span>물고기 색칠하기</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_06.jpg" alt="칭찬" data-desc="정답을 맞히면 삐약이가 칭찬" loading="lazy"><figcaption><b>칭찬</b><span>정답을 맞히면 삐약이가 칭찬</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_07.jpg" alt="삐약이 방" data-desc="딸기를 먹는 삐약이와 배부름, 기분, 친밀도" loading="lazy"><figcaption><b>삐약이 방</b><span>딸기를 먹는 삐약이와 배부름, 기분, 친밀도</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_08.jpg" alt="스티커북" data-desc="회차를 마칠 때마다 모으는 스티커" loading="lazy"><figcaption><b>스티커북</b><span>회차를 마칠 때마다 모으는 스티커</span></figcaption></figure>
+    </div>
+    <div class="shots en">
+      <figure><img class="" src="img/ss_en_01.jpg" alt="Home" data-desc="Hangul, English, Math and Art tabs with the sticker book and Ppiyak&#39;s room" loading="lazy"><figcaption><b>Home</b><span>Hangul, English, Math and Art tabs with the sticker book and Ppiyak&#39;s room</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_02.jpg" alt="Hangul" data-desc="Choose the missing letter from a picture hint" loading="lazy"><figcaption><b>Hangul</b><span>Choose the missing letter from a picture hint</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_03.jpg" alt="English" data-desc="A picture word card with the speaking microphone" loading="lazy"><figcaption><b>English</b><span>A picture word card with the speaking microphone</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_04.jpg" alt="Math" data-desc="Addition with pictures" loading="lazy"><figcaption><b>Math</b><span>Addition with pictures</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_05.jpg" alt="Art" data-desc="Coloring a fish" loading="lazy"><figcaption><b>Art</b><span>Coloring a fish</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_06.jpg" alt="Well done" data-desc="Ppiyak cheers for a correct answer" loading="lazy"><figcaption><b>Well done</b><span>Ppiyak cheers for a correct answer</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_07.jpg" alt="Ppiyak&#39;s room" data-desc="Ppiyak eating a strawberry, with fullness, mood and friendship" loading="lazy"><figcaption><b>Ppiyak&#39;s room</b><span>Ppiyak eating a strawberry, with fullness, mood and friendship</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_08.jpg" alt="Sticker book" data-desc="A new sticker for every finished lesson" loading="lazy"><figcaption><b>Sticker book</b><span>A new sticker for every finished lesson</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <h2 class="ko">앱 소개</h2>
+    <h2 class="en">Features</h2>
+    <p class="lead ko">삐약 스쿨은 만 6~8세 아이가 한글, 영어, 수학, 미술을 한 앱에서 배우는 학습 앱입니다. 문제와 안내를 소리로 읽어 주고, 그림을 보고 큰 버튼을 눌러 답하기 때문에 글을 처음 배우는 아이도 혼자 시작할 수 있습니다. 공부를 마치면 별과 스티커를 받고, 모은 별로 삐약이 방에서 삐약이를 먹이고 방을 꾸밉니다.</p>
+    <p class="lead en">Ppiyak School is a learning app for children aged 6 to 8, covering Korean Hangul, English, math and art in one place. Every question and instruction is read aloud, and answers are chosen by tapping pictures or large buttons, so early readers can start on their own. Each finished lesson earns stars and a sticker, and the stars are spent caring for Ppiyak the chick and decorating its room.</p>
     <div class="grid ko">
-      <div class="feat"><h3>네 과목을 한 앱에서</h3><p>한글은 자음과 모음부터 문장까지, 영어는 단어부터 회화까지, 수학은 수 세기부터 곱셈 기초까지, 미술은 색 섞기, 따라 그리기, 색칠하기를 배웁니다.</p></div>
-      <div class="feat"><h3>44개 단원, 레벨 3개씩</h3><p>한글 10개, 영어 14개, 수학 12개, 미술 8개 단원. 단원마다 레벨 3개가 있고, 앞 레벨을 마치면 다음 레벨이 열립니다.</p></div>
-      <div class="feat"><h3>듣고 따라 말하기</h3><p>문제는 소리로 읽어 줍니다. 영어 과목에서는 마이크로 따라 말하면 맞은 단어를 표시해 줍니다.</p></div>
-      <div class="feat"><h3>짧고 즐겁게</h3><p>실패 화면과 제한 시간이 없고, 마치면 스티커를 받습니다. 미술 과목에는 자유 그리기와 내 작품 모음이 있습니다.</p></div>
+      <div class="feat"><h3>네 과목을 한 앱에서</h3><p>한글 자모와 낱말, 영어 단어와 따라 말하기, 수 세기와 덧셈, 색칠과 그리기를 44개 단원에서 단원마다 세 단계로 배웁니다.</p></div>
+      <div class="feat"><h3>혼자서도 할 수 있는 화면</h3><p>문제와 안내를 소리로 읽어 주고, 그림을 보고 큰 버튼을 눌러 답합니다. 영어 따라 말하기에서는 내 목소리를 다시 들어 볼 수 있습니다.</p></div>
+      <div class="feat"><h3>공부가 즐거워지는 보상</h3><p>회차를 마치면 별과 스티커를 받고, 별로 삐약이를 먹이고 방을 꾸밉니다. 보호자가 삐약이 방에 가는 조건을 정할 수 있습니다.</p></div>
+      <div class="feat"><h3>안심하고 쓰는 앱</h3><p>회원가입, 광고, 인앱 결제, 인터넷 통신이 없습니다. 영어 따라 말하기의 음성 인식은 기기 안에서만 처리하며 아이 목소리는 기기 밖으로 나가지 않습니다.</p></div>
     </div>
     <div class="grid en">
-      <div class="feat"><h3>Four subjects in one app</h3><p>Korean from letters to sentences, English from words to conversation, math from counting to early multiplication, and art with color mixing, tracing, and coloring.</p></div>
-      <div class="feat"><h3>44 topics, three levels each</h3><p>10 Korean, 14 English, 12 math, and 8 art topics. Each topic has three levels. Finish one level to open the next.</p></div>
-      <div class="feat"><h3>Listen and speak</h3><p>Questions are read aloud. In English, speak into the microphone and the words you got right light up.</p></div>
-      <div class="feat"><h3>Short and fun</h3><p>No fail screens, no timers, and a sticker at the end. The art subject adds free drawing and a gallery of your work.</p></div>
+      <div class="feat"><h3>Four subjects in one app</h3><p>Hangul letters and words, English words and speaking practice, counting and addition, coloring and drawing, across 44 units with three levels each.</p></div>
+      <div class="feat"><h3>Made for young learners</h3><p>Every question is read aloud, and answers are chosen by tapping pictures or large buttons. In English speaking practice, children can play back their own voice.</p></div>
+      <div class="feat"><h3>Rewards that keep kids going</h3><p>Each lesson earns stars and a sticker, and stars feed Ppiyak and decorate its room. Parents decide when the room is available.</p></div>
+      <div class="feat"><h3>Safe to use</h3><p>No sign-up, ads, in-app purchases or internet use. Speech for the English exercises is recognized on the device only, and the child&#39;s voice never leaves the device.</p></div>
     </div>
-    <p class="note ko">계정 가입 없이 사용합니다. 어린이에게 맞게 설정한 광고(맞춤 광고 없음)가 포함되며, 잠긴 단원은 보호자 확인을 거쳐 열 수 있습니다. 휴대폰과 태블릿을 지원합니다. 개발 중인 앱이라 내용은 출시 전에 바뀔 수 있습니다.</p>
-    <p class="note en">No sign-up needed. Contains ads configured for children (no personalized ads), and locked topics can be opened after a parental check. Works on phones and tablets. This app is in development, and details may change before release.</p>
+    <p class="note ko">앱 화면과 음성 안내는 한국어입니다. 세로 화면에 맞춰져 있고 인터넷 없이 사용할 수 있습니다. 광고와 인앱 결제가 없습니다.</p>
+    <p class="note en">The app&#39;s on-screen text and spoken guidance are in Korean. Designed for portrait use and works offline. No ads and no in-app purchases.</p>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <p class="ko">문의: <a href="mailto:happylucky3817@gmail.com">happylucky3817@gmail.com</a></p>
-    <p class="en">Contact: <a href="mailto:happylucky3817@gmail.com">happylucky3817@gmail.com</a></p>
+    <p class="links ko"><a href="privacy.html">개인정보처리방침</a> <a href="mailto:happylucky3817@gmail.com">문의</a> <a href="../">다른 앱</a></p>
+    <p class="links en"><a href="privacy.html">Privacy Policy</a> <a href="mailto:happylucky3817@gmail.com">Contact</a> <a href="../">More apps</a></p>
+    <p class="biz" style="font-size:12px; word-break:keep-all">해피럭키 · 사업자등록번호 644-72-00544 · 통신판매업 신고 제2026-경기시흥-2733호</p>
     <p>&copy; 2026 <a href="../">HappyLucky</a></p>
   </div>
 </footer>
 
+<div class="viewer" id="viewer" role="dialog" aria-modal="true">
+  <img id="v-img" alt="">
+  <button class="prev" id="v-prev" aria-label="Previous">&lsaquo;</button>
+  <button class="next" id="v-next" aria-label="Next">&rsaquo;</button>
+  <button class="close" id="v-close" aria-label="Close">&times;</button>
+  <div class="count" id="v-count"></div>
+</div>
+
 <script>
+  // 스크린샷 확대 보기. 지금 언어의 스크린샷 묶음 안에서 넘긴다.
+  (function(){
+    var v = document.getElementById('viewer'), img = document.getElementById('v-img'), count = document.getElementById('v-count');
+    var list = [], at = 0, sx = null;
+    function show(i){
+      at = (i + list.length) % list.length;
+      img.src = list[at].src; img.alt = list[at].alt; img.className = list[at].className;
+      var d = list[at].getAttribute('data-desc') || '';
+      count.innerHTML = '<b></b><span></span> <small></small>';
+      count.querySelector('b').textContent = list[at].alt; count.querySelector('span').textContent = d; count.querySelector('small').textContent = '  ' + (at + 1) + ' / ' + list.length;
+    }
+    function open(el){
+      list = Array.prototype.slice.call(el.closest('.shots').querySelectorAll('img'));
+      show(list.indexOf(el)); v.classList.add('on'); document.body.style.overflow = 'hidden';
+    }
+    function close(){ v.classList.remove('on'); document.body.style.overflow = ''; }
+    document.querySelectorAll('.shots img').forEach(function(el){ el.addEventListener('click', function(){ open(el); }); });
+    document.getElementById('v-prev').addEventListener('click', function(e){ e.stopPropagation(); show(at - 1); });
+    document.getElementById('v-next').addEventListener('click', function(e){ e.stopPropagation(); show(at + 1); });
+    document.getElementById('v-close').addEventListener('click', close);
+    v.addEventListener('click', function(e){ if (e.target === v) close(); });
+    document.addEventListener('keydown', function(e){
+      if (!v.classList.contains('on')) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(at - 1); else if (e.key === 'ArrowRight') show(at + 1);
+    });
+    v.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, { passive: true });
+    v.addEventListener('touchend', function(e){
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+    });
+  })();
+
+
   function setLang(l){
     document.body.setAttribute('data-lang', l);
     document.documentElement.lang = l;

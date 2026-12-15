@@ -192,7 +192,7 @@
       "date": "2026-10-28",
       "package": "com.happylucky.ppiyakschool",
       "type": "education",
-      "status": "dev",
+      "status": "test",
       "name": { "ko": "삐약 스쿨", "en": "Ppiyak School" },
       "genre": { "ko": "어린이 학습", "en": "Kids Learning" },
       "summary": {

@@ -1,0 +1,86 @@
+{
+  "name": {
+    "ko": "삐약 스쿨",
+    "en": "Ppiyak School"
+  },
+  "description": {
+    "ko": "삐약 스쿨. 만 6~8세 아이가 한글, 영어, 수학, 미술을 그림과 소리로 배우고, 공부해서 모은 별로 삐약이를 돌보는 학습 앱.",
+    "en": "Ppiyak School. Korean Hangul, English, math and art for ages 6 to 8, with a chick to care for using stars earned by studying."
+  },
+  "notice": {
+    "ko": "",
+    "en": ""
+  },
+  "tagline": {
+    "ko": "한글, 영어, 수학, 미술을 그림과 소리로 배우고, 공부해서 모은 별로 삐약이를 돌보는 초등 저학년 학습 앱입니다.",
+    "en": "Korean Hangul, English, math and art for ages 6 to 8, with a chick to care for using stars earned by studying."
+  },
+  "lead": {
+    "ko": "삐약 스쿨은 만 6~8세 아이가 한글, 영어, 수학, 미술을 한 앱에서 배우는 학습 앱입니다. 문제와 안내를 소리로 읽어 주고, 그림을 보고 큰 버튼을 눌러 답하기 때문에 글을 처음 배우는 아이도 혼자 시작할 수 있습니다. 공부를 마치면 별과 스티커를 받고, 모은 별로 삐약이 방에서 삐약이를 먹이고 방을 꾸밉니다.",
+    "en": "Ppiyak School is a learning app for children aged 6 to 8, covering Korean Hangul, English, math and art in one place. Every question and instruction is read aloud, and answers are chosen by tapping pictures or large buttons, so early readers can start on their own. Each finished lesson earns stars and a sticker, and the stars are spent caring for Ppiyak the chick and decorating its room."
+  },
+  "features": {
+    "ko": [
+      {
+        "title": "네 과목을 한 앱에서",
+        "text": "한글 자모와 낱말, 영어 단어와 따라 말하기, 수 세기와 덧셈, 색칠과 그리기를 44개 단원에서 단원마다 세 단계로 배웁니다."
+      },
+      {
+        "title": "혼자서도 할 수 있는 화면",
+        "text": "문제와 안내를 소리로 읽어 주고, 그림을 보고 큰 버튼을 눌러 답합니다. 영어 따라 말하기에서는 내 목소리를 다시 들어 볼 수 있습니다."
+      },
+      {
+        "title": "공부가 즐거워지는 보상",
+        "text": "회차를 마치면 별과 스티커를 받고, 별로 삐약이를 먹이고 방을 꾸밉니다. 보호자가 삐약이 방에 가는 조건을 정할 수 있습니다."
+      },
+      {
+        "title": "안심하고 쓰는 앱",
+        "text": "회원가입, 광고, 인앱 결제, 인터넷 통신이 없습니다. 영어 따라 말하기의 음성 인식은 기기 안에서만 처리하며 아이 목소리는 기기 밖으로 나가지 않습니다."
+      }
+    ],
+    "en": [
+      {
+        "title": "Four subjects in one app",
+        "text": "Hangul letters and words, English words and speaking practice, counting and addition, coloring and drawing, across 44 units with three levels each."
+      },
+      {
+        "title": "Made for young learners",
+        "text": "Every question is read aloud, and answers are chosen by tapping pictures or large buttons. In English speaking practice, children can play back their own voice."
+      },
+      {
+        "title": "Rewards that keep kids going",
+        "text": "Each lesson earns stars and a sticker, and stars feed Ppiyak and decorate its room. Parents decide when the room is available."
+      },
+      {
+        "title": "Safe to use",
+        "text": "No sign-up, ads, in-app purchases or internet use. Speech for the English exercises is recognized on the device only, and the child's voice never leaves the device."
+      }
+    ]
+  },
+  "screenshots": {
+    "ko": [
+      { "file": "img/ss_ko_01.jpg", "alt": "홈 화면", "desc": "한글, 영어, 수학, 미술 과목 탭과 스티커북, 삐약이 방" },
+      { "file": "img/ss_ko_02.jpg", "alt": "한글", "desc": "그림을 보고 빈칸에 들어갈 글자 고르기" },
+      { "file": "img/ss_ko_03.jpg", "alt": "영어", "desc": "그림 단어 카드와 따라 말하기 마이크" },
+      { "file": "img/ss_ko_04.jpg", "alt": "수학", "desc": "그림과 함께 푸는 덧셈" },
+      { "file": "img/ss_ko_05.jpg", "alt": "미술", "desc": "물고기 색칠하기" },
+      { "file": "img/ss_ko_06.jpg", "alt": "칭찬", "desc": "정답을 맞히면 삐약이가 칭찬" },
+      { "file": "img/ss_ko_07.jpg", "alt": "삐약이 방", "desc": "딸기를 먹는 삐약이와 배부름, 기분, 친밀도" },
+      { "file": "img/ss_ko_08.jpg", "alt": "스티커북", "desc": "회차를 마칠 때마다 모으는 스티커" }
+    ],
+    "en": [
+      { "file": "img/ss_en_01.jpg", "alt": "Home", "desc": "Hangul, English, Math and Art tabs with the sticker book and Ppiyak's room" },
+      { "file": "img/ss_en_02.jpg", "alt": "Hangul", "desc": "Choose the missing letter from a picture hint" },
+      { "file": "img/ss_en_03.jpg", "alt": "English", "desc": "A picture word card with the speaking microphone" },
+      { "file": "img/ss_en_04.jpg", "alt": "Math", "desc": "Addition with pictures" },
+      { "file": "img/ss_en_05.jpg", "alt": "Art", "desc": "Coloring a fish" },
+      { "file": "img/ss_en_06.jpg", "alt": "Well done", "desc": "Ppiyak cheers for a correct answer" },
+      { "file": "img/ss_en_07.jpg", "alt": "Ppiyak's room", "desc": "Ppiyak eating a strawberry, with fullness, mood and friendship" },
+      { "file": "img/ss_en_08.jpg", "alt": "Sticker book", "desc": "A new sticker for every finished lesson" }
+    ]
+  },
+  "note": {
+    "ko": "앱 화면과 음성 안내는 한국어입니다. 세로 화면에 맞춰져 있고 인터넷 없이 사용할 수 있습니다. 광고와 인앱 결제가 없습니다.",
+    "en": "The app's on-screen text and spoken guidance are in Korean. Designed for portrait use and works offline. No ads and no in-app purchases."
+  }
+}
