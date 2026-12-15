@@ -1,6 +1,6 @@
 {
     "effective":  "2026-12-14",
-    "updated":  "2026-12-14",
+    "updated":  "2026-12-15",
     "local_data":  {
                        "ko":  [
                                   "학습 기록: 과목별로 마친 레벨과 별, 열린 단원, 학습한 날, 오늘 학습한 횟수",
@@ -29,13 +29,13 @@
                          "body":  {
                                       "ko":  [
                                                  "영어 과목의 따라 말하기 문제에서 아이가 마이크 버튼을 누를 때만 마이크를 사용합니다. 말한 내용이 정답과 맞는지 확인하는 데만 쓰며, 그 밖의 때에는 소리를 듣지 않습니다.",
-                                                 "음성 인식은 앱 안에 들어 있는 인식기(Vosk)로 기기 안에서만 처리합니다. 인터넷을 쓰지 않으며, 아이의 말소리는 기기 밖으로 나가지 않습니다. Google 등 외부 음성 인식 서비스는 사용하지 않습니다.",
+                                                 "음성 인식은 앱 안에 들어 있는 두 인식기(Vosk, sherpa-onnx)로 기기 안에서만 처리합니다. 인터넷을 쓰지 않으며, 아이의 말소리는 기기 밖으로 나가지 않습니다. Google 등 외부 음성 인식 서비스는 사용하지 않습니다.",
                                                  "본 앱은 인식 결과를 정답과 비교하는 데만 쓰고 저장하지 않습니다. 개발자는 말소리나 인식 결과를 받지 않습니다.",
                                                  "Android 설정에서 본 앱의 마이크 권한을 끌 수 있습니다. 이때는 따라 말하기 문제만 쓸 수 없고 나머지 학습은 그대로 할 수 있습니다."
                                              ],
                                       "en":  [
                                                  "The app uses the microphone only when a child taps the microphone button in the English speaking exercises. It is used only to check whether what was said matches the answer, and the app does not listen at any other time.",
-                                                 "Speech is recognized entirely on the device by a recognizer built into the app (Vosk). It does not use the internet, and the child\u0027s speech never leaves the device. No external speech recognition service, such as Google\u0027s, is used.",
+                                                 "Speech is recognized entirely on the device by two recognizers built into the app (Vosk and sherpa-onnx). It does not use the internet, and the child\u0027s speech never leaves the device. No external speech recognition service, such as Google\u0027s, is used.",
                                                  "The app uses the recognized result only to compare it with the answer and does not store it. The developer never receives the speech or the result.",
                                                  "You can turn off the app\u0027s microphone permission in Android Settings; only the speaking exercises will be unavailable, and all other lessons work as usual."
                                              ]
