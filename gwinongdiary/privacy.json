@@ -1,17 +1,17 @@
 {
   "effective": "2026-12-13",
-  "updated": "2026-12-15",
+  "updated": "2026-12-24",
   "local_data": {
     "ko": [
-      "농장 진행(농장 3개까지): 날짜, 자금, 대출, 땅, 지도 위 밭·건물·도로·수로·울타리·나무, 작물과 창고 재고, 농기계, 가축, 마을 인구와 시설, 시세 기록, 연간 평가 기록",
-      "광고 보상 기록: 광고로 비 부르기와 시세 올리기를 쓴 달",
+      "농장 진행(농장 3개까지): 날짜, 자금, 대출과 예금, 땅, 지도 위 밭·건물·도로·수로·울타리·나무, 작물과 창고 재고, 예약 판매 설정, 농기계, 가축, 체험 농장, 마을 인구와 시설, 시세 기록, 연간 평가 기록",
+      "광고 보상 기록: 잠금을 푼 땅 구역과 대출 자격, 파산 보호의 남은 기간, 경영 지원금을 받은 해",
       "설정: 언어, 음악·효과음·진동 켜기/끄기",
       "프리미엄을 구매했는지 여부(앱을 켤 때마다 Google Play 구매 내역과 다시 맞춥니다)",
       "개발자용 운영자 모드 설정(일반 사용자는 쓰지 않습니다)"
     ],
     "en": [
-      "Farm progress (up to 3 farms): date, money, loans, land, fields, buildings, roads, ditches, fences and trees on the map, crops and storage, machines, livestock, town population and facilities, price history, yearly reviews",
-      "Ad reward history: the months in which you used an ad to call rain or raise prices",
+      "Farm progress (up to 3 farms): date, money, loans and savings, land, fields, buildings, roads, ditches, fences and trees on the map, crops and storage, reserved sale settings, machines, livestock, tour farm, town population and facilities, price history, yearly reviews",
+      "Ad reward history: land plots and loans you unlocked, time left on bankruptcy protection, and the year you received the farm support grant",
       "Settings: language, music, sound effects and vibration on or off",
       "Whether you bought Premium (checked again against your Google Play purchases each time the app starts)",
       "Developer-only operator mode settings (not used by players)"
@@ -22,16 +22,16 @@
     "en": "Money (won) in the app is a number used only inside the game. It cannot be bought with real money or exchanged for cash or prizes."
   },
   "purchase": {
-    "ko": "본 앱은 프리미엄 상품(일회성 구매, 정기 결제 아님)을 판매합니다. 구매하면 광고를 보지 않고 보상을 바로 받고, 기본 6구역을 넘어 땅을 계속 살 수 있습니다.",
-    "en": "The app sells a Premium item (a one-time purchase, not a subscription). It gives rewards right away without watching ads and lets you keep buying land beyond the 6 plots of the base game."
+    "ko": "본 앱은 프리미엄 상품(일회성 구매, 정기 결제 아님)을 판매합니다. 구매하면 광고를 보지 않고 보상을 바로 받고, 땅 구역과 저금리 대출의 잠금이 풀리며, 3배속을 쓸 수 있습니다.",
+    "en": "The app sells a Premium item (a one-time purchase, not a subscription). It gives rewards right away without watching ads, unlocks all land plots and low-interest loans, and adds 3x speed."
   },
   "ads": {
     "banner": false,
     "interstitial": false,
     "rewarded": true,
     "detail": {
-      "ko": "배너 광고와 전면 광고는 없습니다. 보상형 광고는 사용자가 직접 선택했을 때만 재생됩니다. 가뭄 때 비 부르기와 시장의 오늘 시세 +20% 에 쓰며, 각각 게임 속 한 달에 한 번입니다.",
-      "en": "There are no banner or interstitial ads. A rewarded ad plays only when you choose to watch it: to call rain during a drought, or to raise today's market prices by 20%. Each can be used once per in-game month."
+      "ko": "배너 광고와 전면 광고는 없습니다. 보상형 광고는 사용자가 직접 선택했을 때만 재생됩니다. 땅 구역 잠금 풀기, 저금리 대출 자격 얻기, 대출이 연체되었을 때 파산 보호와 경영 지원금 받기에 씁니다.",
+      "en": "There are no banner or interstitial ads. A rewarded ad plays only when you choose to watch it: to unlock a land plot, to qualify for a low-interest loan, or, when a loan is overdue, to receive bankruptcy protection or a farm support grant."
     }
   },
   "ump": {

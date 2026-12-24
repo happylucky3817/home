@@ -1,0 +1,12 @@
+{
+  "effective": "2026-12-24",
+  "updated": "2026-12-24",
+  "ads": false,
+  "products": [
+    {
+      "id": "unlock_all",
+      "ko": "전체 단원 열기",
+      "en": "Unlock All Units"
+    }
+  ]
+}

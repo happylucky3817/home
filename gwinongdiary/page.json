@@ -4,99 +4,163 @@
     "en": "Country Farm Diary"
   },
   "description": {
-    "ko": "귀농일기. 귀농한 작은 땅에서 논밭과 과수원, 목장을 갖춘 큰 농가로 키워 가는 한국 시골 농장 경영 시뮬레이션. 실제 영농 달력, 농기계 9종, 날씨와 시세.",
-    "en": "Country Farm Diary. Grow one small countryside plot into a Korean farm with paddies, orchards and ranches. A real farming calendar, 9 farm machines, weather and markets."
+    "ko": "귀농일기. 귀농한 작은 땅에서 논밭과 비닐하우스, 과수원, 가축 농장을 갖춘 큰 농가로 키워 가는 한국 시골 농장 경영 시뮬레이션. 실제 영농 달력, 작물 20여 종, 농기계 9종, 날씨와 시세.",
+    "en": "Country Farm Diary. Grow one small countryside plot into a Korean farm with paddies, greenhouses, orchards and livestock farms. A real farming calendar, 20-plus crops, 9 farm machines, weather and markets."
   },
   "notice": {
     "ko": "",
     "en": ""
   },
   "tagline": {
-    "ko": "작은 땅에서 논밭과 과수원, 목장을 갖춘 큰 농가로 키워 가는 한국 시골 농장 경영 시뮬레이션입니다.",
-    "en": "Move to the countryside with one small plot and grow it into a farm with paddies, orchards and ranches."
+    "ko": "작은 땅에서 논밭과 비닐하우스, 과수원, 가축 농장을 갖춘 큰 농가로 키워 가는 한국 시골 농장 경영 시뮬레이션입니다.",
+    "en": "Move to the countryside with one small plot and grow it into a farm with paddies, greenhouses, orchards and livestock farms."
   },
   "lead": {
-    "ko": "귀농한 작은 땅에서 시작해 논밭과 과수원, 목장까지 갖춘 큰 농가로 키워 가는 농장 경영 시뮬레이션입니다. 지도 위에 논밭과 창고, 축사, 농로와 수로를 직접 배치하고, 계절과 날씨에 맞춰 심고 거둡니다. 트랙터가 논을 갈고 콤바인이 벼를 거두고, 계절근로자가 고추를 따고 백로가 물가를 거니는 농촌의 하루를 지켜보는 재미가 있습니다.",
-    "en": "Start with one small plot in the countryside and grow it into a big farm with paddies, orchards and ranches. Lay out fields, storehouses, barns, farm roads and irrigation ditches anywhere on the map, then plant and harvest with the seasons. Watch tractors till the paddies, combines bring in the rice, seasonal crews pick peppers and egrets wander along the pond."
+    "ko": "귀농한 작은 땅에서 시작해 논밭과 비닐하우스, 과수원, 가축 농장을 갖춘 큰 농가로 키워 가는 농장 경영 시뮬레이션입니다. 지도 위에 밭과 건물, 도로와 수로를 직접 놓고, 계절과 날씨에 맞춰 심고 거두고, 오일장과 마트에 내다 팝니다. 트랙터가 논을 갈고 콤바인이 벼를 거두고, 계절근로자가 고추와 배를 따고, 트럭이 창고와 마을을 오가는 농촌의 하루를 지켜보는 재미가 있습니다.",
+    "en": "Start with one small plot in the countryside and grow it into a big farm with paddies, greenhouses, orchards and livestock farms. Place fields, buildings, roads and ditches on the map, plant and harvest with the seasons and weather, and sell at the five-day market and local stores. Watch tractors till the paddies, combines bring in the rice, seasonal crews pick peppers and pears, and trucks run between the storehouse and the village."
   },
   "features": {
     "ko": [
       {
         "title": "지도 위에 짓는 농장",
-        "text": "넓은 지도를 끌어 넘기며 논밭, 건물, 도로, 수로, 울타리를 원하는 곳에 배치합니다. 맞닿은 땅을 사서 농장을 넓히고, 양수장과 관정, 농수로와 파이프 관로로 논밭에 물을 댑니다."
+        "text": "넓은 지도를 끌어 넘기며 밭, 비닐하우스, 건물, 도로, 수로를 원하는 곳에 배치합니다. 맞닿은 땅을 사서 농장을 넓히고, 양수장과 관정, 농수로와 파이프 관로로 논밭에 물을 댑니다."
       },
       {
         "title": "실제 영농 달력",
-        "text": "벼, 감자, 고구마, 고추, 배추, 상추, 마늘, 양파, 콩 9종을 실제 영농 시기에 맞춰 심고 거둡니다. 고추와 상추는 한 번 심어 여러 번 거두고, 사과·배·복숭아·감나무 과수원도 가꿉니다."
+        "text": "벼, 감자, 고추, 배추, 마늘, 인삼, 수박 같은 노지 작물 16종과 딸기, 토마토, 참외 같은 비닐하우스 작물을 실제 영농 시기에 맞춰 심고 거둡니다. 사과, 배, 복숭아, 감, 감귤, 무화과, 매실 과수원도 가꿉니다."
       },
       {
         "title": "농기계와 일손",
-        "text": "경운기, 트랙터, 이앙기, 관리기, 콤바인, 땅속작물 수확기, 1톤 트럭, 도정기, 방제 드론. 기계가 모자라면 임대와 위탁을 쓰고, 고추와 과일은 계절근로자가 손으로 수확합니다. 거둔 작물은 트럭이 농로를 따라 창고와 마을로 나릅니다."
+        "text": "경운기, 트랙터, 이앙기, 관리기, 콤바인, 땅속작물 수확기, 1톤 트럭, 도정기, 방제 드론. 기계가 모자라면 임대와 위탁을 쓰고, 고추와 배추, 과일은 계절근로자가 수확합니다. 방제와 비료는 농장 전체에 한 번에 할 수 있습니다."
       },
       {
-        "title": "날씨와 시세",
-        "text": "사흘 날씨 예보와 늦서리, 가뭄, 장마, 폭염, 태풍, 우박. 원화로 표시하는 실제 출하 단위와 날마다 오르내리는 도매 시세, 공공비축미 수매와 공익직불금이 있습니다."
+        "title": "가축 농장",
+        "text": "한우, 젖소, 돼지, 닭, 오리, 흑염소를 키우고, 지역에 따라 흑돼지와 제주마도 키웁니다. 우유와 달걀을 출하하고, 다 자란 가축은 가축 시장에서 팝니다. 병이 들면 수의사가 찾아옵니다."
       },
       {
-        "title": "가축",
-        "text": "한우, 젖소, 돼지, 닭을 우사, 돈사, 계사에서 키웁니다. 겨울이면 축사로 걸어 들어가고 봄이면 걸어 나옵니다. 날마다 사료를 먹고, 새끼가 태어나 늘어나며, 병이 들면 가축병원 수의사를 부릅니다."
+        "title": "가공과 판매",
+        "text": "김치, 고춧가루, 떡, 딸기잼, 사과즙, 치즈를 만들어 오일장, 로컬 마트, 도매 공판장, 학교 급식, 대형 마트, 택배 직거래로 팝니다. 시세는 날마다 오르내리고, 목표 값을 정해 두면 값이 닿은 날 자동으로 팝니다."
       },
       {
-        "title": "마을과 경영",
-        "text": "농장이 커지면 귀농 가구가 늘어 이웃 마을에 한옥과 시골집이 들어섭니다. 들녘은행의 창업자금과 대출, 해마다 1월의 농장 평가. 경기 평야, 호남 평야, 경북 내륙, 강원 고랭지 중 지역을 골라 시작합니다."
+        "title": "날씨와 경영, 마을",
+        "text": "늦서리, 가뭄, 장마, 폭염, 태풍, 우박에 대비하고, 들녘은행의 대출과 예금, 월 결산과 해마다 받는 농장 평가로 살림을 꾸립니다. 농장이 커지면 이웃 마을도 커지고, 농촌 체험관이 들어서면 체험 농장으로 등록해 관광객을 받습니다. 지역은 6곳 중에서 고릅니다."
       }
     ],
     "en": [
       {
         "title": "Build on the map",
-        "text": "Scroll a large map and place fields, buildings, roads, ditches and fences wherever you like. Buy neighboring land to expand, and water your paddies with pump houses, wells, open ditches and buried pipes."
+        "text": "Scroll a large map and place fields, greenhouses, buildings, roads and ditches wherever you like. Buy neighboring land to expand, and water your fields with pump houses, wells, open ditches and buried pipes."
       },
       {
         "title": "A real Korean farming calendar",
-        "text": "Plant and harvest 9 crops on real Korean farming seasons: rice, potato, sweet potato, chili pepper, napa cabbage, lettuce, garlic, onion and soybean. Peppers and lettuce are picked again and again, and you can grow apple, pear, peach and persimmon orchards."
+        "text": "Plant and harvest 16 open-field crops such as rice, potato, chili pepper, napa cabbage, garlic, ginseng and watermelon, plus greenhouse crops such as strawberry, tomato and Korean melon, all on real farming seasons. Grow orchards of apple, pear, peach, persimmon, tangerine, fig and plum."
       },
       {
         "title": "Machines and crews",
-        "text": "Power tiller, tractor, rice transplanter, cultivator, combine, root crop harvester, 1-ton truck, rice mill and spraying drone. Rent machines or hire contractors when you are short, and let seasonal workers pick peppers and fruit by hand. Trucks haul the harvest along your farm roads to the storehouse and into town."
+        "text": "Power tiller, tractor, rice transplanter, cultivator, combine, root crop harvester, 1-ton truck, rice mill and spraying drone. Rent machines or hire contractors when you are short, and let seasonal workers pick peppers, cabbage and fruit. Spray or fertilize the whole farm at once."
       },
       {
-        "title": "Weather and markets",
-        "text": "A 3-day forecast, late spring frost, drought, monsoon, heat waves, typhoons and hail. Real shipping units in Korean won, wholesale prices that move every day, government rice purchases and yearly farm subsidies."
+        "title": "Livestock farms",
+        "text": "Raise Hanwoo cattle, dairy cows, pigs, chickens, ducks and black goats, plus black pigs and Jeju horses in certain regions. Ship milk and eggs, and sell grown animals at the livestock market. The vet visits when they fall sick."
       },
       {
-        "title": "Livestock",
-        "text": "Raise Hanwoo cattle, dairy cows, pigs and chickens in barns, pig houses and coops. Animals walk into the barn when winter comes and back out in spring. They eat every day, herds grow as young are born, and the village vet comes when they fall sick."
+        "title": "Processing and sales",
+        "text": "Make kimchi, chili powder, rice cakes, strawberry jam, apple juice and cheese, and sell through the five-day market, local store, wholesale market, school meals, big supermarket and direct delivery. Prices move every day, and you can set a target price to sell automatically."
       },
       {
-        "title": "Town and management",
-        "text": "As your farm grows, new families move into the village next door. Take startup loans at the local bank and get a farm review every January. Start in the Gyeonggi plains, Honam plains, Gyeongbuk inland or Gangwon highlands."
+        "title": "Weather, business and the village",
+        "text": "Prepare for late frost, drought, monsoon, heat waves, typhoons and hail. Run the farm with bank loans and savings, monthly statements and a yearly farm review. The village grows along with your farm, and once the experience center opens you can register as a tour farm and welcome visitors. Choose from 6 regions."
       }
     ]
   },
   "screenshots": {
     "ko": [
-      { "file": "img/ss_ko_01.jpg", "alt": "농가 전경", "desc": "땅을 사서 넓힌 농가 전경: 논밭, 과수원, 농로와 수로, 축사 목장" },
-      { "file": "img/ss_ko_02.jpg", "alt": "고추 따기", "desc": "계절근로자와 함께 고추를 따는 밭과 밭 정보" },
-      { "file": "img/ss_ko_03.jpg", "alt": "과수원", "desc": "사과·배·감이 익은 과수원과 과일을 따는 계절근로자" },
-      { "file": "img/ss_ko_04.jpg", "alt": "목장", "desc": "한우·돼지 목장과 가축 고르기" },
-      { "file": "img/ss_ko_05.jpg", "alt": "작물 고르기", "desc": "실제 영농 시기에 맞춘 작물 9종" },
-      { "file": "img/ss_ko_06.jpg", "alt": "농기계", "desc": "농기계 구매와 판매, 임대·위탁 요금" },
-      { "file": "img/ss_ko_07.jpg", "alt": "들녘은행", "desc": "귀농 정착 창업자금과 대출 상품" },
-      { "file": "img/ss_ko_08.jpg", "alt": "첫 화면", "desc": "모내기를 마친 논과 농가가 보이는 첫 화면" }
+      {
+        "file": "img/ss_ko_01.jpg",
+        "alt": "농가 전경",
+        "desc": "땅을 사서 넓힌 농가 전경: 논밭, 비닐하우스, 과수원 두 곳, 한우·젖소·닭 농장"
+      },
+      {
+        "file": "img/ss_ko_02.jpg",
+        "alt": "고추 따기",
+        "desc": "계절근로자가 고추를 따는 밭과 밭 정보 창"
+      },
+      {
+        "file": "img/ss_ko_03.jpg",
+        "alt": "과수원",
+        "desc": "배가 익은 과수원과 과수원 정보 창"
+      },
+      {
+        "file": "img/ss_ko_04.jpg",
+        "alt": "젖소 농장",
+        "desc": "우유 출하, 들이기, 자동 치료, 사료를 관리하는 젖소 농장"
+      },
+      {
+        "file": "img/ss_ko_05.jpg",
+        "alt": "오일장",
+        "desc": "장날 행사와 공공비축미 수매, 창고에 있는 작물 판매"
+      },
+      {
+        "file": "img/ss_ko_06.jpg",
+        "alt": "농산물 가공센터",
+        "desc": "김치, 고춧가루, 떡, 잼 만들기"
+      },
+      {
+        "file": "img/ss_ko_07.jpg",
+        "alt": "면사무소",
+        "desc": "계약 재배 제안과 마을 시설 지원"
+      },
+      {
+        "file": "img/ss_ko_08.jpg",
+        "alt": "첫 화면",
+        "desc": "모내기 철 시골 농가가 보이는 첫 화면"
+      }
     ],
     "en": [
-      { "file": "img/ss_en_01.jpg", "alt": "Your farm", "desc": "An expanded farm: paddies, fields, an orchard, farm roads, ditches and pastures" },
-      { "file": "img/ss_en_02.jpg", "alt": "Pepper harvest", "desc": "Seasonal workers picking chili peppers, with field details" },
-      { "file": "img/ss_en_03.jpg", "alt": "Orchard", "desc": "An orchard of ripe apples, pears and persimmons with pickers at work" },
-      { "file": "img/ss_en_04.jpg", "alt": "Ranch", "desc": "Cattle and pig pastures, choosing livestock" },
-      { "file": "img/ss_en_05.jpg", "alt": "Crops", "desc": "Choosing a crop: 9 crops on a real farming calendar" },
-      { "file": "img/ss_en_06.jpg", "alt": "Machines", "desc": "Farm machines: buy, sell and rental rates" },
-      { "file": "img/ss_en_07.jpg", "alt": "Local bank", "desc": "The local bank: startup loans and other loan products" },
-      { "file": "img/ss_en_08.jpg", "alt": "Title screen", "desc": "The title screen, with freshly planted paddies and the farmhouse" }
+      {
+        "file": "img/ss_en_01.jpg",
+        "alt": "Your farm",
+        "desc": "An expanded farm: paddies, a greenhouse, two orchards, and cattle, dairy and chicken farms"
+      },
+      {
+        "file": "img/ss_en_02.jpg",
+        "alt": "Pepper harvest",
+        "desc": "Seasonal workers picking chili peppers, with the field window"
+      },
+      {
+        "file": "img/ss_en_03.jpg",
+        "alt": "Orchard",
+        "desc": "A pear orchard ready for harvest, with the orchard window"
+      },
+      {
+        "file": "img/ss_en_04.jpg",
+        "alt": "Dairy farm",
+        "desc": "A dairy farm and its window: ship milk, add cows, auto treatment and feed"
+      },
+      {
+        "file": "img/ss_en_05.jpg",
+        "alt": "Five-day market",
+        "desc": "Market day event, government rice purchase and selling what is in storage"
+      },
+      {
+        "file": "img/ss_en_06.jpg",
+        "alt": "Processing center",
+        "desc": "Making kimchi, chili powder, rice cakes and jam"
+      },
+      {
+        "file": "img/ss_en_07.jpg",
+        "alt": "Township office",
+        "desc": "Contract farming offers and village facilities"
+      },
+      {
+        "file": "img/ss_en_08.jpg",
+        "alt": "Title screen",
+        "desc": "A countryside farm in rice-planting season"
+      }
     ]
   },
   "note": {
-    "ko": "한국어, 영어를 지원합니다. 가로 화면 전용이며 오프라인으로 플레이할 수 있습니다. 광고는 사용자가 원할 때만 보는 보상형 광고만 있습니다.",
-    "en": "Available in English and Korean. Landscape only, and plays offline. All ads are optional rewarded ads that you choose to watch."
+    "ko": "한국어, 영어를 지원합니다. 가로 화면 전용이며 오프라인으로 플레이할 수 있습니다. 광고는 사용자가 원할 때만 보는 보상형 광고만 있으며, 광고 제거와 기능 제한 해제가 적용되는 프리미엄 상품(한 번 구매)을 판매합니다.",
+    "en": "Available in English and Korean. Landscape only, and plays offline. All ads are optional rewarded ads that you choose to watch. A one-time Premium purchase removes ads and unlocks every feature limit."
   }
 }
