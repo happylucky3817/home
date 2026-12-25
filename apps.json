@@ -282,9 +282,9 @@
       }
     },
     {
-      "id": "purrstitch",
+      "id": "jasunyang",
       "date": "2026-12-25",
-      "package": "com.happylucky.purrstitch",
+      "package": "com.happylucky.jasunyang",
       "type": "game",
       "status": "dev",
       "name": { "ko": "데굴데굴 자수냥", "en": "Purrstitch" },
