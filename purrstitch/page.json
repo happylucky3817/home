@@ -1,0 +1,158 @@
+{
+  "name": {
+    "ko": "데굴데굴 자수냥",
+    "en": "Purrstitch"
+  },
+  "description": {
+    "ko": "데굴데굴 자수냥. 실뭉치를 합쳐 트랙에 놓으면 고양이가 굴리며 십자수 그림을 완성하는 머지 퍼즐. 220개 스테이지와 고양이 19마리.",
+    "en": "Purrstitch. Merge yarn, set it on the track, and let your cat stitch the picture. 220 stages and 19 cats to collect."
+  },
+  "notice": {
+    "ko": "",
+    "en": ""
+  },
+  "tagline": {
+    "ko": "실뭉치를 합쳐 트랙에 놓으면 고양이가 굴리며 십자수 그림을 완성하는 머지 퍼즐입니다.",
+    "en": "Merge yarn, set it on the track, and let your cat stitch the picture."
+  },
+  "lead": {
+    "ko": "같은 실뭉치를 합쳐 트랙 위에 놓으면 고양이가 달려와 굴리고, 풀려 나온 실이 그림을 한 칸씩 채웁니다. 가운데 한 칸에서 시작한 십자수가 조금씩 넓어져 하나의 그림이 됩니다. 제한 시간 없이 차분하게 즐기는 고양이 퍼즐입니다.",
+    "en": "Merge matching yarn balls and drop them on the track. Your cat comes running, rolls the yarn, and the unwinding thread fills in the picture stitch by stitch. Every cross-stitch starts from a single cell in the middle and slowly grows into a finished design. It is a calm cat puzzle with no timer."
+  },
+  "features": {
+    "ko": [
+      {
+        "title": "합치고 놓기",
+        "text": "색과 단계가 같은 실뭉치 두 개를 끌어다 합칩니다. 합칠수록 채울 수 있는 칸이 늘어나고, 트랙 어디에나 놓을 수 있습니다. 여러 개를 놓으면 고양이가 차례대로 굴립니다."
+      },
+      {
+        "title": "가운데부터 넓어지는 그림",
+        "text": "그림은 처음에 보이지 않습니다. 가운데 한 칸에서 시작해 바깥으로 넓혀 가며 어떤 그림인지 알아냅니다. 지금 채울 수 있는 색과 칸 수는 화면 위에 표시됩니다."
+      },
+      {
+        "title": "뽑기 횟수 관리",
+        "text": "뽑기를 모두 쓰기 전에 그림을 완성하면 클리어입니다. 채울 수 없는 색을 놓으면 고양이가 화를 내고 뽑기 횟수가 줄어듭니다. 남은 횟수가 많을수록 별을 더 받습니다."
+      },
+      {
+        "title": "11개 챕터, 220개 스테이지",
+        "text": "컵케이크, 고래, 마녀 모자 등 스테이지마다 다른 십자수 그림이 있습니다. 고양이 공방, 달콤한 카페, 바다 여행, 핼러윈 밤, 별빛 우주 등 챕터마다 배경과 트랙이 달라집니다."
+      },
+      {
+        "title": "고양이 도감",
+        "text": "치즈와 고등어로 시작해 모두 19마리를 모읍니다. 페르시안, 스코티시 폴드, 샴, 랙돌 등 여러 품종이 있고, 정해진 스테이지를 클리어하면 해금됩니다. 마음에 드는 고양이를 골라 트랙에 내보냅니다."
+      }
+    ],
+    "en": [
+      {
+        "title": "Merge and drop",
+        "text": "Drag two yarn balls of the same color and level together. The more you merge, the more cells a ball can fill. Drop yarn anywhere on the track, and line up several for your cat to roll in order."
+      },
+      {
+        "title": "Pictures that grow outward",
+        "text": "The picture is hidden at first. Start from one cell in the middle and work outward to find out what it is. The top of the screen shows which colors you can use and how many cells are open."
+      },
+      {
+        "title": "Make your draws count",
+        "text": "Finish the picture before you run out of draws. Pick a color with no open cells and your cat gets cranky, costing you draws. The more draws you have left, the more stars you earn."
+      },
+      {
+        "title": "11 chapters, 220 stages",
+        "text": "A different cross-stitch in every stage, from cupcakes and whales to witch hats. Each chapter has its own scenery and track, including a sweet cafe, the seaside, Halloween night and starry space."
+      },
+      {
+        "title": "Cat Book",
+        "text": "Start with two tabbies and collect all 19 cats, including the Persian, Scottish Fold, Siamese and Ragdoll. Clear certain stages to unlock new cats, then choose which one runs on your track."
+      }
+    ]
+  },
+  "screenshots": {
+    "ko": [
+      {
+        "file": "img/ss_ko_01.jpg",
+        "alt": "십자수 완성하기",
+        "desc": "트랙에 놓인 실뭉치로 채워 가는 딸기 컵케이크"
+      },
+      {
+        "file": "img/ss_ko_02.jpg",
+        "alt": "실뭉치 합치기",
+        "desc": "같은 실뭉치를 합쳐 늘린 실로 채우는 그림"
+      },
+      {
+        "file": "img/ss_ko_03.jpg",
+        "alt": "넓어지는 그림",
+        "desc": "가운데 한 칸에서 시작해 넓어진 바다 챕터의 그림"
+      },
+      {
+        "file": "img/ss_ko_04.jpg",
+        "alt": "챕터별 배경",
+        "desc": "핼러윈 밤 챕터의 배경과 트랙"
+      },
+      {
+        "file": "img/ss_ko_05.jpg",
+        "alt": "고양이 도감",
+        "desc": "19마리를 모으는 고양이 도감"
+      },
+      {
+        "file": "img/ss_ko_06.jpg",
+        "alt": "새 고양이 해금",
+        "desc": "스테이지를 클리어하고 만난 새 고양이"
+      },
+      {
+        "file": "img/ss_ko_07.jpg",
+        "alt": "스테이지 고르기",
+        "desc": "챕터마다 20개씩 있는 스테이지"
+      },
+      {
+        "file": "img/ss_ko_08.jpg",
+        "alt": "메인 화면",
+        "desc": "고른 고양이 두 마리가 있는 메인 화면"
+      }
+    ],
+    "en": [
+      {
+        "file": "img/ss_en_01.jpg",
+        "alt": "Finish the picture",
+        "desc": "A strawberry cupcake filled in with yarn from the track"
+      },
+      {
+        "file": "img/ss_en_02.jpg",
+        "alt": "Merge yarn",
+        "desc": "Merged yarn balls fill more cells"
+      },
+      {
+        "file": "img/ss_en_03.jpg",
+        "alt": "Pictures that grow",
+        "desc": "A seaside picture growing out from the middle"
+      },
+      {
+        "file": "img/ss_en_04.jpg",
+        "alt": "New scenery",
+        "desc": "The Halloween chapter and its track"
+      },
+      {
+        "file": "img/ss_en_05.jpg",
+        "alt": "Cat Book",
+        "desc": "Collect all 19 cats"
+      },
+      {
+        "file": "img/ss_en_06.jpg",
+        "alt": "New cats",
+        "desc": "A new cat unlocked by clearing a stage"
+      },
+      {
+        "file": "img/ss_en_07.jpg",
+        "alt": "Stages",
+        "desc": "20 stages in every chapter"
+      },
+      {
+        "file": "img/ss_en_08.jpg",
+        "alt": "Title screen",
+        "desc": "The title screen with your two chosen cats"
+      }
+    ]
+  },
+  "note": {
+    "ko": "한국어, 영어를 지원합니다. 세로 화면 전용이며 오프라인으로 플레이할 수 있습니다. 스테이지에 도전할 때 쓰는 포인트는 광고를 보고 받을 수 있습니다. 광고는 사용자가 원할 때만 보는 보상형 광고만 있으며, 포인트 없이 플레이하고 광고 없이 보상을 받는 프리미엄 상품(한 번 구매)이 있습니다. 개발 중인 게임이라 내용은 출시 전에 바뀔 수 있습니다.",
+    "en": "Available in English and Korean. Portrait only, and plays offline. Playing a stage costs points, which you can earn by watching ads. All ads are optional rewarded ads. Premium (a one-time purchase) lets you play without points and claim rewards without watching ads. This game is in development, and details may change before release."
+  }
+}

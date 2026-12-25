@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>데굴데굴 자수냥 (Purrstitch)</title>
+<meta name="description" content="데굴데굴 자수냥. 실뭉치를 합쳐 트랙에 놓으면 고양이가 굴리며 십자수 그림을 완성하는 머지 퍼즐. 220개 스테이지와 고양이 19마리.">
+<meta property="og:title" content="데굴데굴 자수냥 (Purrstitch)">
+<meta property="og:description" content="실뭉치를 합쳐 트랙에 놓으면 고양이가 굴리며 십자수 그림을 완성하는 머지 퍼즐입니다.">
+<meta property="og:image" content="img/feature_ko.jpg">
+<link rel="icon" href="img/icon.png">
+<!-- 이 파일은 tools/build_pages.ps1 이 page.json 으로 만든다. 직접 고치지 말고 page.json 을 고친다. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  /* 공통 테마는 ../theme.css. 여기는 소개 페이지에만 있는 것 */
+  .wrap{max-width:960px; margin:0 auto; padding:0 20px}
+  img.pixel{image-rendering:pixelated}
+
+  .notice{max-width:960px; margin:16px auto 0; padding:0 20px}
+  .notice p{background:var(--card); border:2.5px solid var(--line); border-radius:14px; box-shadow:0 4px 0 var(--line); padding:10px 16px; font-size:15px; font-weight:700; text-align:center}
+
+  header{text-align:center; padding:20px 0 40px}
+  .feature{width:100%; max-width:960px; border-radius:20px; border:2.5px solid var(--line); box-shadow:0 6px 0 var(--line); display:block; margin:0 auto}
+  .tagline{color:var(--muted); font-size:18px; font-weight:700; margin-top:24px}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; margin-top:22px; padding:11px 26px 11px 14px; border-radius:999px; font-weight:800; font-size:18px;
+    background:var(--green); color:#fff; border:2.5px solid var(--line); box-shadow:0 5px 0 var(--line); transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{text-decoration:none; transform:translateY(-2px); box-shadow:0 7px 0 var(--line)}
+  .btn svg{width:34px; height:34px; flex:none; padding:6px 6px 6px 8px; background:#fff; border-radius:50%}
+  .btn.off{cursor:default; user-select:none; opacity:.45; filter:grayscale(1)}
+  .btn.off:hover{transform:none; box-shadow:0 5px 0 var(--line)}
+  .btn-note{color:var(--muted); font-size:13px; font-weight:700; margin-top:12px}
+
+  section{padding:40px 0}
+  .lead{color:var(--muted); margin-bottom:24px}
+  .story{padding:24px 26px; font-size:16.5px}
+  .shots{display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:16px}
+  .shots img{width:100%; border-radius:14px; border:2.5px solid var(--line); box-shadow:0 4px 0 var(--line); display:block; cursor:zoom-in; transition:transform .15s}
+  .shots img:hover{transform:translateY(-2px)}
+  .shots figure{margin:0}
+  .shots figcaption{margin-top:10px; font-size:13.5px; line-height:1.5; color:var(--muted)}
+  .shots figcaption b{display:block; color:var(--txt); font-size:14px; font-weight:800; margin-bottom:2px}
+  .shots figcaption span{display:block}
+
+  /* 스크린샷 확대 보기: 누르면 열리고, 좌우 버튼·화살표 키·밀기로 넘기고, 바깥·닫기·Esc 로 닫는다 */
+  .viewer{position:fixed; inset:0; z-index:100; background:rgba(4,6,14,.94); display:none; align-items:center; justify-content:center; touch-action:pan-y}
+  .viewer.on{display:flex}
+  .viewer img{max-width:calc(100vw - 140px); max-height:calc(100vh - 80px); border-radius:8px; box-shadow:0 10px 50px rgba(0,0,0,.7); user-select:none}
+  .viewer img.pixel{image-rendering:pixelated}
+  .viewer button{position:absolute; background:rgba(255,255,255,.08); color:#fff; border:1px solid rgba(255,255,255,.18); border-radius:50%; width:48px; height:48px; font-size:24px; line-height:1; cursor:pointer}
+  .viewer button:hover{background:rgba(255,255,255,.18)}
+  .viewer .prev{left:20px; top:50%; transform:translateY(-50%)}
+  .viewer .next{right:20px; top:50%; transform:translateY(-50%)}
+  .viewer .close{right:20px; top:20px; font-size:22px}
+  .viewer .count{position:absolute; bottom:18px; left:0; right:0; text-align:center; color:#c9c2d6; font-size:14px; padding:0 70px}
+  .viewer .count b{color:#fff; margin-right:8px}
+  @media (max-width:600px){
+    .viewer img{max-width:100vw; max-height:calc(100vh - 110px); border-radius:0}
+    .viewer .prev, .viewer .next{top:auto; bottom:8px; transform:none; width:44px; height:44px}
+    .viewer .close{top:12px; right:12px}
+  }
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px}
+  .feat{padding:20px 22px}
+  .feat h3{font-size:17px; font-weight:800; margin-bottom:6px; color:var(--link)}
+  .feat p{color:var(--muted); font-size:15px}
+  .note{color:var(--muted); font-size:14px; margin-top:26px}
+  .credits{color:var(--muted); font-size:12px; margin-top:16px; border-top:2px solid var(--rule); padding-top:12px}
+  .credits p + p{margin-top:4px}
+
+  footer{border-top:2.5px solid var(--rule); padding:34px 0; color:var(--muted); font-size:14px; text-align:center}
+  footer p + p{margin-top:6px}
+  footer .links a{margin:0 8px; font-weight:700}
+  .divider{display:none}
+  @media (max-width:420px){ .shots{grid-template-columns:repeat(2,1fr)} }
+</style>
+</head>
+<body data-lang="ko">
+
+<div class="top">
+  <a class="home" href="../">&larr; HappyLucky</a>
+  <div class="lang">
+    <button id="b-ko" class="on" onclick="setLang('ko')">한국어</button>
+    <button id="b-en" onclick="setLang('en')">English</button>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <img class="feature ko" src="img/feature_ko.jpg" alt="데굴데굴 자수냥">
+    <img class="feature en" src="img/feature_en.jpg" alt="Purrstitch">
+    <p class="tagline ko">실뭉치를 합쳐 트랙에 놓으면 고양이가 굴리며 십자수 그림을 완성하는 머지 퍼즐입니다.</p>
+    <p class="tagline en">Merge yarn, set it on the track, and let your cat stitch the picture.</p>
+    <span class="btn off"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#34A853" d="M1.2 .6 13.6 13l4-4L3.3.8C2.5.3 1.7.3 1.2.6z"/><path fill="#4285F4" d="M1.2.6C.9.9.7 1.4.7 2v22c0 .6.2 1.1.5 1.4L13.6 13z"/><path fill="#EA4335" d="M1.2 25.4 13.6 13l4 4-14.3 8.2c-.8.5-1.6.5-2.1.2z"/><path fill="#FBBC04" d="m17.6 9-4 4 4 4 4.6-2.6c1.1-.6 1.1-2.2 0-2.8z"/></svg>Coming Soon</span>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2 class="ko">스크린샷</h2>
+    <h2 class="en">Screenshots</h2>
+    <div class="shots ko">
+      <figure><img class="" src="img/ss_ko_01.jpg" alt="십자수 완성하기" data-desc="트랙에 놓인 실뭉치로 채워 가는 딸기 컵케이크" loading="lazy"><figcaption><b>십자수 완성하기</b><span>트랙에 놓인 실뭉치로 채워 가는 딸기 컵케이크</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_02.jpg" alt="실뭉치 합치기" data-desc="같은 실뭉치를 합쳐 늘린 실로 채우는 그림" loading="lazy"><figcaption><b>실뭉치 합치기</b><span>같은 실뭉치를 합쳐 늘린 실로 채우는 그림</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_03.jpg" alt="넓어지는 그림" data-desc="가운데 한 칸에서 시작해 넓어진 바다 챕터의 그림" loading="lazy"><figcaption><b>넓어지는 그림</b><span>가운데 한 칸에서 시작해 넓어진 바다 챕터의 그림</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_04.jpg" alt="챕터별 배경" data-desc="핼러윈 밤 챕터의 배경과 트랙" loading="lazy"><figcaption><b>챕터별 배경</b><span>핼러윈 밤 챕터의 배경과 트랙</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_05.jpg" alt="고양이 도감" data-desc="19마리를 모으는 고양이 도감" loading="lazy"><figcaption><b>고양이 도감</b><span>19마리를 모으는 고양이 도감</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_06.jpg" alt="새 고양이 해금" data-desc="스테이지를 클리어하고 만난 새 고양이" loading="lazy"><figcaption><b>새 고양이 해금</b><span>스테이지를 클리어하고 만난 새 고양이</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_07.jpg" alt="스테이지 고르기" data-desc="챕터마다 20개씩 있는 스테이지" loading="lazy"><figcaption><b>스테이지 고르기</b><span>챕터마다 20개씩 있는 스테이지</span></figcaption></figure>
+      <figure><img class="" src="img/ss_ko_08.jpg" alt="메인 화면" data-desc="고른 고양이 두 마리가 있는 메인 화면" loading="lazy"><figcaption><b>메인 화면</b><span>고른 고양이 두 마리가 있는 메인 화면</span></figcaption></figure>
+    </div>
+    <div class="shots en">
+      <figure><img class="" src="img/ss_en_01.jpg" alt="Finish the picture" data-desc="A strawberry cupcake filled in with yarn from the track" loading="lazy"><figcaption><b>Finish the picture</b><span>A strawberry cupcake filled in with yarn from the track</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_02.jpg" alt="Merge yarn" data-desc="Merged yarn balls fill more cells" loading="lazy"><figcaption><b>Merge yarn</b><span>Merged yarn balls fill more cells</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_03.jpg" alt="Pictures that grow" data-desc="A seaside picture growing out from the middle" loading="lazy"><figcaption><b>Pictures that grow</b><span>A seaside picture growing out from the middle</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_04.jpg" alt="New scenery" data-desc="The Halloween chapter and its track" loading="lazy"><figcaption><b>New scenery</b><span>The Halloween chapter and its track</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_05.jpg" alt="Cat Book" data-desc="Collect all 19 cats" loading="lazy"><figcaption><b>Cat Book</b><span>Collect all 19 cats</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_06.jpg" alt="New cats" data-desc="A new cat unlocked by clearing a stage" loading="lazy"><figcaption><b>New cats</b><span>A new cat unlocked by clearing a stage</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_07.jpg" alt="Stages" data-desc="20 stages in every chapter" loading="lazy"><figcaption><b>Stages</b><span>20 stages in every chapter</span></figcaption></figure>
+      <figure><img class="" src="img/ss_en_08.jpg" alt="Title screen" data-desc="The title screen with your two chosen cats" loading="lazy"><figcaption><b>Title screen</b><span>The title screen with your two chosen cats</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="wrap">
+    <h2 class="ko">게임 소개</h2>
+    <h2 class="en">Features</h2>
+    <p class="lead ko">같은 실뭉치를 합쳐 트랙 위에 놓으면 고양이가 달려와 굴리고, 풀려 나온 실이 그림을 한 칸씩 채웁니다. 가운데 한 칸에서 시작한 십자수가 조금씩 넓어져 하나의 그림이 됩니다. 제한 시간 없이 차분하게 즐기는 고양이 퍼즐입니다.</p>
+    <p class="lead en">Merge matching yarn balls and drop them on the track. Your cat comes running, rolls the yarn, and the unwinding thread fills in the picture stitch by stitch. Every cross-stitch starts from a single cell in the middle and slowly grows into a finished design. It is a calm cat puzzle with no timer.</p>
+    <div class="grid ko">
+      <div class="feat"><h3>합치고 놓기</h3><p>색과 단계가 같은 실뭉치 두 개를 끌어다 합칩니다. 합칠수록 채울 수 있는 칸이 늘어나고, 트랙 어디에나 놓을 수 있습니다. 여러 개를 놓으면 고양이가 차례대로 굴립니다.</p></div>
+      <div class="feat"><h3>가운데부터 넓어지는 그림</h3><p>그림은 처음에 보이지 않습니다. 가운데 한 칸에서 시작해 바깥으로 넓혀 가며 어떤 그림인지 알아냅니다. 지금 채울 수 있는 색과 칸 수는 화면 위에 표시됩니다.</p></div>
+      <div class="feat"><h3>뽑기 횟수 관리</h3><p>뽑기를 모두 쓰기 전에 그림을 완성하면 클리어입니다. 채울 수 없는 색을 놓으면 고양이가 화를 내고 뽑기 횟수가 줄어듭니다. 남은 횟수가 많을수록 별을 더 받습니다.</p></div>
+      <div class="feat"><h3>11개 챕터, 220개 스테이지</h3><p>컵케이크, 고래, 마녀 모자 등 스테이지마다 다른 십자수 그림이 있습니다. 고양이 공방, 달콤한 카페, 바다 여행, 핼러윈 밤, 별빛 우주 등 챕터마다 배경과 트랙이 달라집니다.</p></div>
+      <div class="feat"><h3>고양이 도감</h3><p>치즈와 고등어로 시작해 모두 19마리를 모읍니다. 페르시안, 스코티시 폴드, 샴, 랙돌 등 여러 품종이 있고, 정해진 스테이지를 클리어하면 해금됩니다. 마음에 드는 고양이를 골라 트랙에 내보냅니다.</p></div>
+    </div>
+    <div class="grid en">
+      <div class="feat"><h3>Merge and drop</h3><p>Drag two yarn balls of the same color and level together. The more you merge, the more cells a ball can fill. Drop yarn anywhere on the track, and line up several for your cat to roll in order.</p></div>
+      <div class="feat"><h3>Pictures that grow outward</h3><p>The picture is hidden at first. Start from one cell in the middle and work outward to find out what it is. The top of the screen shows which colors you can use and how many cells are open.</p></div>
+      <div class="feat"><h3>Make your draws count</h3><p>Finish the picture before you run out of draws. Pick a color with no open cells and your cat gets cranky, costing you draws. The more draws you have left, the more stars you earn.</p></div>
+      <div class="feat"><h3>11 chapters, 220 stages</h3><p>A different cross-stitch in every stage, from cupcakes and whales to witch hats. Each chapter has its own scenery and track, including a sweet cafe, the seaside, Halloween night and starry space.</p></div>
+      <div class="feat"><h3>Cat Book</h3><p>Start with two tabbies and collect all 19 cats, including the Persian, Scottish Fold, Siamese and Ragdoll. Clear certain stages to unlock new cats, then choose which one runs on your track.</p></div>
+    </div>
+    <p class="note ko">한국어, 영어를 지원합니다. 세로 화면 전용이며 오프라인으로 플레이할 수 있습니다. 스테이지에 도전할 때 쓰는 포인트는 광고를 보고 받을 수 있습니다. 광고는 사용자가 원할 때만 보는 보상형 광고만 있으며, 포인트 없이 플레이하고 광고 없이 보상을 받는 프리미엄 상품(한 번 구매)이 있습니다. 개발 중인 게임이라 내용은 출시 전에 바뀔 수 있습니다.</p>
+    <p class="note en">Available in English and Korean. Portrait only, and plays offline. Playing a stage costs points, which you can earn by watching ads. All ads are optional rewarded ads. Premium (a one-time purchase) lets you play without points and claim rewards without watching ads. This game is in development, and details may change before release.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="links ko"><a href="privacy.html">개인정보처리방침</a> <a href="terms.html">이용약관</a> <a href="mailto:happylucky3817@gmail.com">문의</a> <a href="../">다른 게임</a></p>
+    <p class="links en"><a href="privacy.html">Privacy Policy</a> <a href="terms.html">Terms of Service</a> <a href="mailto:happylucky3817@gmail.com">Contact</a> <a href="../">More games</a></p>
+    <p class="biz" style="font-size:12px; word-break:keep-all">해피럭키 · 사업자등록번호 644-72-00544 · 통신판매업 신고 제2026-경기시흥-2733호</p>
+    <p>&copy; 2026 <a href="../">HappyLucky</a></p>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true">
+  <img id="v-img" alt="">
+  <button class="prev" id="v-prev" aria-label="Previous">&lsaquo;</button>
+  <button class="next" id="v-next" aria-label="Next">&rsaquo;</button>
+  <button class="close" id="v-close" aria-label="Close">&times;</button>
+  <div class="count" id="v-count"></div>
+</div>
+
+<script>
+  // 스크린샷 확대 보기. 지금 언어의 스크린샷 묶음 안에서 넘긴다.
+  (function(){
+    var v = document.getElementById('viewer'), img = document.getElementById('v-img'), count = document.getElementById('v-count');
+    var list = [], at = 0, sx = null;
+    function show(i){
+      at = (i + list.length) % list.length;
+      img.src = list[at].src; img.alt = list[at].alt; img.className = list[at].className;
+      var d = list[at].getAttribute('data-desc') || '';
+      count.innerHTML = '<b></b><span></span> <small></small>';
+      count.querySelector('b').textContent = list[at].alt; count.querySelector('span').textContent = d; count.querySelector('small').textContent = '  ' + (at + 1) + ' / ' + list.length;
+    }
+    function open(el){
+      list = Array.prototype.slice.call(el.closest('.shots').querySelectorAll('img'));
+      show(list.indexOf(el)); v.classList.add('on'); document.body.style.overflow = 'hidden';
+    }
+    function close(){ v.classList.remove('on'); document.body.style.overflow = ''; }
+    document.querySelectorAll('.shots img').forEach(function(el){ el.addEventListener('click', function(){ open(el); }); });
+    document.getElementById('v-prev').addEventListener('click', function(e){ e.stopPropagation(); show(at - 1); });
+    document.getElementById('v-next').addEventListener('click', function(e){ e.stopPropagation(); show(at + 1); });
+    document.getElementById('v-close').addEventListener('click', close);
+    v.addEventListener('click', function(e){ if (e.target === v) close(); });
+    document.addEventListener('keydown', function(e){
+      if (!v.classList.contains('on')) return;
+      if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') show(at - 1); else if (e.key === 'ArrowRight') show(at + 1);
+    });
+    v.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, { passive: true });
+    v.addEventListener('touchend', function(e){
+      if (sx === null) return;
+      var dx = e.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1));
+    });
+  })();
+
+
+  function setLang(l){
+    document.body.setAttribute('data-lang', l);
+    document.documentElement.lang = l;
+    document.getElementById('b-ko').classList.toggle('on', l === 'ko');
+    document.getElementById('b-en').classList.toggle('on', l === 'en');
+    try { localStorage.setItem('lang', l); } catch(e){}
+  }
+  (function(){
+    var l = null;
+    try { l = localStorage.getItem('lang'); } catch(e){}
+    if (!l) l = /^ko/i.test(navigator.language || '') ? 'ko' : 'en';
+    setLang(l);
+  })();
+</script>
+<script src="../stars.js"></script>
+</body>
+</html>

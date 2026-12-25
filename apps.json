@@ -280,6 +280,19 @@
         "ko": "작은 땅에서 논밭과 비닐하우스, 과수원, 가축 농장을 갖춘 큰 농가로 키워 가는 한국 시골 농장 경영 시뮬레이션",
         "en": "Grow a small countryside plot into a Korean farm with paddies, greenhouses, orchards and livestock."
       }
+    },
+    {
+      "id": "purrstitch",
+      "date": "2026-12-25",
+      "package": "com.happylucky.purrstitch",
+      "type": "game",
+      "status": "dev",
+      "name": { "ko": "데굴데굴 자수냥", "en": "Purrstitch" },
+      "genre": { "ko": "머지 퍼즐", "en": "Merge Puzzle" },
+      "summary": {
+        "ko": "실뭉치를 합쳐 트랙에 놓으면 고양이가 굴리며 십자수 그림을 완성하는 머지 퍼즐",
+        "en": "Merge yarn, set it on the track, and let your cat stitch the picture."
+      }
     }
   ]
 }
