@@ -1,0 +1,116 @@
+{
+  "effective": "2026-12-25",
+  "updated": "2026-12-25",
+  "local_data": {
+    "ko": [
+      "보유 포인트와 광고로 포인트를 받은 기록(날짜, 횟수, 시각)",
+      "큐브 크기와 풀이 재생 간격",
+      "설정: 언어, 효과음·진동 켜기/끄기",
+      "광고 제거 상품을 구매했는지 여부(앱을 켤 때마다 Google Play 구매 내역과 다시 맞춥니다)",
+      "개발자용 운영자 모드 설정(일반 사용자는 쓰지 않습니다)"
+    ],
+    "en": [
+      "Your points balance and a record of points earned from ads (date, count, and time)",
+      "Cube size and solution playback speed",
+      "Settings: language, sound effects and vibration on or off",
+      "Whether you bought Remove Ads (checked again against your Google Play purchases each time the app starts)",
+      "Developer-only operator mode settings (not used by regular users)"
+    ]
+  },
+  "currency": {
+    "ko": "본 앱의 포인트는 앱 안에서 큐브 풀이에만 쓰는 숫자입니다. 현금이나 경품으로 바꿀 수 없고 돈으로 구매할 수도 없습니다.",
+    "en": "Points are numbers used only inside the app to solve cubes. They cannot be bought with money or exchanged for cash or prizes."
+  },
+  "purchase": {
+    "ko": "본 앱은 광고 제거 상품(일회성 구매, 정기 결제 아님)을 판매합니다. 구매하면 광고를 보지 않고, 포인트 없이 풀이를 계속 쓸 수 있습니다.",
+    "en": "The app sells a Remove Ads item (a one-time purchase, not a subscription). It lets you solve cubes without points and without watching ads."
+  },
+  "ads": {
+    "banner": false,
+    "interstitial": false,
+    "rewarded": true,
+    "detail": {
+      "ko": "배너 광고와 전면 광고는 없습니다. 보상형 광고는 사용자가 포인트 받기 버튼을 직접 누를 때만 재생됩니다. 하루 15회까지 볼 수 있으며, 한 번 본 뒤 3분이 지나야 다시 볼 수 있습니다. 광고 제거 상품을 구매하면 광고가 나오지 않습니다.",
+      "en": "There are no banner or interstitial ads. A rewarded ad plays only when you tap the button to earn points. Ads are limited to 15 a day, with a 3-minute wait between ads. If you buy Remove Ads, no ads are shown."
+    }
+  },
+  "ump": {
+    "ko": "앱 설정의 광고 개인정보 설정 버튼(동의 창이 적용되는 지역에서만 보입니다)",
+    "en": "the Ad Privacy Settings button in the app's Settings (shown only in regions where the consent form applies)"
+  },
+  "version_check": true,
+  "network_extra": {
+    "ko": "본 앱에는 다른 사용자와 대화하거나 데이터를 주고받는 기능이 없습니다. 지금 인앱 상품을 구매할 수 있는지 확인하기 위해 앱을 실행할 때와 구매 버튼을 누를 때 https://happylucky3817.github.io/home/iap.json 파일도 요청합니다. 이 요청에도 사용자 정보가 담기지 않으며, 접속 기록은 위와 같이 GitHub 개인정보 처리방침을 따릅니다.",
+    "en": "The app has no features for chatting or exchanging data with other users. The app also requests https://happylucky3817.github.io/home/iap.json when it starts and when you tap a purchase button, to check whether in-app items can be bought right now. This request also contains no user information, and access logs fall under the GitHub Privacy Statement as described above."
+  },
+  "permissions": [
+    {
+      "name": "CAMERA",
+      "ko": "큐브 칸의 색을 읽습니다. 카메라로 찍기 화면을 처음 열 때 허용 여부를 묻습니다.",
+      "en": "To read the colors of your cube. Permission is requested the first time you open the camera scan screen."
+    },
+    {
+      "name": "INTERNET",
+      "ko": "광고를 불러오고, 구매를 확인하고, 새 버전이 있는지 확인합니다.",
+      "en": "To load ads, confirm purchases, and check for a newer version."
+    },
+    {
+      "name": "VIBRATE",
+      "ko": "버튼을 누를 때 등에 진동 효과를 냅니다. 설정에서 끌 수 있습니다.",
+      "en": "For vibration feedback, such as when you tap buttons. You can turn it off in Settings."
+    },
+    {
+      "name": "com.android.vending.BILLING",
+      "ko": "Google Play 결제 시스템으로 인앱 상품을 구매하고 복원합니다.",
+      "en": "To buy and restore in-app items through Google Play's billing system."
+    },
+    {
+      "name": "ACCESS_NETWORK_STATE",
+      "ko": "광고를 요청하기 전에 인터넷 연결 상태를 확인합니다(Google AdMob).",
+      "en": "To check the network connection before requesting ads (Google AdMob)."
+    },
+    {
+      "name": "AD_ID",
+      "ko": "광고 ID 를 광고 제공과 측정에 사용합니다(Google AdMob).",
+      "en": "To use the advertising ID to serve and measure ads (Google AdMob)."
+    },
+    {
+      "name": "ACCESS_ADSERVICES_AD_ID, ACCESS_ADSERVICES_ATTRIBUTION, ACCESS_ADSERVICES_TOPICS",
+      "ko": "Android 의 광고 개인정보 보호 기능(Privacy Sandbox)을 사용합니다(Google AdMob).",
+      "en": "To use Android's privacy-preserving advertising features (Privacy Sandbox) (Google AdMob)."
+    },
+    {
+      "name": "WAKE_LOCK, FOREGROUND_SERVICE",
+      "ko": "광고 SDK 가 내부 작업을 처리하는 데 사용합니다(Google AdMob).",
+      "en": "Used by the advertising SDK for its internal background work (Google AdMob)."
+    }
+  ],
+  "children": {
+    "ko": "본 앱은 13세 미만 아동을 대상으로 하지 않습니다. 개발자는 13세 미만 아동의 개인정보를 알면서 수집하지 않으며, 본 앱은 개발자에게 어떤 개인정보도 전송하지 않습니다. 자녀의 정보가 처리되었다고 생각되는 보호자께서는 아래 이메일로 알려 주십시오.",
+    "en": "The app is not directed at children under 13. The developer does not knowingly collect personal information from children under 13, and the app does not send any personal information to the developer. If you are a parent or guardian and believe your child's information has been processed, please contact us at the email below."
+  },
+  "sections": [
+    {
+      "title": {
+        "ko": "카메라",
+        "en": "Camera"
+      },
+      "body": {
+        "ko": [
+          "카메라는 카메라로 찍기 화면에서 큐브 칸의 색을 읽는 데만 사용합니다. 이 화면을 나가거나 앱이 가려지면 카메라를 끕니다.",
+          "카메라 영상은 기기 안에서만 처리합니다. 사진이나 동영상으로 저장하지 않으며, 개발자나 다른 곳으로 전송하지 않습니다. 영상에서는 큐브 칸의 색만 읽고, 얼굴이나 사물을 인식하지 않습니다.",
+          "카메라 권한을 허용하지 않아도 색을 직접 입력해 풀이를 볼 수 있습니다. 허용한 권한은 Android 설정에서 언제든지 끌 수 있습니다."
+        ],
+        "en": [
+          "The camera is used only on the camera scan screen, to read the colors of your cube's stickers. It is turned off when you leave that screen or when the app goes to the background.",
+          "The camera image is processed only on your device. It is not saved as a photo or video and is not sent to the developer or anyone else. The app reads only sticker colors and does not recognize faces or objects.",
+          "You can use the app without camera permission by entering the colors by hand. You can turn the permission off at any time in Android Settings."
+        ]
+      }
+    }
+  ],
+  "permissions_intro": {
+    "ko": "본 앱이 요청하는 Android 권한과 이유는 다음과 같습니다. 위치, 연락처, 마이크, 저장소 권한은 요청하지 않습니다.",
+    "en": "The app requests the following Android permissions. It does not request location, contacts, microphone, or storage permissions."
+  }
+}
