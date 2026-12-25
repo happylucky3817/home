@@ -1,0 +1,158 @@
+{
+  "name": {
+    "ko": "큐브 플래쉬",
+    "en": "Cube Flash"
+  },
+  "description": {
+    "ko": "큐브 플래쉬. 섞인 큐브를 카메라로 찍으면 맞추는 순서를 3D로 한 동작씩 알려 주는 큐브 풀이 도우미. 2x2와 3x3 지원.",
+    "en": "Cube Flash. Scan a scrambled cube with your camera and follow the solution in 3D. Works with 2x2 and 3x3 cubes."
+  },
+  "notice": {
+    "ko": "",
+    "en": ""
+  },
+  "tagline": {
+    "ko": "큐브를 카메라로 찍으면 맞추는 순서를 3D로 한 동작씩 알려 주는 큐브 풀이 도우미입니다.",
+    "en": "Scan a scrambled cube with your camera and follow the solution in 3D."
+  },
+  "lead": {
+    "ko": "섞인 큐브의 여섯 면을 카메라로 찍으면 색을 자동으로 읽고, 3D 큐브로 돌리는 방법을 한 동작씩 보여 줍니다. 공식을 몰라도 마지막 동작까지 따라 하며 큐브를 맞출 수 있습니다. 2x2와 3x3 큐브를 지원합니다.",
+    "en": "Capture the six faces of a scrambled cube, let the app read the colors, then follow a 3D cube one move at a time. No need to memorize algorithms. Works with 2x2 and 3x3 cubes."
+  },
+  "features": {
+    "ko": [
+      {
+        "title": "카메라로 찍기",
+        "text": "격자에 큐브를 맞추고 누르면 칸마다 색을 자동으로 읽습니다. 다음에 찍을 면과 돌리는 방향을 3D 큐브로 안내하고, 이미 찍은 면을 다시 비추면 알려 줍니다."
+      },
+      {
+        "title": "한 동작씩 따라 하기",
+        "text": "다음에 돌릴 동작을 3D 큐브로 보여 줍니다. R, U, F2 같은 동작 기호와 설명이 함께 나오고, 이전·다음·자동 재생을 쓸 수 있습니다. 재생 간격은 1초, 2초, 3초, 5초 중에서 고릅니다."
+      },
+      {
+        "title": "짧은 풀이",
+        "text": "3x3은 보통 20수 안팎으로 풀고, 2x2는 가장 짧은 풀이를 찾습니다. 동작 목록에서 원하는 단계로 바로 이동할 수 있습니다."
+      },
+      {
+        "title": "색 수정과 직접 입력",
+        "text": "조명 때문에 잘못 읽은 칸은 눌러서 고칩니다. 카메라 없이 색을 직접 입력할 수도 있습니다. 색 개수가 맞지 않거나 나올 수 없는 배치는 풀기 전에 알려 줍니다."
+      },
+      {
+        "title": "기기 안에서만 처리하는 카메라",
+        "text": "카메라는 큐브의 색을 읽을 때만 사용합니다. 카메라 화면은 기기 안에서만 처리하며 저장하거나 전송하지 않습니다."
+      }
+    ],
+    "en": [
+      {
+        "title": "Camera scan",
+        "text": "Line the cube up with the grid and every sticker is read automatically. A 3D guide shows which face comes next and which way to turn, and you get a heads-up if you show a face you have already scanned."
+      },
+      {
+        "title": "Follow move by move",
+        "text": "Watch each turn on a 3D cube, with the move notation (R, U, F2) and a plain description. Step back and forth, or let it play every 1, 2, 3 or 5 seconds."
+      },
+      {
+        "title": "Short solutions",
+        "text": "Usually around 20 moves for a 3x3, and the shortest possible solution for a 2x2. Tap any move in the list to jump straight to it."
+      },
+      {
+        "title": "Fix colors or enter them yourself",
+        "text": "Tap a sticker to correct it if the lighting fools the camera, or fill in the colors by hand. Wrong color counts and impossible cubes are caught before solving."
+      },
+      {
+        "title": "Camera stays on your device",
+        "text": "The camera is used only to read your cube's colors. The image is processed on your device and is never saved or sent anywhere."
+      }
+    ]
+  },
+  "screenshots": {
+    "ko": [
+      {
+        "file": "img/ss_ko_01.jpg",
+        "alt": "카메라로 찍기",
+        "desc": "격자에 맞춘 큐브의 색을 자동으로 읽는 화면"
+      },
+      {
+        "file": "img/ss_ko_02.jpg",
+        "alt": "한 동작씩 따라 하기",
+        "desc": "3D 큐브와 동작 기호로 보여 주는 풀이"
+      },
+      {
+        "file": "img/ss_ko_03.jpg",
+        "alt": "2x2와 3x3",
+        "desc": "큐브 크기를 고르는 메인 화면"
+      },
+      {
+        "file": "img/ss_ko_04.jpg",
+        "alt": "찍을 면 안내",
+        "desc": "다음에 비출 면과 굴리는 방향 안내"
+      },
+      {
+        "file": "img/ss_ko_05.jpg",
+        "alt": "색 수정",
+        "desc": "잘못 읽은 칸을 눌러 고치는 화면"
+      },
+      {
+        "file": "img/ss_ko_06.jpg",
+        "alt": "입력 오류 확인",
+        "desc": "색 개수가 맞지 않는 칸 표시"
+      },
+      {
+        "file": "img/ss_ko_07.jpg",
+        "alt": "2x2 풀이",
+        "desc": "8수로 끝나는 2x2 풀이"
+      },
+      {
+        "file": "img/ss_ko_08.jpg",
+        "alt": "완성",
+        "desc": "마지막 동작까지 마친 3x3 큐브"
+      }
+    ],
+    "en": [
+      {
+        "file": "img/ss_en_01.jpg",
+        "alt": "Camera scan",
+        "desc": "Colors read automatically from a cube in the grid"
+      },
+      {
+        "file": "img/ss_en_02.jpg",
+        "alt": "Move by move",
+        "desc": "The solution on a 3D cube with move notation"
+      },
+      {
+        "file": "img/ss_en_03.jpg",
+        "alt": "2x2 and 3x3",
+        "desc": "Choose your cube size on the title screen"
+      },
+      {
+        "file": "img/ss_en_04.jpg",
+        "alt": "Guided scanning",
+        "desc": "Which face comes next and which way to roll"
+      },
+      {
+        "file": "img/ss_en_05.jpg",
+        "alt": "Fix colors",
+        "desc": "Tap a sticker to correct it"
+      },
+      {
+        "file": "img/ss_en_06.jpg",
+        "alt": "Error check",
+        "desc": "Wrong color counts are marked before solving"
+      },
+      {
+        "file": "img/ss_en_07.jpg",
+        "alt": "2x2 solution",
+        "desc": "A 2x2 solved in 8 moves"
+      },
+      {
+        "file": "img/ss_en_08.jpg",
+        "alt": "Solved",
+        "desc": "A 3x3 after the final move"
+      }
+    ]
+  },
+  "note": {
+    "ko": "한국어, 영어를 지원합니다. 세로 화면 전용입니다. 풀이 1회에 3포인트를 쓰며, 처음 설치하면 15포인트가 있고 포인트는 광고를 보고 받을 수 있습니다. 광고는 사용자가 원할 때만 보는 보상형 광고만 있습니다. 포인트와 광고 없이 풀이를 이용하는 광고 제거 상품(한 번 구매)이 있습니다. 개발 중인 앱이라 내용은 출시 전에 바뀔 수 있습니다.",
+    "en": "Available in English and Korean. Portrait only. Each solve costs 3 points. You start with 15 points and can earn more by watching ads. All ads are optional rewarded ads. Remove Ads (a one-time purchase) gives you unlimited solves with no points and no ads. This app is in development, and details may change before release."
+  }
+}
