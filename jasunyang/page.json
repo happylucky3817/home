@@ -27,7 +27,7 @@
       },
       {
         "title": "가운데부터 넓어지는 그림",
-        "text": "그림은 처음에 보이지 않습니다. 가운데 한 칸에서 시작해 바깥으로 넓혀 가며 어떤 그림인지 알아냅니다. 지금 채울 수 있는 색과 칸 수는 화면 위에 표시됩니다."
+        "text": "그림은 처음에 보이지 않습니다. 가운데 한 칸에서 시작해 바깥으로 넓혀 가며 어떤 그림인지 알아냅니다. 지금 채울 수 있는 색은 화면 위에 밝게 표시됩니다."
       },
       {
         "title": "뽑기 횟수 관리",
@@ -49,7 +49,7 @@
       },
       {
         "title": "Pictures that grow outward",
-        "text": "The picture is hidden at first. Start from one cell in the middle and work outward to find out what it is. The top of the screen shows which colors you can use and how many cells are open."
+        "text": "The picture is hidden at first. Start from one cell in the middle and work outward to find out what it is. Colors you can use right now are lit up at the top of the screen."
       },
       {
         "title": "Make your draws count",
