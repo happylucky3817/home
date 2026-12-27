@@ -1,12 +1,13 @@
 {
   "effective": "2026-11-14",
-  "updated": "2026-12-10",
+  "updated": "2026-12-27",
   "local_data": {
     "ko": [
       "게임 진행: 엽전, 포인트, 유물, 도력과 경험치, 들고 있는 무기, 영구 강화 단계, 깬 던전, 의뢰 진행과 봉인 인장, 귀환 부적, 상인에게 산 물건, 마을에서 마지막으로 있던 위치, 최고 기록과 누적 기록",
       "광고 보상 기록: 광고로 포인트를 받은 날짜, 횟수, 마지막 시각",
       "설정: 언어, 음악·효과음·진동 켜기/끄기, 조작 안내를 봤는지, 고른 주인공",
       "프리미엄 패키지 구매 여부(앱을 켤 때마다 Google Play 구매 내역으로 다시 확인합니다)",
+      "오류 확인용 플레이 기록: 던전 입장, 보스 처치, 봉인 같은 진행 내용과 시각",
       "개발자용 운영자 모드 설정(일반 사용자는 쓰지 않습니다)"
     ],
     "en": [
@@ -14,8 +15,13 @@
       "Ad reward history: the date, count, and last time you earned points from ads",
       "Settings: language, music, sound effects and vibration on or off, whether you have seen the controls guide, and your selected hero",
       "Whether you bought the Premium Pack (checked again against your Google Play purchases each time the app starts)",
+      "Play log for troubleshooting: events such as entering a dungeon, defeating a boss, or sealing, with their times",
       "Developer-only operator mode settings (not used by players)"
     ]
+  },
+  "cloud_backup": {
+    "ko": "버전 1.0.7부터 기기의 Google 백업이 켜져 있으면 Android 자동 백업 기능이 게임 세이브 파일을 사용자의 Google 계정에 백업합니다. 앱을 다시 설치하거나 기기를 바꿀 때 진행 상황을 복원하는 데 씁니다. 세이브 파일에는 위의 게임 진행, 광고 보상 기록, 설정이 들어 있으며 구매 여부, 플레이 기록, 운영자 모드 설정은 백업하지 않습니다. 새 기기로 데이터를 옮길 때도 세이브 파일만 옮깁니다. 개발자는 백업된 파일을 볼 수 없습니다. 백업은 Android 설정의 Google 백업 항목에서 끌 수 있습니다.",
+    "en": "Starting with version 1.0.7, if Google backup is turned on for your device, Android's automatic backup saves the game's save file to your Google Account. It is used to restore your progress when you reinstall the app or change devices. The save file contains the game progress, ad reward history, and settings listed above. Your purchase status, the play log, and operator mode settings are not backed up. When you transfer data to a new device, only the save file is moved. The developer cannot see the backup. You can turn it off in the Google backup section of Android Settings."
   },
   "currency": {
     "ko": "본 앱의 엽전과 포인트는 게임 안에서만 쓰는 숫자입니다. 현금이나 경품으로 바꿀 수 없고 돈으로 구매할 수도 없습니다.",
