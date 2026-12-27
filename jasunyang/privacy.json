@@ -1,10 +1,10 @@
 {
   "effective": "2026-12-25",
-  "updated": "2026-12-25",
+  "updated": "2026-12-27",
   "local_data": {
     "ko": [
       "게임 진행: 스테이지별 별, 최고 점수, 플레이 기록, 골드",
-      "해금한 고양이와 메인 화면·트랙에 내보낼 고양이",
+      "해금한 고양이, 메인 화면·트랙에 내보낼 고양이, 직접 지은 고양이 이름",
       "보유 포인트와 광고로 포인트를 받은 기록(날짜, 횟수, 시각)",
       "설정: 언어, 음악·효과음·진동 켜기/끄기",
       "튜토리얼을 봤는지 여부",
@@ -13,7 +13,7 @@
     ],
     "en": [
       "Game progress: stars for each stage, best score, play statistics, and gold",
-      "Cats you unlocked and the cats you chose for the title screen and the track",
+      "Cats you unlocked, the cats you chose for the title screen and the track, and the names you gave your cats",
       "Your points balance and a record of points earned from ads (date, count, and time)",
       "Settings: language, music, sound effects and vibration on or off",
       "Whether you have seen the tutorial",
@@ -34,8 +34,8 @@
     "interstitial": false,
     "rewarded": true,
     "detail": {
-      "ko": "배너 광고와 전면 광고는 없습니다. 보상형 광고는 사용자가 광고 버튼을 직접 누를 때만 재생됩니다. 포인트 받기, 게임 오버 뒤 이어하기, 프리미엄 고양이 해금에 씁니다. 포인트 광고는 하루 15회까지 볼 수 있으며, 한 번 본 뒤 3분이 지나야 다시 볼 수 있습니다. 프리미엄을 구매하면 광고가 나오지 않습니다.",
-      "en": "There are no banner or interstitial ads. A rewarded ad plays only when you tap an ad button: to earn points, to continue after a game over, or to unlock a premium cat. Ads for points are limited to 15 a day, with a 3-minute wait between ads. If you buy Premium, no ads are shown."
+      "ko": "배너 광고와 전면 광고는 없습니다. 보상형 광고는 사용자가 광고 버튼을 직접 누를 때만 재생됩니다. 포인트 받기, 게임 오버 뒤 이어하기, 고양이 해금에 씁니다. 포인트 광고는 하루 15회까지 볼 수 있으며, 한 번 본 뒤 3분이 지나야 다시 볼 수 있습니다. 프리미엄을 구매하면 광고가 나오지 않습니다.",
+      "en": "There are no banner or interstitial ads. A rewarded ad plays only when you tap an ad button: to earn points, to continue after a game over, or to unlock a cat. Ads for points are limited to 15 a day, with a 3-minute wait between ads. If you buy Premium, no ads are shown."
     }
   },
   "ump": {

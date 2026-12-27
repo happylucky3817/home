@@ -205,7 +205,7 @@
       "date": "2026-10-25",
       "package": "com.happylucky.cubeflash",
       "type": "app",
-      "status": "dev",
+      "status": "test",
       "name": { "ko": "큐브 플래쉬", "en": "Cube Flash" },
       "genre": { "ko": "큐브 풀이", "en": "Cube Solver" },
       "summary": {
@@ -286,7 +286,7 @@
       "date": "2026-12-25",
       "package": "com.happylucky.jasunyang",
       "type": "game",
-      "status": "dev",
+      "status": "test",
       "name": { "ko": "데굴데굴 자수냥", "en": "Purrstitch" },
       "genre": { "ko": "머지 퍼즐", "en": "Merge Puzzle" },
       "summary": {
