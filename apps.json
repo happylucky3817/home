@@ -300,11 +300,11 @@
       "package": "com.happylucky.valtren",
       "type": "game",
       "status": "dev",
-      "name": { "ko": "발트렌", "en": "Valtren" },
+      "name": { "ko": "발트렌: 부서진 왕관", "en": "Valtren: The Broken Crown" },
       "genre": { "ko": "RPG", "en": "RPG" },
       "summary": {
-        "ko": "떠돌이 용병이 되어 세 세력 중 하나를 고르고 왕국의 사냥터와 던전을 누비는 자동 사냥 RPG",
-        "en": "Play a wandering mercenary, choose one of three factions, and hunt across the kingdom in an auto-battle RPG."
+        "ko": "떠돌이 용병이 되어 세 세력 중 하나를 고르고 왕국의 사냥터와 던전을 누비는 중세 판타지 RPG",
+        "en": "Play a wandering mercenary, choose one of three factions, and hunt across the kingdom in a medieval fantasy RPG."
       }
     }
   ]
