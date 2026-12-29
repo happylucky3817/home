@@ -1,0 +1,21 @@
+{
+  "effective": "2026-12-29",
+  "updated": "2026-12-29",
+  "products": [
+    {
+      "id": "premium_pack",
+      "ko": "프리미엄 패키지",
+      "en": "Premium Pack"
+    },
+    {
+      "id": "remove_ads",
+      "ko": "광고 제거",
+      "en": "Remove Ads"
+    },
+    {
+      "id": "bag_row_1 ~ bag_row_6",
+      "ko": "가방 한 줄 확장",
+      "en": "Bag Row Expansion"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "effective": "2026-12-29",
+  "updated": "2026-12-29",
+  "local_data": {
+    "ko": [
+      "게임 진행: 레벨, 경험치, 능력치, 의뢰, 세력, 출석, 가 본 지역, 플레이 기록",
+      "직접 지은 주인공 이름",
+      "가진 골드, 장비, 소모품",
+      "광고로 받은 보상 기록",
+      "설정: 언어, 음악·효과음·진동·혈흔 표시 켜기/끄기",
+      "인앱 상품을 구매했는지 여부(앱을 켤 때마다 Google Play 구매 내역과 다시 맞춥니다)",
+      "개발자용 운영자 모드 설정(일반 사용자는 쓰지 않습니다)"
+    ],
+    "en": [
+      "Game progress: level, experience, attributes, quests, faction, attendance, places you have visited, and play statistics",
+      "The name you gave your character",
+      "Your gold, equipment, and consumable items",
+      "A record of rewards received from ads",
+      "Settings: language, and music, sound effects, vibration and blood effects on or off",
+      "Whether you bought in-app items (checked again against your Google Play purchases each time the app starts)",
+      "Developer-only operator mode settings (not used by players)"
+    ]
+  },
+  "currency": {
+    "ko": "본 앱의 골드는 게임 안에서만 쓰는 숫자입니다. 현금이나 경품으로 바꿀 수 없고 돈으로 구매할 수도 없습니다.",
+    "en": "Gold in the app is a number used only inside the game. It cannot be bought with money or exchanged for cash or prizes."
+  },
+  "purchase": {
+    "ko": "본 앱은 광고 제거, 가방 한 줄 확장, 프리미엄 패키지(광고 제거와 가방 확장 포함) 상품을 판매합니다. 모두 일회성 구매이며 정기 결제가 아닙니다.",
+    "en": "The app sells Remove Ads, Bag Row Expansion, and a Premium Pack that includes both. All are one-time purchases, not subscriptions."
+  },
+  "ads": {
+    "banner": false,
+    "interstitial": false,
+    "rewarded": true,
+    "detail": {
+      "ko": "배너 광고와 전면 광고는 없습니다. 보상형 광고는 사용자가 광고 버튼을 직접 누를 때만 재생됩니다. 마을 밖에서 순간 이동하기, 상점에서 룬 두루마리 사기, 능력치 초기화, 가방 한 줄 확장에 씁니다. 광고 제거나 프리미엄 패키지를 구매하면 광고가 나오지 않습니다.",
+      "en": "There are no banner or interstitial ads. A rewarded ad plays only when you tap an ad button: to teleport from outside a town, to buy rune scrolls in the shop, to reset your attributes, or to add a bag row. If you buy Remove Ads or the Premium Pack, no ads are shown."
+    }
+  },
+  "ump": {
+    "ko": "앱 설정의 광고 개인정보 설정 버튼(동의 창이 적용되는 지역에서만 보입니다)",
+    "en": "the Ad Privacy Settings button in the app's Settings (shown only in regions where the consent form applies)"
+  },
+  "version_check": true,
+  "network_extra": {
+    "ko": "본 앱에는 다른 사용자와 대화하거나 데이터를 주고받는 기능이 없습니다. 지금 인앱 상품을 구매할 수 있는지 확인하기 위해 앱을 실행할 때와 구매 버튼을 누를 때 https://happylucky3817.github.io/home/iap.json 파일도 요청합니다. 이 요청에도 사용자 정보가 담기지 않으며, 접속 기록은 위와 같이 GitHub 개인정보 처리방침을 따릅니다.",
+    "en": "The app has no features for chatting or exchanging data with other users. The app also requests https://happylucky3817.github.io/home/iap.json when it starts and when you tap a purchase button, to check whether in-app items can be bought right now. This request also contains no user information, and access logs fall under the GitHub Privacy Statement as described above."
+  },
+  "permissions": [
+    {
+      "name": "INTERNET",
+      "ko": "광고를 불러오고, 구매를 확인하고, 새 버전이 있는지 확인합니다.",
+      "en": "To load ads, confirm purchases, and check for a newer version."
+    },
+    {
+      "name": "VIBRATE",
+      "ko": "게임 중 진동 효과를 냅니다. 설정에서 끌 수 있습니다.",
+      "en": "For vibration feedback during play. You can turn it off in Settings."
+    },
+    {
+      "name": "com.android.vending.BILLING",
+      "ko": "Google Play 결제 시스템으로 인앱 상품을 구매하고 복원합니다.",
+      "en": "To buy and restore in-app items through Google Play's billing system."
+    },
+    {
+      "name": "ACCESS_NETWORK_STATE",
+      "ko": "광고를 요청하기 전에 인터넷 연결 상태를 확인합니다(Google AdMob).",
+      "en": "To check the network connection before requesting ads (Google AdMob)."
+    },
+    {
+      "name": "AD_ID",
+      "ko": "광고 ID 를 광고 제공과 측정에 사용합니다(Google AdMob).",
+      "en": "To use the advertising ID to serve and measure ads (Google AdMob)."
+    },
+    {
+      "name": "ACCESS_ADSERVICES_AD_ID, ACCESS_ADSERVICES_ATTRIBUTION, ACCESS_ADSERVICES_TOPICS",
+      "ko": "Android 의 광고 개인정보 보호 기능(Privacy Sandbox)을 사용합니다(Google AdMob).",
+      "en": "To use Android's privacy-preserving advertising features (Privacy Sandbox) (Google AdMob)."
+    },
+    {
+      "name": "WAKE_LOCK, FOREGROUND_SERVICE",
+      "ko": "광고 SDK 가 내부 작업을 처리하는 데 사용합니다(Google AdMob).",
+      "en": "Used by the advertising SDK for its internal background work (Google AdMob)."
+    }
+  ],
+  "children": {
+    "ko": "본 앱은 13세 미만 아동을 대상으로 하지 않습니다. 개발자는 13세 미만 아동의 개인정보를 알면서 수집하지 않으며, 본 앱은 개발자에게 어떤 개인정보도 전송하지 않습니다. 자녀의 정보가 처리되었다고 생각되는 보호자께서는 아래 이메일로 알려 주십시오.",
+    "en": "The app is not directed at children under 13. The developer does not knowingly collect personal information from children under 13, and the app does not send any personal information to the developer. If you are a parent or guardian and believe your child's information has been processed, please contact us at the email below."
+  }
+}

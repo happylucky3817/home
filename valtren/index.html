@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>발트렌 (Valtren) - Coming Soon</title>
+<meta name="description" content="발트렌 — 세 세력이 맞서는 중세 왕국을 누비는 싱글 자동 사냥 RPG. 출시 준비 중입니다.">
+<meta property="og:title" content="발트렌 (Valtren)">
+<meta property="og:description" content="중세 판타지 자동 사냥 RPG. Coming Soon">
+<meta property="og:image" content="img/icon.png">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  /* 공통 테마는 ../theme.css. 여기는 Coming Soon 페이지에만 있는 것 */
+  .wrap{max-width:900px; margin:0 auto; padding:0 20px}
+  .top{max-width:900px}
+
+  header{text-align:center; padding:30px 0 50px}
+  .icon{width:140px; height:140px; border-radius:32px; border:2.5px solid var(--line); box-shadow:0 6px 0 var(--line); background:#fff}
+  h1{font-size:46px; font-weight:800; margin-top:18px; line-height:1.3}
+  .soon{
+    display:inline-block; margin-top:18px; padding:8px 26px; border-radius:999px;
+    font-size:20px; font-weight:800; letter-spacing:4px; color:var(--ink); background:#ffd84d;
+    border:2.5px solid var(--line); box-shadow:0 4px 0 var(--line);
+  }
+  .tagline{color:var(--muted); font-size:18px; font-weight:700; margin-top:22px}
+
+  section{padding:10px 0 50px}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:18px}
+  .feat{padding:20px 22px}
+  .feat h3{font-size:18px; font-weight:800; margin-bottom:6px; color:var(--link)}
+  .feat p{color:var(--muted); font-size:15px}
+  .note{color:var(--muted); font-size:14px; margin-top:24px}
+
+  footer{border-top:2.5px solid var(--rule); padding:30px 0; color:var(--muted); font-size:14px; text-align:center}
+  footer p + p{margin-top:6px}
+  @media (max-width:420px){ h1{font-size:36px} }
+</style>
+</head>
+<body data-lang="ko">
+
+<div>
+  <div class="top">
+    <a class="home" href="../">&larr; HappyLucky</a>
+    <div class="lang">
+      <button id="b-ko" class="on" onclick="setLang('ko')">한국어</button>
+      <button id="b-en" onclick="setLang('en')">English</button>
+    </div>
+  </div>
+  <header>
+    <div class="wrap">
+      <img class="icon" src="img/icon.png" alt="">
+      <h1 class="ko">발트렌</h1>
+      <h1 class="en">Valtren</h1>
+      <div class="soon">COMING SOON</div>
+      <p class="tagline ko">떠돌이 용병이 되어 세 세력이 맞서는 중세 왕국을 누비는 싱글 자동 사냥 RPG입니다.</p>
+      <p class="tagline en">A single-player auto-battle RPG. Roam a medieval kingdom torn between three factions as a wandering mercenary.</p>
+    </div>
+  </header>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2 class="ko">게임 소개</h2>
+    <h2 class="en">About the game</h2>
+    <div class="grid ko">
+      <div class="feat"><h3>세 세력</h3><p>교단, 왕국군, 용병단 가운데 한 곳에 가입해 의뢰를 수행하고 직급을 올립니다. 나머지 두 곳은 적대 세력이 됩니다.</p></div>
+      <div class="feat"><h3>자동 진행</h3><p>의뢰의 [Auto] 를 누르면 사냥터까지 이동하고 사냥합니다. 언제든지 직접 조작할 수 있습니다.</p></div>
+      <div class="feat"><h3>마을과 사냥터, 던전</h3><p>마을에서 의뢰를 받고 이어진 들판과 숲, 동굴과 갱도를 탐험합니다.</p></div>
+      <div class="feat"><h3>장비와 강화</h3><p>몬스터가 떨어뜨린 장비를 착용하고 룬 두루마리로 강화합니다.</p></div>
+    </div>
+    <div class="grid en">
+      <div class="feat"><h3>Three factions</h3><p>Join the Church, the Royal Army or the Mercenary Band, take on their quests and rise through the ranks. The other two become your enemies.</p></div>
+      <div class="feat"><h3>Auto progress</h3><p>Tap [Auto] on a quest to travel to the hunting ground and fight. You can take control at any time.</p></div>
+      <div class="feat"><h3>Towns, fields and dungeons</h3><p>Pick up quests in town, then explore connected fields, forests, caves and mines.</p></div>
+      <div class="feat"><h3>Gear and enhancement</h3><p>Equip gear dropped by monsters and enhance it with rune scrolls.</p></div>
+    </div>
+    <p class="note ko">계정 가입 없이 혼자 플레이하는 게임입니다. 개발 중이라 내용은 출시 전에 바뀔 수 있습니다.</p>
+    <p class="note en">A single-player game with no sign-up. It is in development, and details may change before release.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="ko">문의: <a href="mailto:happylucky3817@gmail.com">happylucky3817@gmail.com</a></p>
+    <p class="en">Contact: <a href="mailto:happylucky3817@gmail.com">happylucky3817@gmail.com</a></p>
+    <p class="ko"><a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관</a></p>
+    <p class="en"><a href="privacy.html#en">Privacy Policy</a> · <a href="terms.html#en">Terms of Service</a></p>
+    <p>&copy; 2026 <a href="../">HappyLucky</a></p>
+  </div>
+</footer>
+
+<script>
+  function setLang(l){
+    document.body.setAttribute('data-lang', l);
+    document.documentElement.lang = l;
+    document.getElementById('b-ko').classList.toggle('on', l === 'ko');
+    document.getElementById('b-en').classList.toggle('on', l === 'en');
+    try { localStorage.setItem('lang', l); } catch(e){}
+  }
+  (function(){
+    var l = null;
+    try { l = localStorage.getItem('lang'); } catch(e){}
+    if (!l) l = /^ko/i.test(navigator.language || '') ? 'ko' : 'en';
+    setLang(l);
+  })();
+</script>
+<script src="../stars.js"></script>
+</body>
+</html>

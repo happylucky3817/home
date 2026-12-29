@@ -293,6 +293,19 @@
         "ko": "실뭉치를 합쳐 트랙에 놓으면 고양이가 굴리며 십자수 그림을 완성하는 머지 퍼즐",
         "en": "Merge yarn, set it on the track, and let your cat stitch the picture."
       }
+    },
+    {
+      "id": "valtren",
+      "date": "2026-12-27",
+      "package": "com.happylucky.valtren",
+      "type": "game",
+      "status": "dev",
+      "name": { "ko": "발트렌", "en": "Valtren" },
+      "genre": { "ko": "RPG", "en": "RPG" },
+      "summary": {
+        "ko": "떠돌이 용병이 되어 세 세력 중 하나를 고르고 왕국의 사냥터와 던전을 누비는 자동 사냥 RPG",
+        "en": "Play a wandering mercenary, choose one of three factions, and hunt across the kingdom in an auto-battle RPG."
+      }
     }
   ]
 }
