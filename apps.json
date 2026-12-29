@@ -299,7 +299,7 @@
       "date": "2026-12-27",
       "package": "com.happylucky.valtren",
       "type": "game",
-      "status": "dev",
+      "status": "test",
       "name": { "ko": "발트렌: 부서진 왕관", "en": "Valtren: The Broken Crown" },
       "genre": { "ko": "RPG", "en": "RPG" },
       "summary": {

@@ -1,0 +1,158 @@
+{
+  "name": {
+    "ko": "발트렌: 부서진 왕관",
+    "en": "Valtren: The Broken Crown"
+  },
+  "description": {
+    "ko": "발트렌: 부서진 왕관. 떠돌이 용병이 되어 세 세력이 맞선 왕국에서 의뢰를 받고, 성장하고, 점령전에 참여하는 싱글 중세 판타지 RPG.",
+    "en": "Valtren: The Broken Crown. A single-player medieval fantasy RPG. Take quests, grow stronger and fight for your faction in a kingdom split three ways."
+  },
+  "notice": {
+    "ko": "",
+    "en": ""
+  },
+  "tagline": {
+    "ko": "떠돌이 용병이 되어 세 세력이 맞서는 중세 왕국을 누비는 싱글 판타지 RPG입니다.",
+    "en": "A single-player fantasy RPG. Roam a medieval kingdom torn between three factions as a wandering mercenary."
+  },
+  "lead": {
+    "ko": "왕국군, 교단, 용병단이 맞선 왕국 발트렌. 떠돌이 용병으로 시작해 의뢰를 받고, 전투로 성장하고, 어느 세력의 깃발 아래 설지 결정합니다. 도트 그림으로 그린 쿼터뷰 세계에서 자신의 속도로 즐기는 중세 판타지 RPG입니다.",
+    "en": "The Royal Army, the Church and the Mercenary Band face each other in the kingdom of Valtren. Begin as a wandering mercenary, take on quests, grow stronger through battle, and decide whose banner you will stand under. It is a medieval fantasy RPG set in an isometric pixel art world, played at your own pace."
+  },
+  "features": {
+    "ko": [
+      {
+        "title": "전투와 의뢰",
+        "text": "직접 이동하고 적을 골라 공격하고 스킬을 사용합니다. 먼 의뢰 장소로 이동하거나 반복 사냥을 할 때는 자동 기능을 켤 수 있습니다."
+      },
+      {
+        "title": "세력 선택",
+        "text": "왕국군, 교단, 용병단의 의뢰를 하며 명성을 쌓습니다. 카르논에서 한 세력을 결정하면 바꿀 수 없으며, 공을 세우면 직급이 오릅니다."
+      },
+      {
+        "title": "점령전",
+        "text": "끊어진 다리와 붉은 협곡에서 거점 5곳을 두고 싸웁니다. 거점을 모두 점령하면 왕국 지도에 세력의 깃발이 표시됩니다."
+      },
+      {
+        "title": "장비와 강화",
+        "text": "일반부터 유니크까지 6개 등급의 장비가 있습니다. 두루마리로 무기와 방어구를 강화하고, 장검과 양손검 중 맞는 무기를 고릅니다."
+      },
+      {
+        "title": "지역과 던전",
+        "text": "시작 마을 밀렌, 분수가 있는 도시 하르벤, 광산 마을 카르논을 오가며 검은 숲 동굴과 카르논 갱도에서 우두머리와 싸웁니다."
+      }
+    ],
+    "en": [
+      {
+        "title": "Combat and quests",
+        "text": "Move freely, choose your own targets and use skills by hand. Turn on auto features for long trips to quest locations or repeated hunting."
+      },
+      {
+        "title": "Choose your faction",
+        "text": "Take quests for the Royal Army, the Church and the Mercenary Band to earn fame. In Karnon you commit to one faction for good, then rise through its ranks."
+      },
+      {
+        "title": "Territory battles",
+        "text": "Fight over five posts at the Broken Bridge and the Red Canyon. Capture every post to raise your faction's banner on the kingdom map."
+      },
+      {
+        "title": "Gear and enhancement",
+        "text": "Gear comes in six grades, from Common to Unique. Enhance weapons and armor with scrolls, and choose between longswords and greatswords."
+      },
+      {
+        "title": "Regions and dungeons",
+        "text": "Travel between the village of Millen, the fountain city of Harben and the mining town of Karnon, and face bosses in the Black Forest Cave and the Karnon Mine."
+      }
+    ]
+  },
+  "screenshots": {
+    "ko": [
+      {
+        "file": "img/ss_ko_01.jpg",
+        "alt": "다리 점령전",
+        "desc": "아군 병사와 함께 끊어진 다리의 거점을 두고 싸우는 장면"
+      },
+      {
+        "file": "img/ss_ko_02.jpg",
+        "alt": "스킬 전투",
+        "desc": "회전 베기로 주변의 적을 한꺼번에 공격하는 장면"
+      },
+      {
+        "file": "img/ss_ko_03.jpg",
+        "alt": "던전 우두머리",
+        "desc": "카르논 갱도에서 만난 수정 거인"
+      },
+      {
+        "file": "img/ss_ko_04.jpg",
+        "alt": "붉은 협곡",
+        "desc": "바위 아치 거점을 점령하는 장면"
+      },
+      {
+        "file": "img/ss_ko_05.jpg",
+        "alt": "가방과 장비",
+        "desc": "장비를 비교하고 착용하는 화면"
+      },
+      {
+        "file": "img/ss_ko_06.jpg",
+        "alt": "장비 강화",
+        "desc": "두루마리로 무기와 방어구를 강화하는 화면"
+      },
+      {
+        "file": "img/ss_ko_07.jpg",
+        "alt": "세력 결정",
+        "desc": "카르논에서 만난 왕국군 사절과의 대화"
+      },
+      {
+        "file": "img/ss_ko_08.jpg",
+        "alt": "도시 하르벤",
+        "desc": "분수와 상점, 게이트가 있는 도시"
+      }
+    ],
+    "en": [
+      {
+        "file": "img/ss_en_01.jpg",
+        "alt": "Battle for the bridge",
+        "desc": "Fight over the posts of the Broken Bridge alongside allied soldiers"
+      },
+      {
+        "file": "img/ss_en_02.jpg",
+        "alt": "Skills in combat",
+        "desc": "Whirlwind hits every enemy around you"
+      },
+      {
+        "file": "img/ss_en_03.jpg",
+        "alt": "Dungeon bosses",
+        "desc": "The Crystal Colossus of the Karnon Mine"
+      },
+      {
+        "file": "img/ss_en_04.jpg",
+        "alt": "Red Canyon",
+        "desc": "Capturing the Stone Arch"
+      },
+      {
+        "file": "img/ss_en_05.jpg",
+        "alt": "Bag and gear",
+        "desc": "Compare and equip your gear"
+      },
+      {
+        "file": "img/ss_en_06.jpg",
+        "alt": "Enhancement",
+        "desc": "Enhance weapons and armor with scrolls"
+      },
+      {
+        "file": "img/ss_en_07.jpg",
+        "alt": "Choose a side",
+        "desc": "Talking with the Royal Army envoy in Karnon"
+      },
+      {
+        "file": "img/ss_en_08.jpg",
+        "alt": "City of Harben",
+        "desc": "A city with a fountain, shops and a gate"
+      }
+    ]
+  },
+  "note": {
+    "ko": "한국어, 영어를 지원합니다. 가로 화면 전용이며 계정 가입 없이 혼자 플레이합니다. 전투 장면과 피 표현이 있고, 피 표현은 설정에서 끌 수 있습니다. 광고는 보상을 받는 버튼을 누를 때만 나옵니다.",
+    "en": "Available in English and Korean. Landscape only, single-player, no account needed. The game contains combat and blood effects, and blood can be turned off in the settings. Ads play only when you tap a button to receive a reward."
+  }
+}
