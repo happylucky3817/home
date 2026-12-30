@@ -1,20 +1,20 @@
 {
   "effective": "2026-12-29",
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "local_data": {
     "ko": [
-      "게임 진행: 레벨, 경험치, 능력치, 의뢰, 세력, 출석, 가 본 지역, 플레이 기록",
+      "게임 진행: 레벨, 경험치, 능력치, 의뢰, 세력, 세력전 기여도와 숙적 기록, 출석, 가 본 지역, 플레이 기록",
       "직접 지은 주인공 이름",
-      "가진 골드, 장비, 소모품",
+      "가진 골드, 장비, 소모품, 창고에 맡긴 물건, 자동 장착 우선순위",
       "광고로 받은 보상 기록",
       "설정: 언어, 음악·효과음·진동·혈흔 표시 켜기/끄기",
       "인앱 상품을 구매했는지 여부(앱을 켤 때마다 Google Play 구매 내역과 다시 맞춥니다)",
       "개발자용 운영자 모드 설정(일반 사용자는 쓰지 않습니다)"
     ],
     "en": [
-      "Game progress: level, experience, attributes, quests, faction, attendance, places you have visited, and play statistics",
+      "Game progress: level, experience, attributes, quests, faction, faction war contribution and rivals, attendance, places you have visited, and play statistics",
       "The name you gave your character",
-      "Your gold, equipment, and consumable items",
+      "Your gold, equipment, consumable items, items in storage, and auto-equip priority",
       "A record of rewards received from ads",
       "Settings: language, and music, sound effects, vibration and blood effects on or off",
       "Whether you bought in-app items (checked again against your Google Play purchases each time the app starts)",
@@ -34,8 +34,8 @@
     "interstitial": false,
     "rewarded": true,
     "detail": {
-      "ko": "배너 광고와 전면 광고는 없습니다. 보상형 광고는 사용자가 광고 버튼을 직접 누를 때만 재생됩니다. 마을 밖에서 순간 이동하기, 상점에서 룬 두루마리 사기, 능력치 초기화, 가방 한 줄 확장에 씁니다. 광고 제거나 프리미엄 패키지를 구매하면 광고가 나오지 않습니다.",
-      "en": "There are no banner or interstitial ads. A rewarded ad plays only when you tap an ad button: to teleport from outside a town, to buy rune scrolls in the shop, to reset your attributes, or to add a bag row. If you buy Remove Ads or the Premium Pack, no ads are shown."
+      "ko": "배너 광고와 전면 광고는 없습니다. 보상형 광고는 사용자가 광고 버튼을 직접 누를 때만 재생됩니다. 마을 밖에서 순간 이동하기, 상점에서 룬 두루마리 사기, 능력치 초기화, 가방 한 줄 확장, 창고 보관 탭 추가에 씁니다. 광고 제거나 프리미엄 패키지를 구매하면 광고가 나오지 않습니다.",
+      "en": "There are no banner or interstitial ads. A rewarded ad plays only when you tap an ad button: to teleport from outside a town, to buy rune scrolls in the shop, to reset your attributes, to add a bag row, or to add a storage tab. If you buy Remove Ads or the Premium Pack, no ads are shown."
     }
   },
   "ump": {
