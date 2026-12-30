@@ -1,9 +1,9 @@
 {
   "effective": "2026-12-14",
-  "updated": "2026-12-24",
+  "updated": "2026-12-30",
   "local_data": {
     "ko": [
-      "학습 기록: 과목별로 마친 레벨과 별, 열린 단원, 학습한 날, 오늘 학습한 횟수",
+      "학습 기록: 과목별로 마친 레벨과 별, 열린 단원, 학습한 날, 오늘 학습한 횟수, 오늘의 학습 계획(과목·단원·레벨과 마쳤는지 여부)",
       "틀린 문제와 학습 현황: 다시 풀 문제의 단원·레벨·번호(과목마다 최근 30개), 단원별 최근 20문제의 정답 여부, 최근 14일 동안 날마다 마친 회차 수",
       "스티커북에 모은 스티커",
       "삐약이 방: 친밀도와 경험치, 가진 물건, 방에 놓은 가구와 장식",
@@ -13,7 +13,7 @@
       "모든 단원이 열렸는지 여부(앱을 켤 때마다 Google Play 구매 내역과 다시 맞춥니다)"
     ],
     "en": [
-      "Learning records: levels and stars completed in each subject, unlocked units, days studied, and today's number of lessons",
+      "Learning records: levels and stars completed in each subject, unlocked units, days studied, today's number of lessons, and the Today's Lessons plan (subject, unit, level and whether it is finished)",
       "Missed questions and learning report: the unit, level and number of questions to retry (latest 30 per subject), whether the latest 20 questions in each unit were answered correctly, and the number of lessons finished per day for the last 14 days",
       "Stickers collected in the sticker book",
       "Chick's room: friendship level and experience points, items owned, and furniture and decorations placed in the room",
@@ -107,7 +107,7 @@
     "en": "The app is a learning app for children aged 6 to 8 and follows the Google Play Families Policy. The developer does not collect personal information from any user, including children, and the app sends no information to the developer. Google Play processes information for new-version checks and payments as described above. There are no ads, no advertising ID, and no external links. There is one in-app item, and its purchase screen opens only after a parent check. Learning records and missed questions can be erased with Reset learning records in the app's Settings or by clearing the app's data in Android Settings. Parents with any questions can contact us at the email below."
   },
   "purchase": {
-    "ko": "본 앱은 잠긴 단원을 모두 여는 상품(일회성 구매, 정기 결제 아님)을 판매합니다. 구매 화면은 보호자 확인을 거쳐야 열립니다. 구매하지 않아도 과목마다 4개 단원은 무료로 이용할 수 있습니다.",
-    "en": "The app sells an item that opens all locked units (a one-time purchase, not a subscription). The purchase screen opens only after a parent check. Four units in each subject are free to use without buying anything."
+    "ko": "본 앱은 잠긴 단원을 모두 여는 상품(일회성 구매, 정기 결제 아님)을 판매합니다. 구매 화면은 보호자 확인을 거쳐야 열립니다. 구매하지 않아도 과목마다 4개 단원(영어는 5개)은 무료로 이용할 수 있습니다.",
+    "en": "The app sells an item that opens all locked units (a one-time purchase, not a subscription). The purchase screen opens only after a parent check. Four units in each subject (five in English) are free to use without buying anything."
   }
 }

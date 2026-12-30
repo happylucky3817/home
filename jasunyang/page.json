@@ -4,8 +4,8 @@
     "en": "Purrstitch"
   },
   "description": {
-    "ko": "데굴데굴 자수냥. 실뭉치를 합쳐 트랙에 놓으면 고양이가 굴리며 십자수 그림을 완성하는 머지 퍼즐. 220개 스테이지와 고양이 35마리.",
-    "en": "Purrstitch. Merge yarn, set it on the track, and let your cat stitch the picture. 220 stages and 35 cats to collect."
+    "ko": "데굴데굴 자수냥. 실뭉치를 합쳐 트랙에 놓으면 고양이가 굴리며 십자수 그림을 완성하는 머지 퍼즐. 500개 스테이지와 고양이 77마리.",
+    "en": "Purrstitch. Merge yarn, set it on the track, and let your cat stitch the picture. 500 stages and 77 cats to collect."
   },
   "notice": {
     "ko": "",
@@ -34,12 +34,12 @@
         "text": "뽑기를 모두 쓰기 전에 그림을 완성하면 클리어입니다. 채울 수 없는 색을 놓으면 고양이가 화를 내고 뽑기 횟수가 줄어듭니다. 남은 횟수가 많을수록 별을 더 받습니다."
       },
       {
-        "title": "11개 챕터, 220개 스테이지",
+        "title": "25개 챕터, 500개 스테이지",
         "text": "컵케이크, 고래, 마녀 모자 등 스테이지마다 다른 십자수 그림이 있습니다. 고양이 공방, 달콤한 카페, 바다 여행, 핼러윈 밤, 별빛 우주 등 챕터마다 배경과 트랙이 달라집니다."
       },
       {
         "title": "고양이 도감",
-        "text": "치즈와 고등어로 시작해 모두 35마리를 모읍니다. 페르시안, 스코티시 폴드, 샴, 랙돌 등 여러 품종이 있고, 정해진 스테이지를 클리어한 뒤 광고를 보면 해금됩니다. 도감에서 품종 정보를 보고 이름을 지어 줄 수 있으며, 마음에 드는 고양이를 골라 트랙에 내보냅니다."
+        "text": "치즈와 고등어로 시작해 모두 77마리를 모읍니다. 페르시안, 스코티시 폴드, 샴, 랙돌 등 여러 품종이 있고, 정해진 스테이지를 클리어한 뒤 광고를 보면 해금됩니다. 도감에서 품종 정보를 보고 이름을 지어 줄 수 있으며, 마음에 드는 고양이를 골라 트랙에 내보냅니다."
       }
     ],
     "en": [
@@ -56,12 +56,12 @@
         "text": "Finish the picture before you run out of draws. Pick a color with no open cells and your cat gets cranky, costing you draws. The more draws you have left, the more stars you earn."
       },
       {
-        "title": "11 chapters, 220 stages",
+        "title": "25 chapters, 500 stages",
         "text": "A different cross-stitch in every stage, from cupcakes and whales to witch hats. Each chapter has its own scenery and track, including a sweet cafe, the seaside, Halloween night and starry space."
       },
       {
         "title": "Cat Book",
-        "text": "Start with two tabbies and collect all 35 cats, including the Persian, Scottish Fold, Siamese and Ragdoll. Clear certain stages and watch an ad to unlock new cats. Read about each breed, give your cats names, and choose which one runs on your track."
+        "text": "Start with two tabbies and collect all 77 cats, including the Persian, Scottish Fold, Siamese and Ragdoll. Clear certain stages and watch an ad to unlock new cats. Read about each breed, give your cats names, and choose which one runs on your track."
       }
     ]
   },
@@ -105,7 +105,7 @@
       {
         "file": "img/ss_ko_08.jpg",
         "alt": "메인 화면",
-        "desc": "고른 고양이 두 마리가 있는 메인 화면"
+        "desc": "고른 고양이 세 마리가 있는 메인 화면"
       }
     ],
     "en": [
@@ -147,7 +147,7 @@
       {
         "file": "img/ss_en_08.jpg",
         "alt": "Title screen",
-        "desc": "The title screen with your two chosen cats"
+        "desc": "The title screen with your three chosen cats"
       }
     ]
   },
