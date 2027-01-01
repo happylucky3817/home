@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>발트렌 스토리북 / Valtren Storybook</title>
+<meta name="description" content="발트렌: 부서진 왕관의 세 세력 이야기. The stories of the three factions in Valtren: The Broken Crown.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icon.png">
+<!-- 이 파일은 tools/build_storybook.py 가 만든다. 직접 고치지 않는다. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  /* 공통 테마는 ../theme.css */
+  .wrap{max-width:820px; margin:0 auto; padding:0 20px 60px}
+  .top{padding:16px 0 0}
+  .intro, section{margin-top:20px; padding:22px 28px 26px; background:var(--card); border:2.5px solid var(--line); border-radius:22px; box-shadow:0 6px 0 var(--line); scroll-margin-top:70px}
+  h1{font-size:30px; font-weight:800; margin-bottom:10px}
+  .intro p + p{margin-top:8px}
+  nav{position:sticky; top:10px; z-index:3; display:flex; gap:10px; margin-top:20px}
+  nav a{flex:1; text-align:center; padding:8px 6px; font-weight:800; line-height:1.3; color:var(--ink); background:#fff; border:2.5px solid var(--line); border-radius:999px; box-shadow:0 4px 0 var(--line)}
+  .ranks{color:var(--muted); font-size:15px; margin-bottom:8px}
+  .ranks b, .foe b{color:var(--txt)}
+  summary{cursor:pointer; font-weight:800; font-size:18px; padding:12px 4px; border-top:2px solid var(--rule)}
+  summary small{display:block; margin-left:20px}
+  small{color:var(--muted); font-size:13.5px; font-weight:700}
+  .spoil{margin-top:14px; border:2.5px solid var(--line); border-radius:16px; background:#ffe9ef; padding:0 16px}
+  .spoil[open]{padding-bottom:16px}
+  .spoil > summary{border-top:0}
+  article{background:#fff; border:2px solid var(--rule); border-radius:14px; padding:14px 18px; margin:10px 0; scroll-margin-top:70px}
+  h3{font-size:17px; font-weight:800}
+  .goal{color:var(--muted); font-size:14.5px; margin-bottom:6px}
+  .say{display:flex; gap:12px; margin-top:6px}
+  .say b{flex:none; width:56px; color:var(--muted); font-size:13.5px; line-height:27px}
+  .rank{margin-top:8px; font-weight:800; color:#22802a}
+  .foe{display:flex; gap:18px; flex-wrap:wrap; margin:4px 0 14px}
+  .foe img{width:200px; height:200px; border:2.5px solid var(--line); border-radius:14px}
+  .foe > div{flex:1; min-width:240px}
+  .foe ul{margin-left:20px}
+  table{border-collapse:collapse; margin-top:8px; width:100%}
+  th, td{border:1.5px solid var(--rule); padding:6px 10px; text-align:left; font-size:15px}
+  .ko{word-break:keep-all}
+  footer{border-top:2.5px solid var(--rule); margin-top:40px; padding-top:24px; color:var(--muted); font-size:14px; text-align:center}
+  footer a{font-weight:700}
+  @media (max-width:600px){ .intro, section{padding:18px 14px 20px} article{padding:12px} .spoil{padding:0 10px} .say{display:block} .say b{display:block; line-height:1.5} }
+</style>
+</head>
+<body data-lang="ko">
+<div class="wrap">
+<div class="top">
+  <a href="./"><span class="ko">&larr; 발트렌: 부서진 왕관 소개</span><span class="en">&larr; About Valtren: The Broken Crown</span></a>
+  <div class="lang"><button id="b-ko" class="on" onclick="setLang('ko')">한국어</button><button id="b-en" onclick="setLang('en')">English</button></div>
+</div>
+<div class="ko">
+<div class="intro"><h1>발트렌 스토리북</h1><p>발트렌의 왕관에서 보석 세 개가 사라졌습니다. 보석의 힘이 약해지자 죽은 자가 일어나고, 왕국군과 교단과 용병단이 보석을 찾아 나섭니다. 보수를 받지 못한 떠돌이 용병인 주인공은 한 세력에 들어가 가장 낮은 계급에서 시작합니다.</p><p>세 세력의 의뢰와 대사를 순서대로 모았습니다. 마지막 이야기와 결말은 접혀 있습니다.</p></div>
+<nav><a href="#ko-kingdom">왕국군</a><a href="#ko-church">교단</a><a href="#ko-merc">용병단</a></nav>
+<section id="ko-kingdom"><h2>왕국군</h2><p class="ranks"><b>계급</b> 견습병 → 병사 → 정예병 → 종기사 → 기사 → 상급 기사 → 기사대장 → 기사 부단장 → 기사단장</p>
+<details class="chap" open><summary>1장. 밀렌: 첫 의뢰</summary>
+<article id="ko-kingdom_1"><h3>1. 순찰대 수색 <small>레벨 1</small></h3><p class="goal">밀렌 지역 북쪽 숲: 늑대 3</p>
+<p class="say"><b>의뢰</b><span>북쪽 숲으로 간 순찰대가 사흘째 돌아오지 않았네. 군대를 움직이면 소문이 날 테니, 자네 같은 외부인이 필요하네.</span></p><p class="say"><b>수락</b><span>좋네. 무엇을 보았든 나에게 먼저 보고하게.</span></p><p class="say"><b>보고</b><span>부러진 창과 왕국군 문장이라. 늑대의 짓이 아니군. 이 일은 아무에게도 말하지 말게.</span></p>
+</article>
+<article><h3>세력 가입</h3><p class="say"><b>제안</b><span>자네라면 왕국군에 어울리네. 정식으로 입대하겠나? 종기사까지는 언제든 떠날 수 있네.</span></p><p class="say"><b>가입</b><span>오늘부터 자네는 왕국군 소속이네. 공을 세우면 계급이 오를 걸세.</span></p></article>
+<article id="ko-kingdom_2"><h3>2. 숲길 정찰 <small>레벨 4</small></h3><p class="goal">밀렌 지역 동쪽 들판: 도적 6</p>
+<p class="say"><b>의뢰</b><span>동쪽 들판에 도적이 모이고 있네. 순찰대가 사라진 길과 가까워. 6명을 처치하고 무엇을 하던 자들인지 보고 오게.</span></p><p class="say"><b>수락</b><span>좋네. 소란은 피우지 말게.</span></p><p class="say"><b>보고</b><span>도적들이 왕국군의 창을 들고 있었다고? 순찰대의 것이겠군. 계속 조사해 주게.</span></p>
+</article>
+<article id="ko-kingdom_3"><h3>3. 산길 확보 <small>레벨 8</small></h3><p class="goal">밀렌 지역 산길: 도적 궁수 6</p>
+<p class="say"><b>의뢰</b><span>산길의 궁수들이 전령을 막고 있네. 6명을 처치해 길을 열어 주게.</span></p><p class="say"><b>수락</b><span>화살을 조심하게. 멈춰 서면 표적이 되네.</span></p><p class="say"><b>보고</b><span>전령이 무사히 지나갔네. 자네를 정식 병사로 추천하지.</span></p>
+<p class="rank">승급: 병사 (2단계)</p>
+</article>
+<article id="ko-kingdom_4"><h3>4. 황무지 습격대 <small>레벨 11</small></h3><p class="goal">밀렌 지역 황무지: 도적 8</p>
+<p class="say"><b>의뢰</b><span>황무지의 도적이 군수품 마차를 노리고 있네. 8명을 처치하게.</span></p><p class="say"><b>수락</b><span>마차에 무엇이 실렸는지는 묻지 말게.</span></p><p class="say"><b>보고</b><span>마차는 도착했네. 다만 상자 하나가 비어 있었지. 이 일은 우리만 알고 있어야 하네.</span></p>
+</article>
+<article id="ko-kingdom_5"><h3>5. 동굴에 남은 흔적 <small>레벨 15</small></h3><p class="goal">검은 숲 동굴 수정 동굴: 해골 병사 10</p>
+<p class="say"><b>의뢰</b><span>사라진 순찰대가 검은 숲 동굴로 들어갔다는 증언이 나왔네. 해골 병사 10구를 처치하고 안쪽을 확인하게.</span></p><p class="say"><b>수락</b><span>살아 있는 사람을 만나거든 반드시 데려오게.</span></p><p class="say"><b>보고</b><span>문장이 여기까지 왔다는 것은, 순찰대가 무언가를 옮기고 있었다는 뜻이네. 왕관의 보석에 대해 들어 본 적이 있나? 이제 자네를 정예병으로 대하겠네.</span></p>
+<p class="rank">승급: 정예병 (3단계)</p>
+</article>
+</details>
+<details class="chap"><summary>2장. 카르논: 세력 결정</summary>
+<article id="ko-kingdom_6"><h3>6. 하르벤 가는 길 <small>레벨 21</small></h3><p class="goal">하르벤 지역 하르벤 들판: 도적 10</p>
+<p class="say"><b>의뢰</b><span>보석의 행방을 아는 자가 하르벤으로 갔네. 하르벤 들판의 도적 10명을 처치하고 길을 확보하게.</span></p><p class="say"><b>수락</b><span>하르벤은 동쪽 길 끝에 있네. 준비를 단단히 하게.</span></p><p class="say"><b>보고</b><span>훌륭하네. 자네는 이제 종기사야. 다음 명령은 카르논에서 내려올 걸세.</span></p>
+<p class="rank">승급: 종기사 (4단계)</p>
+</article>
+<article><h3>세력 결정 <small>카르논. 결정하면 세력을 옮길 수 없습니다</small></h3><p class="say"><b>제안</b><span>종기사의 공은 잘 들었네. 이제 기사가 될 때가 됐어. 다만 기사가 되면 왕국군을 떠날 수 없네.</span></p><p class="say"><b>서약</b><span>일어서게, 기사여. 이제 왕국의 적은 자네의 적이네.</span></p><p class="rank">승급: 기사 (5단계)</p></article>
+<article id="ko-kingdom_7"><h3>7. 광산 보급로 <small>레벨 30</small></h3><p class="goal">카르논 지역 광산 들판: 고블린 광부 10</p>
+<p class="say"><b>의뢰</b><span>기사로서 받는 첫 임무네. 광산 들판의 고블린이 철광석을 빼앗고 있어. 10마리를 처치하고 보급로를 지키게.</span></p><p class="say"><b>수락</b><span>왕국군의 검은 모두 이 광산의 철로 만드네.</span></p><p class="say"><b>보고</b><span>철광석이 다시 들어오는군. 그런데 고블린이 교단의 표식이 있는 자루를 들고 있었다고? 기록해 두겠네.</span></p>
+</article>
+<article id="ko-kingdom_8"><h3>8. 끊긴 감시 초소 <small>레벨 32</small></h3><p class="goal">카르논 지역 소나무 숲: 검은 늑대 10</p>
+<p class="say"><b>의뢰</b><span>소나무 숲의 감시 초소와 연락이 끊겼네. 검은 늑대 10마리를 처치하고 초소의 기록을 찾아오게.</span></p><p class="say"><b>수락</b><span>초소는 서쪽 길에서 숲으로 들어가면 있네.</span></p><p class="say"><b>보고</b><span>밤마다 용병단의 마차가 지나갔다는 기록이네. 짐은 하나인데 호위가 서른 명이었다는군.</span></p>
+</article>
+<article id="ko-kingdom_9"><h3>9. 폐광의 문서 <small>레벨 34</small></h3><p class="goal">카르논 지역 폐광 지대: 바위 골렘 9</p>
+<p class="say"><b>의뢰</b><span>폐광에 옛 왕실의 문서가 남아 있다고 하네. 골렘 9마리를 처치하고 찾아오게.</span></p><p class="say"><b>수락</b><span>골렘은 느리지만 단단하네. 물약을 넉넉히 챙기게.</span></p><p class="say"><b>보고</b><span>세 보석이 모이면 왕관이 깨어난다고 쓰여 있네. 국왕께서 찾으시던 기록이 바로 이것이네.</span></p>
+</article>
+<article id="ko-kingdom_10"><h3>10. 산맥 정찰 <small>레벨 36</small></h3><p class="goal">카르논 지역 무쇠 산맥: 산사자 10</p>
+<p class="say"><b>의뢰</b><span>무쇠 산맥 너머의 움직임을 알아야 하네. 산사자 10마리를 처치하고 정찰할 길을 확보하게.</span></p><p class="say"><b>수락</b><span>깃발이 보이면 색을 기억해 두게.</span></p><p class="say"><b>보고</b><span>산 너머에 교단의 깃발이 있었다고? 끊어진 다리에서 곧 싸움이 시작되겠군. 다음 명령을 기다리게.</span></p>
+</article>
+<article id="ko-kingdom_11"><h3>11. 야영지 주변 정리 <small>레벨 38</small></h3><p class="goal">끊어진 다리 버려진 농지: 도적 10</p>
+<p class="say"><b>의뢰</b><span>끊어진 다리에 잘 왔네. 교단과 싸우기 전에 뒤를 비워 둘 수는 없네. 버려진 농지의 도적 10명을 처치하게.</span></p><p class="say"><b>수락</b><span>농지는 야영지의 북쪽과 남쪽에 있네.</span></p><p class="say"><b>보고</b><span>이제 병사들이 마음 놓고 나갈 수 있겠군. 앞장서 준 공으로 자네를 상급 기사로 올렸네. 곧 진군을 시작하겠네.</span></p>
+<p class="rank">승급: 상급 기사 (6단계)</p>
+</article>
+</details>
+<details class="chap"><summary>3장. 첫 분쟁 지역</summary>
+<article id="ko-kingdom_12"><h3>12. 동쪽 초소 점령 <small>레벨 39</small></h3><p class="goal">끊어진 다리: 동쪽 초소 점령, 적 처치 6</p>
+<p class="say"><b>의뢰</b><span>첫 목표는 동쪽 초소네. 병사들과 함께 가서 교단 병사를 몰아내고 깃발을 세우게.</span></p><p class="say"><b>수락</b><span>요새 안에 우리 병사가 더 많아야 점령할 수 있네.</span></p><p class="say"><b>보고</b><span>초소에 우리 깃발이 올랐군. 좋은 시작이네.</span></p>
+</article>
+<article id="ko-kingdom_13"><h3>13. 무너진 망루 점령 <small>레벨 41</small></h3><p class="goal">끊어진 다리: 무너진 망루 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>망루에 오르면 강 건너까지 보이네. 교단이 먼저 자리를 잡았으니 빼앗아 오게.</span></p><p class="say"><b>수락</b><span>적은 계속 증원되네. 오래 끌지 말게.</span></p><p class="say"><b>보고</b><span>망루에서 보니 교단이 다리 아래에서 무언가를 찾고 있더군. 보석일지도 모르네.</span></p>
+</article>
+<article id="ko-kingdom_14"><h3>14. 끊어진 다리 점령 <small>레벨 43</small></h3><p class="goal">끊어진 다리: 끊어진 다리 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>다리를 차지하는 쪽이 이 싸움을 이기네. 다리 위의 교단 병사를 몰아내게.</span></p><p class="say"><b>수락</b><span>다리는 좁네. 둘러싸이지 않게 조심하게.</span></p><p class="say"><b>보고</b><span>다리가 우리 것이 됐군! 하지만 교단이 그냥 물러날 리 없네.</span></p>
+</article>
+<article id="ko-kingdom_15"><h3>15. 다리 탈환 <small>레벨 44</small></h3><p class="goal">끊어진 다리: 끊어진 다리 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>밤사이 교단이 다리를 다시 빼앗았네. 병사들이 많이 다쳤어. 가서 되찾아 주게.</span></p><p class="say"><b>수락</b><span>이번에는 적도 단단히 준비했을 걸세.</span></p><p class="say"><b>보고</b><span>다시 되찾았군. 포로가 말하길, 교단은 왕관의 보석이 여기 있다고 믿는다네.</span></p>
+</article>
+<article id="ko-kingdom_16"><h3>16. 강가 보루 점령 <small>레벨 46</small></h3><p class="goal">끊어진 다리: 강가 보루 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>강 건너의 보루를 차지하면 교단은 다리로 올 수 없네. 다리를 건너 보루를 점령하게.</span></p><p class="say"><b>수락</b><span>다리를 건너면 교단의 땅이네. 물약을 확인하게.</span></p><p class="say"><b>보고</b><span>보루까지 차지했군. 남은 것은 서쪽 초소뿐이네.</span></p>
+</article>
+<article id="ko-kingdom_17"><h3>17. 서쪽 초소 점령 <small>레벨 48</small></h3><p class="goal">끊어진 다리: 서쪽 초소 점령, 적 군단장 처치 1</p>
+<p class="say"><b>의뢰</b><span>마지막 요새네. 서쪽 초소를 점령하면 이 땅은 왕국의 것이 되네.</span></p><p class="say"><b>수락</b><span>교단 야영지에는 들어가지 말게. 정예 경비병이 지키고 있네.</span></p><p class="say"><b>보고</b><span>해냈군! 끊어진 다리는 이제 왕국의 땅이네. 오늘부터 자네가 기사대장이네. 교단이 다시 공격할 테니 자주 들러 주게.</span></p>
+<p class="rank">승급: 기사대장 (7단계)</p>
+</article>
+</details>
+<details class="chap"><summary>4장. 세력의 도시</summary>
+<article id="ko-kingdom_18"><h3>18. 왕성 앞의 도적 <small>레벨 50</small></h3><p class="goal">에르하임 지역 왕성 들판: 도적 10</p>
+<p class="say"><b>의뢰</b><span>에르하임에 온 것을 환영하네. 왕성 앞까지 도적이 들어왔다니 부끄러운 일이네. 왕성 들판의 도적 10명을 처치하게.</span></p><p class="say"><b>수락</b><span>성문 서쪽과 남쪽의 들판이네. 무리를 지어 다니니 조심하게.</span></p><p class="say"><b>보고</b><span>도적이 왕실 창고의 열쇠를 가지고 있었다고? 안에서 내준 사람이 있다는 뜻이군.</span></p>
+</article>
+<article id="ko-kingdom_19"><h3>19. 왕실 창고의 자물쇠 <small>레벨 51</small></h3><p class="goal">에르하임 지역 왕성 들판: 산사자 10</p>
+<p class="say"><b>의뢰</b><span>창고를 다시 잠글 기술자가 산사자 때문에 들판을 건너지 못하고 있네. 10마리를 처치해 주게.</span></p><p class="say"><b>수락</b><span>기술자는 서쪽 큰길로 오고 있네.</span></p><p class="say"><b>보고</b><span>창고는 다시 잠갔네. 자네에게만 말하지. 그 안에 왕관의 보석 하나가 있네.</span></p>
+</article>
+<article id="ko-kingdom_20"><h3>20. 사냥숲의 늑대인간 <small>레벨 52</small></h3><p class="goal">에르하임 지역 왕의 사냥숲: 늑대인간 10</p>
+<p class="say"><b>의뢰</b><span>사냥숲에 사람처럼 걷는 늑대가 나타났네. 숲지기가 셋이나 사라졌어. 10마리를 처치하게.</span></p><p class="say"><b>수락</b><span>사냥숲은 왕성 들판의 서쪽 끝에 있네.</span></p><p class="say"><b>보고</b><span>늑대인간의 손목에 왕국군의 팔찌가 있었다고? 사라진 병사들이 그렇게 변했다는 말인가.</span></p>
+</article>
+<article id="ko-kingdom_21"><h3>21. 숲지기의 일지 <small>레벨 54</small></h3><p class="goal">에르하임 지역 왕의 사냥숲: 곰 11</p>
+<p class="say"><b>의뢰</b><span>사라진 숲지기가 일지를 남겼을 것이네. 곰이 오두막을 차지하고 있으니 11마리를 처치하고 찾아오게.</span></p><p class="say"><b>수락</b><span>오두막은 숲 깊은 곳에 있네. 물약을 챙기게.</span></p><p class="say"><b>보고</b><span>일지에 기사단장의 이름이 있군. 밤마다 무너진 성벽으로 병사를 데려갔다고 쓰여 있네.</span></p>
+</article>
+<article id="ko-kingdom_22"><h3>22. 성벽 아래의 시험 <small>레벨 55</small></h3><p class="goal">에르하임 지역 무너진 성벽: 해골 병사 11</p>
+<p class="say"><b>의뢰</b><span>기사단장이 성벽 아래에서 보석의 힘을 시험했다는 증거가 필요하네. 해골 병사 11마리를 처치하고 조사하게.</span></p><p class="say"><b>수락</b><span>성벽은 왕성의 동쪽이네. 단장의 부하가 있을 수 있으니 조심하게.</span></p><p class="say"><b>보고</b><span>보석을 병사에게 쓰려고 했군. 힘을 견디지 못한 자는 해골이 되고, 견딘 자는 짐승이 됐네. 기사단장 혼자 꾸밀 수 있는 일이 아닌데.</span></p>
+</article>
+<article id="ko-kingdom_23"><h3>23. 산지의 오우거 <small>레벨 56</small></h3><p class="goal">에르하임 지역 매바위 산지: 오우거 11</p>
+<p class="say"><b>의뢰</b><span>기사단장이 매바위 산지로 달아났네. 오우거를 길들여 길을 막고 있어. 11마리를 처치하고 길을 열게.</span></p><p class="say"><b>수락</b><span>오우거의 몽둥이에 맞으면 크게 다치네. 붙어서 오래 싸우지 말게.</span></p><p class="say"><b>보고</b><span>길이 열렸군. 이제 달아날 곳은 없네.</span></p>
+</article>
+<article id="ko-kingdom_24"><h3>24. 반역한 기사단장 <small>레벨 58</small></h3><p class="goal">에르하임 지역 매바위 산지: 반역 기사단장 1</p>
+<p class="say"><b>의뢰</b><span>기사단장이 산지 끝에 진을 쳤네. 왕국의 기사였던 자이니 왕국의 기사가 끝내야 하네. 자네가 가게.</span></p><p class="say"><b>수락</b><span>칼이 빠른 자네. 물약을 넉넉히 챙기고 준비가 됐을 때 덤비게.</span></p><p class="say"><b>보고</b><span>큰일을 해냈네. 자네를 기사 부단장으로 추천하겠네. 그런데 그자의 명령서에 국왕 폐하의 인장이 찍혀 있었네. 이 일은 우리 둘만 알고 있어야 하네. 지금은 교단이 옮기는 보석부터 되찾게.</span></p>
+<p class="rank">승급: 기사 부단장 (8단계)</p>
+</article>
+</details>
+<details class="chap"><summary>5장. 두 번째 분쟁 지역</summary>
+<article id="ko-kingdom_25"><h3>25. 모래밭의 전갈 <small>레벨 58</small></h3><p class="goal">붉은 협곡 안쪽 붉은 모래밭: 협곡 전갈 10</p>
+<p class="say"><b>의뢰</b><span>잘 왔네. 용병단이 교단의 보석 마차를 털어 협곡 안쪽에 숨겼네. 먼저 야영지 주변의 전갈 10마리를 처치해 보급로를 열게.</span></p><p class="say"><b>수락</b><span>전갈은 야영지의 북쪽과 남쪽 모래밭에 있네.</span></p><p class="say"><b>보고</b><span>보급품이 무사히 도착했네. 이제 진군할 수 있겠군.</span></p>
+</article>
+<article id="ko-kingdom_26"><h3>26. 깊은 샘 점령 <small>레벨 59</small></h3><p class="goal">붉은 협곡 안쪽: 깊은 샘 점령, 적 처치 6</p>
+<p class="say"><b>의뢰</b><span>이 협곡에서 물이 나오는 곳은 깊은 샘뿐이네. 용병단에게서 샘을 빼앗게.</span></p><p class="say"><b>수락</b><span>물을 잃으면 저들은 오래 버티지 못하네. 거세게 막을 걸세.</span></p><p class="say"><b>보고</b><span>샘을 차지했군. 병사들이 이제야 목을 축이네.</span></p>
+</article>
+<article id="ko-kingdom_27"><h3>27. 전망대 점령 <small>레벨 61</small></h3><p class="goal">붉은 협곡 안쪽: 전망대 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>용병단이 전망대에서 우리 움직임을 모두 보고 있네. 전망대를 빼앗아 저들의 눈을 가리게.</span></p><p class="say"><b>수락</b><span>탑 아래에서 멈추지 말게. 위에서 활을 쏘네.</span></p><p class="say"><b>보고</b><span>전망대에서 보니 마차 바퀴 자국이 왕의 석상 쪽으로 이어지네.</span></p>
+</article>
+<article id="ko-kingdom_28"><h3>28. 왕의 석상 점령 <small>레벨 63</small></h3><p class="goal">붉은 협곡 안쪽: 왕의 석상 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>초대 왕의 석상이 있는 곳이네. 용병단이 그 앞에 막사를 세웠다더군. 왕국의 기사로서 몰아내게.</span></p><p class="say"><b>수락</b><span>석상 둘레는 넓으니 사방을 살피게.</span></p><p class="say"><b>보고</b><span>석상의 왕관에 홈이 세 개 있네. 보석이 있던 자리일세.</span></p>
+</article>
+<article id="ko-kingdom_29"><h3>29. 석상 탈환 <small>레벨 64</small></h3><p class="goal">붉은 협곡 안쪽: 왕의 석상 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>새벽에 용병단이 석상을 다시 빼앗았네. 저들도 홈의 뜻을 알아챈 모양이야. 되찾아 주게.</span></p><p class="say"><b>수락</b><span>이번에는 백인대장들이 직접 나왔네. 방심하지 말게.</span></p><p class="say"><b>보고</b><span>되찾았군. 포로가 말하길, 보석은 돌기둥 길을 지나 옮겨졌다네.</span></p>
+</article>
+<article id="ko-kingdom_30"><h3>30. 돌기둥 길 점령 <small>레벨 66</small></h3><p class="goal">붉은 협곡 안쪽: 돌기둥 길 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>돌기둥 길을 막으면 용병단은 보석을 옮길 수 없네. 길을 차지하게.</span></p><p class="say"><b>수락</b><span>여기부터는 용병단의 땅이네. 물약을 확인하게.</span></p><p class="say"><b>보고</b><span>길에 버려진 마차가 있었네. 안에 교단의 문장이 찍힌 함이 있었지만 비어 있더군.</span></p>
+</article>
+<article id="ko-kingdom_31"><h3>31. 전갈 고개 점령 <small>레벨 68</small></h3><p class="goal">붉은 협곡 안쪽: 전갈 고개 점령, 적 군단장 처치 1</p>
+<p class="say"><b>의뢰</b><span>남은 곳은 전갈 고개뿐이네. 용병단의 군단장이 고개를 지키고 있어. 쓰러뜨리고 협곡을 되찾게.</span></p><p class="say"><b>수락</b><span>용병단 야영지에는 들어가지 말게. 정예 경비병이 지키고 있네.</span></p><p class="say"><b>보고</b><span>붉은 협곡 안쪽이 왕국의 땅이 됐네! 비어 있던 기사단장 자리는 이제 자네 것이네. 보석은 중앙으로 옮겨졌다더군. 마지막 싸움은 그곳에서 벌어질 걸세.</span></p>
+<p class="rank">승급: 기사단장 (9단계)</p>
+</article>
+</details>
+<details class="chap"><summary>6장. 로셀과 셀바르: 바다로 간 보석</summary>
+<article id="ko-kingdom_32"><h3>32. 난파선을 뒤지는 자들 <small>레벨 69</small></h3><p class="goal">로셀 지역 난파선 해안: 해적 11</p>
+<p class="say"><b>의뢰</b><span>단장님, 로셀까지 와 주셨군요. 보석이 중앙으로 갔다는 소문은 거짓이었습니다. 보석을 실은 배가 이 앞바다에서 침몰했습니다. 해적이 먼저 뒤지고 있으니 난파선 해안에서 11명을 처치해 주십시오.</span></p><p class="say"><b>수락</b><span>해안은 도시의 서쪽 끝입니다. 바닷길을 따라가시면 됩니다.</span></p><p class="say"><b>보고</b><span>해적이 가진 상자에 용병단의 문장이 있었습니까? 침몰한 배가 틀림없습니다.</span></p>
+</article>
+<article id="ko-kingdom_33"><h3>33. 배를 부순 집게 <small>레벨 71</small></h3><p class="goal">로셀 지역 소금 늪: 집게 괴물 11</p>
+<p class="say"><b>의뢰</b><span>살아남은 선원이 거대한 집게가 배를 부쉈다고 증언했습니다. 소금 늪에 같은 괴물이 모여 있습니다. 11마리를 처치하고 조사해 주십시오.</span></p><p class="say"><b>수락</b><span>늪은 도시의 동쪽입니다. 껍질이 단단하니 서두르지 마십시오.</span></p><p class="say"><b>보고</b><span>집게에 배의 나뭇조각이 박혀 있었군요. 선원의 말이 사실이었습니다.</span></p>
+</article>
+<article id="ko-kingdom_34"><h3>34. 바다의 거대 집게 <small>레벨 74</small></h3><p class="goal">로셀 지역 난파선 해안: 거대 집게 1</p>
+<p class="say"><b>의뢰</b><span>거대 집게가 해안에 올라왔습니다. 침몰한 배의 짐이 그 둥지에 있을 것입니다. 쓰러뜨리고 보석을 찾아 주십시오.</span></p><p class="say"><b>수락</b><span>해안의 서쪽 끝입니다. 물약을 넉넉히 챙기십시오.</span></p><p class="say"><b>보고</b><span>둥지에 빈 보석함만 있었습니까? 해적 선장이 먼저 가져갔군요. 선장의 배는 셀바르로 갔습니다.</span></p>
+</article>
+<article id="ko-kingdom_35"><h3>35. 창고의 밀거래 <small>레벨 75</small></h3><p class="goal">셀바르 지역 버려진 창고: 해적 12</p>
+<p class="say"><b>의뢰</b><span>셀바르에 잘 오셨습니다, 단장님. 해적이 버려진 창고에서 장물을 거래하고 있습니다. 12명을 처치하고 장부를 찾아 주십시오.</span></p><p class="say"><b>수락</b><span>창고는 도시의 동쪽입니다.</span></p><p class="say"><b>보고</b><span>붉은 돌 하나에 배 세 척의 값이 매겨져 있습니다. 보석이 틀림없습니다. 그런데 사겠다는 사람의 이름에 왕실의 표식이 있군요. 저희는 아무 보고도 받지 못했습니다.</span></p>
+</article>
+<article id="ko-kingdom_36"><h3>36. 곶을 지키는 오우거 <small>레벨 78</small></h3><p class="goal">셀바르 지역 해적왕의 곶: 오우거 12</p>
+<p class="say"><b>의뢰</b><span>해적 선장이 해적왕의 곶에 숨었습니다. 오우거를 고용해 길을 막았습니다. 12마리를 처치하고 길을 열어 주십시오.</span></p><p class="say"><b>수락</b><span>곶은 창고보다 더 동쪽입니다. 바닷바람이 거세니 발밑을 조심하십시오.</span></p><p class="say"><b>보고</b><span>길이 열렸습니다. 선장은 아직 배를 띄우지 못했습니다.</span></p>
+</article>
+<article id="ko-kingdom_37"><h3>37. 해적 선장 <small>레벨 80</small></h3><p class="goal">셀바르 지역 해적왕의 곶: 해적 선장 1</p>
+<p class="say"><b>의뢰</b><span>이제 해적 선장만 남았습니다. 왕국의 보석을 판 죄를 묻고 누구에게 팔았는지 알아봐 주십시오.</span></p><p class="say"><b>수락</b><span>곶의 끝에 있습니다. 칼이 빠른 자이니 방심하지 마십시오.</span></p><p class="say"><b>보고</b><span>선장의 편지를 읽었습니다. 보석은 용병단이 다시 사들여 중앙으로 가져갔습니다. 이번에는 소문이 아닙니다. 단장님의 이름으로 전군을 중앙에 모으겠습니다.</span></p>
+</article>
+</details>
+<details class="spoil"><summary>마지막 이야기와 결말 보기<small>배신자의 정체와 결말이 나옵니다</small></summary>
+<div class="foe"><img loading="lazy" width="300" height="300" alt="국왕 오스릭" src="img/story_kingdom.jpg"><div><p><b>마지막 상대</b> 국왕 오스릭</p><p>왕관의 힘을 얻으려고 자기 병사들의 목숨을 바쳤습니다.</p><p><b>숨은 단서</b></p><ul><li><a href="#ko-kingdom_22">의뢰 22</a> 기사단장 혼자 꾸밀 수 없는 일이라는 의심</li><li><a href="#ko-kingdom_24">의뢰 24</a> 명령서에 찍힌 국왕의 인장</li><li><a href="#ko-kingdom_35">의뢰 35</a> 장물 장부의 구매자 이름에 왕실의 표식</li><li><a href="#ko-kingdom_39">의뢰 39</a> 지친 병사를 재촉하는 국왕</li></ul></div></div>
+<details class="chap" open><summary>7장. 옛 왕도: 왕관의 완성</summary>
+<article id="ko-kingdom_38"><h3>38. 교단이 가진 보석 <small>레벨 82</small></h3><p class="goal">옛 왕도: 왕립 시장 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>단장님, 이곳이 초대 왕이 왕관을 쓴 옛 왕도입니다. 동쪽 거리는 교단이 먼저 차지했습니다. 왕립 시장까지 되찾고 그들이 가진 보석을 가져와 주십시오.</span></p><p class="say"><b>수락</b><span>보석은 성기사들이 지키고 있습니다. 병사들과 함께 움직이십시오.</span></p><p class="say"><b>보고</b><span>이 빛을 보십시오. 왕관에 박혀 있던 보석이 분명합니다. 이제 우리에게 두 개가 있습니다. 남은 하나는 용병단이 가지고 있습니다.</span></p>
+</article>
+<article id="ko-kingdom_39"><h3>39. 용병단의 방어선 <small>레벨 90</small></h3><p class="goal">옛 왕도: 왕의 분수 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>교단이 물러나자 용병단이 대관식장을 막아섰습니다. 대관식장을 지나 왕의 분수까지 밀어내 주십시오.</span></p><p class="say"><b>수락</b><span>대관식장은 왕국의 시작입니다. 반드시 되찾아야 합니다.</span></p><p class="say"><b>보고</b><span>대관식장에 다시 왕국의 깃발이 걸렸습니다. 용병단은 무너진 성문으로 물러났습니다. 그런데 국왕 폐하께서 왕관을 가지고 직접 이곳으로 오신다고 합니다. 병사들이 지쳐 있는데도 서두르라고만 하십니다.</span></p>
+</article>
+<article id="ko-kingdom_40"><h3>40. 세 보석의 왕관 <small>레벨 98</small></h3><p class="goal">옛 왕도: 무너진 성문 점령, 적 군단장 처치 1</p>
+<p class="say"><b>의뢰</b><span>용병단의 군단장이 마지막 보석을 가지고 성문에 버티고 있습니다. 그를 쓰러뜨리면 왕관이 완성됩니다. 전군을 이끌어 주십시오, 단장님.</span></p><p class="say"><b>수락</b><span>왕국의 이름이 걸린 싸움입니다. 단장님을 믿습니다.</span></p><p class="say"><b>보고</b><span>세 보석이 왕관에 돌아왔습니다. 그런데 국왕 폐하께서 왕관을 쓰자마자 곁에 있던 병사들이 쓰러졌습니다. 보석이 병사들의 목숨을 빨아들이고 있습니다! 막으려던 단장님은 반역자라고 선언했습니다.</span></p>
+</article>
+<article><h3>배신 이후 <small>자기 도시에 돌아갔을 때</small></h3><p class="say"><b>대사</b><span>국왕이 단장님을 반역자로 몰았습니다. 옛 왕도의 야영지에서 병사들이 단장님을 기다리고 있습니다.</span></p></article>
+</details>
+<details class="chap" open><summary>8장. 왕좌의 결투</summary>
+<article id="ko-kingdom_41"><h3>41. 국왕의 인장 <small>레벨 98</small></h3><p class="goal">옛 왕도 옛 성벽: 가고일 12</p>
+<p class="say"><b>의뢰</b><span>병사들은 아직 국왕을 두려워합니다. 성벽 아래의 시험을 명령한 사람이 국왕이라는 증거가 필요합니다. 명령서를 숨긴 옛 성벽을 가고일이 지키고 있습니다. 12마리를 처치하고 찾아와 주십시오.</span></p><p class="say"><b>수락</b><span>재상께서도 그 인장을 기억하고 계십니다. 반드시 찾아야 합니다.</span></p><p class="say"><b>보고</b><span>국왕의 인장이 맞습니다. 병사를 짐승으로 만든 것도, 기사단장에게 죄를 씌운 것도 국왕이었습니다. 명령서를 읽은 병사들이 단장님 앞에 모였습니다. 이제 우리는 단장님을 따르겠습니다.</span></p>
+</article>
+<article id="ko-kingdom_42"><h3>42. 왕의 친위대 <small>레벨 98</small></h3><p class="goal">옛 왕도 왕궁 정원: 왕의 친위대 10</p>
+<p class="say"><b>의뢰</b><span>국왕이 왕궁 정원의 왕좌에 앉았습니다. 보석의 힘을 받은 친위대가 길을 막고 있습니다. 한때 우리와 함께 싸우던 기사들입니다. 10명을 쓰러뜨려 그들을 쉬게 해 주십시오.</span></p><p class="say"><b>수락</b><span>친위대는 아픔을 느끼지 못합니다. 한꺼번에 여럿과 싸우지 마십시오.</span></p><p class="say"><b>보고</b><span>왕좌로 가는 길이 열렸습니다. 국왕은 이제 혼자입니다. 하지만 왕관의 힘은 아직 그의 것입니다.</span></p>
+</article>
+<article id="ko-kingdom_43"><h3>43. 왕좌의 결투 <small>레벨 99</small></h3><p class="goal">옛 왕도 왕궁 정원: 국왕 오스릭 1</p>
+<p class="say"><b>의뢰</b><span>왕국을 지키려면 왕을 쓰러뜨려야 합니다. 국왕 오스릭은 보석 세 개의 힘을 차례로 꺼내 쓸 것입니다. 떠돌이 용병으로 시작해 여기까지 오신 단장님만이 할 수 있는 일입니다.</span></p><p class="say"><b>수락</b><span>왕궁 정원의 왕좌 앞입니다. 장비와 물약을 모두 갖추고 가십시오.</span></p><p class="say"><b>보고</b><span>국왕이 쓰러지자 보석도 빛을 잃었습니다. 그런데 단장님이 왕관을 들자 세 보석이 다시 빛났습니다. 병사도 기사도 재상도 모두 무릎을 꿇었습니다. 새로운 국왕 폐하, 명을 내려 주십시오.</span></p>
+<p class="rank">승급: 국왕 (10단계)</p>
+</article>
+</details><details class="chap" open><summary>결말</summary><article>
+<p>왕관에 세 보석이 모두 돌아왔습니다. 발트렌이라는 이름이 다시 뜻을 찾았습니다.</p>
+<p>왕국군의 기사들이 무릎을 꿇었습니다. 발트렌의 새로운 국왕은 주인공입니다.</p>
+<p>국경의 전투가 끝나고 상인의 마차가 다시 길에 나섰습니다. 밀렌 마을에도 봄이 왔습니다.</p>
+<p>보수를 받지 못하고 떠돌던 용병이 이제 왕관의 주인입니다. 주인공의 이야기는 계속됩니다.</p>
+<p class="say"><b>이후</b><span>폐하, 왕국이 다시 평온해졌습니다. 옛 왕도를 노리는 자가 다시 나타나면 저희를 이끌어 주십시오.</span></p></article></details>
+<article><h3>결투에서 쓰는 보석의 힘</h3><table><tr><th>상대의 HP</th><th>보석</th><th>효과</th></tr><tr><td>75% 아래</td><td>수호</td><td>받는 피해 감소</td></tr><tr><td>50% 아래</td><td>분노</td><td>강하고 빠른 공격</td></tr><tr><td>25% 아래</td><td>생명</td><td>친위대 2명이 일어남</td></tr></table></article></details></section>
+<section id="ko-church"><h2>교단</h2><p class="ranks"><b>계급</b> 수련병 → 종자 → 수련 기사 → 성기사 → 상급 성기사 → 심문 기사 → 성기사대장 → 성기사 부단장 → 성기사단장</p>
+<details class="chap" open><summary>1장. 밀렌: 첫 의뢰</summary>
+<article id="ko-church_1"><h3>1. 성물 상자 회수 <small>레벨 1</small></h3><p class="goal">밀렌 지역 북쪽 숲: 도적 3</p>
+<p class="say"><b>의뢰</b><span>교단의 성물 상자를 도난당했습니다. 도적들이 숲에 숨어 있습니다. 상자는 절대 열지 말고 그대로 가져오십시오.</span></p><p class="say"><b>수락</b><span>현명한 선택입니다. 상자 안에 무엇이 있는지는 묻지 마십시오.</span></p><p class="say"><b>보고</b><span>상자가 무사하군요. 열어 보지 않은 것을 믿겠습니다. 교단은 이 일을 기억할 것입니다.</span></p>
+</article>
+<article><h3>세력 가입</h3><p class="say"><b>제안</b><span>그대에게는 자격이 있습니다. 교단의 일원이 되시겠습니까? 성기사까지는 언제든 떠날 수 있습니다.</span></p><p class="say"><b>가입</b><span>교단에 온 것을 환영합니다. 헌신한 만큼 계급이 오를 것입니다.</span></p></article>
+<article id="ko-church_2"><h3>2. 순례길 정비 <small>레벨 4</small></h3><p class="goal">밀렌 지역 서쪽 들판: 늑대 6</p>
+<p class="say"><b>의뢰</b><span>서쪽 들판의 순례길에 늑대가 나타납니다. 6마리를 처치해 순례자들을 지켜 주십시오.</span></p><p class="say"><b>수락</b><span>빛이 함께하기를 바랍니다.</span></p><p class="say"><b>보고</b><span>순례자들이 무사히 도착했습니다. 그대를 위해 기도하더군요.</span></p>
+</article>
+<article id="ko-church_3"><h3>3. 숲속 제단 <small>레벨 8</small></h3><p class="goal">밀렌 지역 서쪽 숲: 곰 5</p>
+<p class="say"><b>의뢰</b><span>서쪽 숲의 오래된 제단에 곰이 자리를 잡았습니다. 5마리를 처치해 주십시오.</span></p><p class="say"><b>수락</b><span>제단에 새겨진 글자는 읽지 않는 것이 좋습니다.</span></p><p class="say"><b>보고</b><span>글자를 보셨습니까? 세 개의 보석에 대한 기도문입니다. 지금은 여기까지만 말씀드리겠습니다.</span></p>
+<p class="rank">승급: 종자 (2단계)</p>
+</article>
+<article id="ko-church_4"><h3>4. 늪에 잠긴 유물 <small>레벨 11</small></h3><p class="goal">밀렌 지역 늪지: 숲거미 8</p>
+<p class="say"><b>의뢰</b><span>늪지에 교단의 유물이 잠겨 있습니다. 숲거미 8마리를 처치하고 찾아와 주십시오.</span></p><p class="say"><b>수락</b><span>독에 주의하십시오.</span></p><p class="say"><b>보고</b><span>보석을 담던 함입니다. 비어 있군요. 예상한 일입니다.</span></p>
+</article>
+<article id="ko-church_5"><h3>5. 묘실 정화 <small>레벨 15</small></h3><p class="goal">검은 숲 동굴 무너진 묘실: 해골 병사 10</p>
+<p class="say"><b>의뢰</b><span>동굴의 묘실에서 죽은 자들이 깨어났습니다. 해골 병사 10구를 쉬게 해 주십시오.</span></p><p class="say"><b>수락</b><span>그들도 한때는 왕을 지키던 기사였습니다.</span></p><p class="say"><b>보고</b><span>보석의 힘이 사라지면 죽은 자가 일어난다는 기록이 사실이었습니다. 그대에게는 숨기지 않겠습니다. 오늘부터 그대는 수련 기사입니다.</span></p>
+<p class="rank">승급: 수련 기사 (3단계)</p>
+</article>
+</details>
+<details class="chap"><summary>2장. 카르논: 세력 결정</summary>
+<article id="ko-church_6"><h3>6. 안개 숲의 밀사 <small>레벨 22</small></h3><p class="goal">하르벤 지역 안개 숲: 검은 늑대 8</p>
+<p class="say"><b>의뢰</b><span>하르벤으로 간 교단의 밀사가 안개 숲에서 소식이 끊겼습니다. 검은 늑대 8마리를 처치하고 찾아 주십시오.</span></p><p class="say"><b>수락</b><span>밀사가 지닌 편지는 열지 말고 가져오십시오.</span></p><p class="say"><b>보고</b><span>보석 하나는 이미 교단이 가지고 있습니다. 이 사실을 아는 사람은 많지 않습니다. 성기사여, 카르논에서 다시 만납시다.</span></p>
+<p class="rank">승급: 성기사 (4단계)</p>
+</article>
+<article><h3>세력 결정 <small>카르논. 결정하면 세력을 옮길 수 없습니다</small></h3><p class="say"><b>제안</b><span>성기사여, 기다리고 있었습니다. 상급 성기사가 되려면 서약해야 합니다. 서약한 뒤에는 교단을 떠날 수 없습니다.</span></p><p class="say"><b>서약</b><span>서약을 받아들입니다. 이제 교단의 비밀을 함께 지켜 주십시오.</span></p><p class="rank">승급: 상급 성기사 (5단계)</p></article>
+<article id="ko-church_7"><h3>7. 빼앗긴 헌금 <small>레벨 30</small></h3><p class="goal">카르논 지역 광산 들판: 도적 10</p>
+<p class="say"><b>의뢰</b><span>광부들이 모은 헌금을 도적에게 빼앗겼습니다. 광산 들판의 도적 10명을 처치하고 되찾아 주십시오.</span></p><p class="say"><b>수락</b><span>헌금은 다친 광부들의 치료비로 쓰입니다.</span></p><p class="say"><b>보고</b><span>고맙습니다. 도적이 왕국군의 통행증을 지니고 있었다는 말은 다른 사람에게 하지 마십시오.</span></p>
+</article>
+<article id="ko-church_8"><h3>8. 숲속 예배당 <small>레벨 32</small></h3><p class="goal">카르논 지역 소나무 숲: 곰 9</p>
+<p class="say"><b>의뢰</b><span>소나무 숲의 예배당에 곰이 들어와 순례자가 머물 수 없습니다. 9마리를 처치해 주십시오.</span></p><p class="say"><b>수락</b><span>예배당의 지하실 문은 열지 마십시오.</span></p><p class="say"><b>보고</b><span>지하실은 그대로였습니까? 다행입니다. 교단의 보석이 잠시 머물렀던 곳입니다.</span></p>
+</article>
+<article id="ko-church_9"><h3>9. 폐광의 촛대 <small>레벨 34</small></h3><p class="goal">카르논 지역 폐광 지대: 고블린 광부 11</p>
+<p class="say"><b>의뢰</b><span>고블린이 성물 촛대를 폐광으로 가져갔습니다. 11마리를 처치하고 찾아와 주십시오.</span></p><p class="say"><b>수락</b><span>고블린은 빛나는 물건이라면 무엇이든 가져갑니다.</span></p><p class="say"><b>보고</b><span>촛대가 모두 돌아왔군요. 이 촛대는 보석 가까이에서만 푸르게 타오릅니다. 지금은 불빛이 푸릅니다.</span></p>
+</article>
+<article id="ko-church_10"><h3>10. 깨어난 바위 <small>레벨 36</small></h3><p class="goal">카르논 지역 무쇠 산맥: 바위 골렘 10</p>
+<p class="say"><b>의뢰</b><span>보석의 힘이 새어 나와 무쇠 산맥의 바위가 움직입니다. 골렘 10마리를 처치해 주십시오.</span></p><p class="say"><b>수락</b><span>골렘에게는 죄가 없습니다. 고통 없이 보내 주십시오.</span></p><p class="say"><b>보고</b><span>보석을 노리는 자들이 끊어진 다리로 모이고 있습니다. 때가 되면 그대를 부르겠습니다.</span></p>
+</article>
+<article id="ko-church_11"><h3>11. 야영지 주변 정리 <small>레벨 38</small></h3><p class="goal">끊어진 다리 버려진 농지: 도적 10</p>
+<p class="say"><b>의뢰</b><span>끊어진 다리에 오신 것을 환영합니다. 순례자들이 지나는 농지에 도적이 숨어 있습니다. 10명을 처치해 주십시오.</span></p><p class="say"><b>수락</b><span>농지는 야영지의 북쪽과 남쪽에 있습니다.</span></p><p class="say"><b>보고</b><span>순례자들이 안심하고 지나갈 수 있겠습니다. 대신관께서 그대를 심문 기사로 임명하셨습니다. 이제 진군을 준비하겠습니다.</span></p>
+<p class="rank">승급: 심문 기사 (6단계)</p>
+</article>
+</details>
+<details class="chap"><summary>3장. 첫 분쟁 지역</summary>
+<article id="ko-church_12"><h3>12. 서쪽 초소 점령 <small>레벨 39</small></h3><p class="goal">끊어진 다리: 서쪽 초소 점령, 적 처치 6</p>
+<p class="say"><b>의뢰</b><span>왕국군이 서쪽 초소를 차지했습니다. 병사들과 함께 가서 되찾고 교단의 깃발을 세워 주십시오.</span></p><p class="say"><b>수락</b><span>요새 안에 우리 병사가 더 많아야 점령할 수 있습니다.</span></p><p class="say"><b>보고</b><span>초소에 교단의 깃발이 올랐습니다. 빛이 함께하고 있습니다.</span></p>
+</article>
+<article id="ko-church_13"><h3>13. 강가 보루 점령 <small>레벨 41</small></h3><p class="goal">끊어진 다리: 강가 보루 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>강가의 보루는 옛 성기사들이 지은 곳입니다. 왕국군에게서 되찾아 주십시오.</span></p><p class="say"><b>수락</b><span>적은 계속 증원됩니다. 오래 끌지 마십시오.</span></p><p class="say"><b>보고</b><span>보루의 벽에 보석의 기도문이 남아 있었습니다. 왕국군이 그것을 읽었을지 걱정입니다.</span></p>
+</article>
+<article id="ko-church_14"><h3>14. 끊어진 다리 점령 <small>레벨 43</small></h3><p class="goal">끊어진 다리: 끊어진 다리 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>다리 아래에 보석이 잠들어 있다는 기록이 있습니다. 왕국군보다 먼저 다리를 차지해 주십시오.</span></p><p class="say"><b>수락</b><span>다리는 좁습니다. 둘러싸이지 않게 조심하십시오.</span></p><p class="say"><b>보고</b><span>다리를 차지했습니다. 이제 강바닥을 조사할 수 있습니다.</span></p>
+</article>
+<article id="ko-church_15"><h3>15. 다리 탈환 <small>레벨 44</small></h3><p class="goal">끊어진 다리: 끊어진 다리 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>밤사이 왕국군이 다리를 다시 빼앗았습니다. 조사하던 사제들이 붙잡혔습니다. 다리를 되찾아 주십시오.</span></p><p class="say"><b>수락</b><span>이번에는 적도 단단히 준비했을 것입니다.</span></p><p class="say"><b>보고</b><span>사제들이 무사히 돌아왔습니다. 강바닥에는 빈 함뿐이었다고 합니다. 누군가 먼저 가져갔습니다.</span></p>
+</article>
+<article id="ko-church_16"><h3>16. 무너진 망루 점령 <small>레벨 46</small></h3><p class="goal">끊어진 다리: 무너진 망루 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>왕국군은 망루에서 우리를 지켜보고 있습니다. 다리를 건너 망루를 점령해 주십시오.</span></p><p class="say"><b>수락</b><span>다리를 건너면 왕국군의 땅입니다. 물약을 확인하십시오.</span></p><p class="say"><b>보고</b><span>망루에서 왕국군의 지도를 찾았습니다. 붉은 협곡에 표시가 있군요. 용병단이 있는 곳입니다.</span></p>
+</article>
+<article id="ko-church_17"><h3>17. 동쪽 초소 점령 <small>레벨 48</small></h3><p class="goal">끊어진 다리: 동쪽 초소 점령, 적 군단장 처치 1</p>
+<p class="say"><b>의뢰</b><span>마지막 요새입니다. 동쪽 초소를 점령하면 이 땅은 교단의 것이 됩니다.</span></p><p class="say"><b>수락</b><span>왕국군 야영지에는 들어가지 마십시오. 정예 경비병이 지키고 있습니다.</span></p><p class="say"><b>보고</b><span>이제 끊어진 다리는 교단의 땅입니다. 그대를 성기사대장으로 임명합니다. 왕국군이 다시 공격할 것이니 자주 들러 주십시오.</span></p>
+<p class="rank">승급: 성기사대장 (7단계)</p>
+</article>
+</details>
+<details class="chap"><summary>4장. 세력의 도시</summary>
+<article id="ko-church_18"><h3>18. 순례자의 길 <small>레벨 50</small></h3><p class="goal">루멘티아 지역 순례자의 들판: 산사자 10</p>
+<p class="say"><b>의뢰</b><span>루멘티아에 오신 것을 환영합니다. 순례자들이 산사자 때문에 성문에 닿지 못하고 있습니다. 순례자의 들판에서 10마리를 처치해 주십시오.</span></p><p class="say"><b>수락</b><span>들판은 성문의 동쪽입니다. 길가의 기도소를 따라가시면 됩니다.</span></p><p class="say"><b>보고</b><span>순례자들이 무사히 도착했습니다. 그런데 한 사람이 푸른 촛대를 알아보았다고 합니다. 마음에 걸리는군요.</span></p>
+</article>
+<article id="ko-church_19"><h3>19. 가짜 순례자 <small>레벨 51</small></h3><p class="goal">루멘티아 지역 순례자의 들판: 도적 10</p>
+<p class="say"><b>의뢰</b><span>순례자의 옷을 입은 도적이 성문을 살피고 있습니다. 들판의 도적 10명을 처치해 주십시오.</span></p><p class="say"><b>수락</b><span>겉모습에 속지 마십시오. 순례자는 무기를 들지 않습니다.</span></p><p class="say"><b>보고</b><span>옷 안에서 새의 두개골 장식이 나왔습니다. 오래전에 쫓겨난 이단의 표식입니다.</span></p>
+</article>
+<article id="ko-church_20"><h3>20. 침묵의 숲 <small>레벨 52</small></h3><p class="goal">루멘티아 지역 침묵의 숲: 이단자 10</p>
+<p class="say"><b>의뢰</b><span>이단자들이 침묵의 숲에 모이고 있습니다. 10명을 처치해 주십시오. 그들의 말은 듣지 않는 편이 좋습니다.</span></p><p class="say"><b>수락</b><span>숲은 들판의 동쪽 끝에 있습니다. 새가 울지 않는 곳입니다.</span></p><p class="say"><b>보고</b><span>그들이 보석의 주인은 교단이 아니라고 말했습니까? 듣지 않은 것으로 하십시오.</span></p>
+</article>
+<article id="ko-church_21"><h3>21. 숲에 숨긴 기록 <small>레벨 54</small></h3><p class="goal">루멘티아 지역 침묵의 숲: 숲거미 11</p>
+<p class="say"><b>의뢰</b><span>사라진 성서가 거미 둥지 근처에 숨겨져 있다고 합니다. 거미 11마리를 처치하고 찾아와 주십시오.</span></p><p class="say"><b>수락</b><span>독을 조심하십시오. 성서는 펼치지 말고 가져오십시오.</span></p><p class="say"><b>보고</b><span>펼쳐 보았군요. 그렇습니다. 보석은 왕이 맡긴 것이 아니라 교단이 가져온 것입니다. 이 사실을 아는 사람은 저와 그대, 그리고 이단 대사제뿐입니다.</span></p>
+</article>
+<article id="ko-church_22"><h3>22. 가라앉은 수도원 <small>레벨 55</small></h3><p class="goal">루멘티아 지역 가라앉은 수도원: 도마뱀 전사 11</p>
+<p class="say"><b>의뢰</b><span>보석을 처음 모셨던 수도원이 늪에 잠겨 있습니다. 도마뱀 전사 11마리를 처치하고 제단을 확인해 주십시오.</span></p><p class="say"><b>수락</b><span>수도원은 도시의 서쪽입니다. 늪이 깊으니 길로 다니십시오.</span></p><p class="say"><b>보고</b><span>제단이 파헤쳐져 있었군요. 이단자들은 보석이 옮겨진 곳을 찾고 있습니다. 바로 이 대성당입니다.</span></p>
+</article>
+<article id="ko-church_23"><h3>23. 이단의 언덕 <small>레벨 56</small></h3><p class="goal">루멘티아 지역 이단의 언덕: 이단자 12</p>
+<p class="say"><b>의뢰</b><span>이단자들이 대성당을 공격할 준비를 하고 있습니다. 언덕으로 가서 12명을 처치해 주십시오.</span></p><p class="say"><b>수락</b><span>언덕은 수도원 너머에 있습니다. 골렘도 지키고 있으니 조심하십시오.</span></p><p class="say"><b>보고</b><span>공격은 막았습니다. 남은 것은 그들을 이끄는 대사제뿐입니다.</span></p>
+</article>
+<article id="ko-church_24"><h3>24. 이단 대사제 <small>레벨 58</small></h3><p class="goal">루멘티아 지역 이단의 언덕: 이단 대사제 1</p>
+<p class="say"><b>의뢰</b><span>이단 대사제는 한때 저의 스승이었습니다. 그가 언덕의 제단에 있습니다. 그대가 끝내 주십시오.</span></p><p class="say"><b>수락</b><span>그는 말로 사람을 흔듭니다. 망설이지 마십시오.</span></p><p class="say"><b>보고</b><span>그대는 이제 성기사 부단장입니다. 그가 마지막에 무슨 말을 했습니까? 왕관을 쓰려는 자를 막으라고 했다고요. 이단의 거짓말이니 잊으십시오. 용병단이 보석을 불탄 숲으로 옮기고 있습니다. 보석은 모두 제가 지켜야 합니다.</span></p>
+<p class="rank">승급: 성기사 부단장 (8단계)</p>
+</article>
+</details>
+<details class="chap"><summary>5장. 두 번째 분쟁 지역</summary>
+<article id="ko-church_25"><h3>25. 숯이 된 파수꾼 <small>레벨 58</small></h3><p class="goal">불탄 숲 잿빛 숲: 숯나무 파수꾼 10</p>
+<p class="say"><b>의뢰</b><span>불탄 숲에 오신 것을 환영합니다. 용병단이 보석을 이 숲으로 옮겼습니다. 먼저 잿빛 숲의 숯나무 파수꾼 10마리를 처치해 주십시오.</span></p><p class="say"><b>수락</b><span>숲이 타 버린 뒤에도 나무들이 걸어 다닙니다. 야영지의 북쪽과 남쪽을 살펴 주십시오.</span></p><p class="say"><b>보고</b><span>나무가 움직이는 것은 보석이 가까이 있다는 뜻입니다. 서둘러야 합니다.</span></p>
+</article>
+<article id="ko-church_26"><h3>26. 재의 언덕 점령 <small>레벨 59</small></h3><p class="goal">불탄 숲: 재의 언덕 점령, 적 처치 6</p>
+<p class="say"><b>의뢰</b><span>재의 언덕에 오르면 숲 전체가 보입니다. 용병단을 몰아내고 교단의 깃발을 세워 주십시오.</span></p><p class="say"><b>수락</b><span>재가 날려 앞이 잘 보이지 않습니다. 병사들과 떨어지지 마십시오.</span></p><p class="say"><b>보고</b><span>언덕에 깃발이 올랐습니다. 병사들이 힘을 얻었습니다.</span></p>
+</article>
+<article id="ko-church_27"><h3>27. 숯가마터 점령 <small>레벨 61</small></h3><p class="goal">불탄 숲: 숯가마터 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>용병단이 숯가마를 창고로 쓰고 있습니다. 보석이 거기 있을지도 모릅니다. 가마터를 점령해 주십시오.</span></p><p class="say"><b>수락</b><span>가마 뒤에 숨은 적이 있을 수 있습니다.</span></p><p class="say"><b>보고</b><span>가마 안에서 용병단의 장부를 찾았습니다. 보석은 마을을 지나갔다고 적혀 있습니다.</span></p>
+</article>
+<article id="ko-church_28"><h3>28. 타버린 마을 점령 <small>레벨 63</small></h3><p class="goal">불탄 숲: 타버린 마을 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>이 마을 사람들은 오래전 교단의 순례자였습니다. 용병단이 그 집터에 진을 쳤습니다. 되찾아 주십시오.</span></p><p class="say"><b>수락</b><span>무너진 집이 많아 길이 좁습니다. 조심하십시오.</span></p><p class="say"><b>보고</b><span>고맙습니다. 우물가에 숨어 있던 마을 사람이 보석을 실은 수레를 보았다고 합니다.</span></p>
+</article>
+<article id="ko-church_29"><h3>29. 마을 탈환 <small>레벨 64</small></h3><p class="goal">불탄 숲: 타버린 마을 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>용병단이 밤에 마을을 다시 빼앗았습니다. 증언한 마을 사람도 붙잡혔습니다. 구해 주십시오.</span></p><p class="say"><b>수락</b><span>백인대장들이 마을을 지키고 있습니다. 준비를 단단히 하십시오.</span></p><p class="say"><b>보고</b><span>모두 무사합니다. 수레는 개울을 건너 동쪽으로 갔다고 합니다.</span></p>
+</article>
+<article id="ko-church_30"><h3>30. 검은 개울 점령 <small>레벨 66</small></h3><p class="goal">불탄 숲: 검은 개울 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>개울을 건너는 길은 하나뿐입니다. 그 길을 막으면 용병단은 물러날 곳이 없습니다. 점령해 주십시오.</span></p><p class="say"><b>수락</b><span>개울을 건너면 용병단의 땅입니다. 물약을 확인하십시오.</span></p><p class="say"><b>보고</b><span>개울가에서 수레를 찾았습니다. 보석은 없었지만 이제 거의 다 왔습니다.</span></p>
+</article>
+<article id="ko-church_31"><h3>31. 부러진 투석기 점령 <small>레벨 68</small></h3><p class="goal">불탄 숲: 부러진 투석기 점령, 적 군단장 처치 1</p>
+<p class="say"><b>의뢰</b><span>마지막 요새입니다. 용병단의 군단장이 투석기 옆에서 기다리고 있습니다. 그대의 검으로 끝내 주십시오.</span></p><p class="say"><b>수락</b><span>용병단 야영지에는 들어가지 마십시오. 정예 경비병이 지키고 있습니다.</span></p><p class="say"><b>보고</b><span>불탄 숲은 교단의 땅이 되었습니다. 전 성기사단장은 대신관의 뜻에 반대하다가 자리에서 쫓겨났습니다. 이제 그대가 성기사단장입니다. 보석은 중앙으로 옮겨졌습니다. 그곳에서 모든 것이 정해질 것입니다.</span></p>
+<p class="rank">승급: 성기사단장 (9단계)</p>
+</article>
+</details>
+<details class="chap"><summary>6장. 로셀과 셀바르: 바다로 간 보석</summary>
+<article id="ko-church_32"><h3>32. 바다에 가라앉은 성물 <small>레벨 69</small></h3><p class="goal">로셀 지역 난파선 해안: 해적 11</p>
+<p class="say"><b>의뢰</b><span>성기사단장님, 로셀에 잘 오셨습니다. 보석은 중앙으로 가지 않았습니다. 용병단이 몰래 배에 실었고, 그 배가 앞바다에서 침몰했습니다. 난파선을 뒤지는 해적 11명을 처치해 주십시오.</span></p><p class="say"><b>수락</b><span>해안은 도시의 서쪽 끝에 있습니다. 바닷길을 따라가십시오.</span></p><p class="say"><b>보고</b><span>해적의 짐에서 교단의 문장이 나왔습니다. 보석이 그 배에 있었던 것이 분명합니다.</span></p>
+</article>
+<article id="ko-church_33"><h3>33. 소금 늪의 괴물 <small>레벨 71</small></h3><p class="goal">로셀 지역 소금 늪: 집게 괴물 11</p>
+<p class="say"><b>의뢰</b><span>보석이 가라앉은 뒤로 소금 늪의 집게가 사람만큼 커졌습니다. 보석의 힘이 바다에 닿은 것입니다. 11마리를 처치해 주십시오.</span></p><p class="say"><b>수락</b><span>늪은 도시의 동쪽에 있습니다. 껍질이 단단하니 조심하십시오.</span></p><p class="say"><b>보고</b><span>껍질에서 푸른빛이 났다고 하셨습니까? 보석이 오래 잠겨 있던 흔적입니다.</span></p>
+</article>
+<article id="ko-church_34"><h3>34. 보석을 품은 괴물 <small>레벨 74</small></h3><p class="goal">로셀 지역 난파선 해안: 거대 집게 1</p>
+<p class="say"><b>의뢰</b><span>거대 집게가 해안에 올라왔습니다. 보석의 힘을 가장 많이 받은 괴물입니다. 처치하고 보석을 되찾아 주십시오.</span></p><p class="say"><b>수락</b><span>해안의 서쪽 끝에 있습니다. 물약을 넉넉히 준비하십시오.</span></p><p class="say"><b>보고</b><span>보석함이 비어 있었습니까? 해적 선장이 먼저 가져갔군요. 그의 배는 셀바르로 향했다고 합니다.</span></p>
+</article>
+<article id="ko-church_35"><h3>35. 장물이 된 보석 <small>레벨 75</small></h3><p class="goal">셀바르 지역 버려진 창고: 해적 12</p>
+<p class="say"><b>의뢰</b><span>셀바르에 오신 것을 환영합니다. 해적이 버려진 창고에서 성물을 팔고 있습니다. 12명을 처치하고 거래한 자를 알아봐 주십시오.</span></p><p class="say"><b>수락</b><span>창고는 도시의 동쪽에 있습니다.</span></p><p class="say"><b>보고</b><span>장부에 왕국군의 이름이 있군요. 그 아래에 대성당의 이름도 있습니다. 대신관께서 순례자의 헌금으로 보석을 사려고 하셨습니다. 저희에게는 아무 말씀도 없으셨습니다.</span></p>
+</article>
+<article id="ko-church_36"><h3>36. 곶으로 가는 길 <small>레벨 78</small></h3><p class="goal">셀바르 지역 해적왕의 곶: 오우거 12</p>
+<p class="say"><b>의뢰</b><span>해적 선장이 해적왕의 곶으로 달아났습니다. 고용된 오우거가 길을 막고 있습니다. 12마리를 처치해 주십시오.</span></p><p class="say"><b>수락</b><span>곶은 창고보다 더 동쪽에 있습니다.</span></p><p class="say"><b>보고</b><span>길이 열렸습니다. 선장이 배를 띄우기 전에 막아야 합니다.</span></p>
+</article>
+<article id="ko-church_37"><h3>37. 해적 선장의 고백 <small>레벨 80</small></h3><p class="goal">셀바르 지역 해적왕의 곶: 해적 선장 1</p>
+<p class="say"><b>의뢰</b><span>해적 선장이 곶의 끝에서 배를 기다리고 있습니다. 보석이 어디로 갔는지 아는 사람은 그뿐입니다. 막아 주십시오.</span></p><p class="say"><b>수락</b><span>그의 칼은 빠릅니다. 방심하지 마십시오.</span></p><p class="say"><b>보고</b><span>선장의 편지에 답이 있었습니다. 용병단이 보석을 되사서 중앙으로 옮겼습니다. 이제 세 개의 보석이 모두 중앙에 모입니다.</span></p>
+</article>
+</details>
+<details class="spoil"><summary>마지막 이야기와 결말 보기<small>배신자의 정체와 결말이 나옵니다</small></summary>
+<div class="foe"><img loading="lazy" width="300" height="300" alt="대신관 세르반" src="img/story_church.jpg"><div><p><b>마지막 상대</b> 대신관 세르반</p><p>스스로 성왕이라 선언하고 반대하는 신도를 처형했습니다.</p><p><b>숨은 단서</b></p><ul><li><a href="#ko-church_21">의뢰 21</a> 왕이 맡긴 보석이 아니라 교단이 가져온 보석</li><li><a href="#ko-church_24">의뢰 24</a> 왕관을 쓰려는 자를 막으라는 이단 대사제의 마지막 말</li><li><a href="#ko-church_35">의뢰 35</a> 순례자의 헌금으로 보석을 사려 한 대신관</li><li><a href="#ko-church_39">의뢰 39</a> 주인을 밝히지 않은 대관식 준비</li></ul></div></div>
+<details class="chap" open><summary>7장. 옛 왕도: 왕관의 완성</summary>
+<article id="ko-church_38"><h3>38. 왕국군이 가진 보석 <small>레벨 82</small></h3><p class="goal">옛 왕도: 왕의 분수 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>이곳은 초대 왕이 왕관을 받은 옛 왕도입니다. 서쪽 거리는 왕국군이 먼저 차지했습니다. 왕의 분수까지 나아가 그들이 가진 보석을 가져와 주십시오.</span></p><p class="say"><b>수락</b><span>보석은 기사들이 지키고 있습니다. 형제들과 함께 나아가십시오.</span></p><p class="say"><b>보고</b><span>틀림없는 왕관의 보석입니다. 이제 두 개가 우리에게 있습니다. 남은 하나는 용병단의 손에 있습니다.</span></p>
+</article>
+<article id="ko-church_39"><h3>39. 대관식장의 기도 <small>레벨 90</small></h3><p class="goal">옛 왕도: 왕립 시장 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>왕국군이 물러난 자리를 용병단이 차지했습니다. 대관식장을 지나 왕립 시장까지 나아가 주십시오.</span></p><p class="say"><b>수락</b><span>대관식장은 신 앞에서 왕관을 올리던 곳입니다. 더럽혀지게 둘 수 없습니다.</span></p><p class="say"><b>보고</b><span>대관식장에서 다시 기도를 올렸습니다. 용병단은 근위대 탑에 모여 있습니다. 그런데 대신관께서 대관식을 준비하라고 명하셨습니다. 누구의 대관식인지는 말씀하지 않으셨습니다.</span></p>
+</article>
+<article id="ko-church_40"><h3>40. 신이 고른 왕관 <small>레벨 98</small></h3><p class="goal">옛 왕도: 근위대 탑 점령, 적 군단장 처치 1</p>
+<p class="say"><b>의뢰</b><span>용병단의 군단장이 마지막 보석을 가지고 근위대 탑에 있습니다. 그를 쓰러뜨리면 왕관이 완성됩니다. 모든 성기사가 단장님을 따를 것입니다.</span></p><p class="say"><b>수락</b><span>단장님의 걸음에 신의 뜻이 함께할 것입니다.</span></p><p class="say"><b>보고</b><span>세 보석이 왕관에 돌아왔습니다. 그러나 대신관이 스스로 왕관을 쓰고 성왕이라고 선언했습니다. 신의 뜻이 아니라고 말한 사제들은 처형되었습니다. 단장님도 이단으로 선언되었습니다.</span></p>
+</article>
+<article><h3>배신 이후 <small>자기 도시에 돌아갔을 때</small></h3><p class="say"><b>대사</b><span>거짓 성왕이 단장님을 이단으로 몰았습니다. 옛 왕도의 야영지에서 성기사들이 단장님을 기다리고 있습니다.</span></p></article>
+</details>
+<details class="chap" open><summary>8장. 왕좌의 결투</summary>
+<article id="ko-church_41"><h3>41. 갇힌 사제들 <small>레벨 98</small></h3><p class="goal">옛 왕도 옛 성벽: 가고일 12</p>
+<p class="say"><b>의뢰</b><span>대신관에게 반대한 사제들이 옛 성벽에 갇혀 있습니다. 보석의 힘으로 깨어난 가고일이 그들을 지키고 있습니다. 12마리를 처치하고 사제들을 구해 주십시오.</span></p><p class="say"><b>수락</b><span>이단 대사제의 기록을 본 사제가 그 안에 있습니다. 진실을 말해 줄 것입니다.</span></p><p class="say"><b>보고</b><span>사제들이 모두 증언했습니다. 이단 대사제는 이단이 아니었습니다. 제자가 왕관을 노리는 것을 막으려다 쫓겨난 스승이었습니다. 진실을 들은 성기사들이 단장님의 곁에 섰습니다.</span></p>
+</article>
+<article id="ko-church_42"><h3>42. 침묵의 친위대 <small>레벨 98</small></h3><p class="goal">옛 왕도 왕궁 정원: 왕의 친위대 10</p>
+<p class="say"><b>의뢰</b><span>거짓 성왕이 왕궁 정원의 왕좌에 앉아 있습니다. 보석에 마음을 빼앗긴 친위대가 말없이 그를 지킵니다. 10명을 쓰러뜨려 그들의 영혼을 풀어 주십시오.</span></p><p class="say"><b>수락</b><span>그들에게는 기도도 닿지 않습니다. 한꺼번에 여럿과 싸우지 마십시오.</span></p><p class="say"><b>보고</b><span>영혼들이 이제 평안을 얻었습니다. 왕좌로 가는 길이 열렸습니다. 거짓 성왕이 단장님을 기다리고 있습니다.</span></p>
+</article>
+<article id="ko-church_43"><h3>43. 거짓 성왕 <small>레벨 99</small></h3><p class="goal">옛 왕도 왕궁 정원: 거짓 성왕 세르반 1</p>
+<p class="say"><b>의뢰</b><span>세르반은 이제 대신관이 아닙니다. 보석 세 개의 힘을 차례로 꺼내 쓰는 폭군입니다. 한때 그를 따르던 성기사들이 이제 단장님의 승리를 기도합니다. 끝내 주십시오.</span></p><p class="say"><b>수락</b><span>왕궁 정원의 왕좌 앞입니다. 장비와 물약을 모두 갖추고 가십시오.</span></p><p class="say"><b>보고</b><span>세르반이 쓰러지자 보석도 빛을 잃었습니다. 그런데 단장님이 왕관을 들자 세 보석이 다시 빛났습니다. 그는 스스로 왕관을 썼지만 단장님은 모두의 뜻으로 왕관을 쓰십니다. 성왕 폐하, 발트렌을 이끌어 주십시오.</span></p>
+<p class="rank">승급: 성왕 (10단계)</p>
+</article>
+</details><details class="chap" open><summary>결말</summary><article>
+<p>왕관에 세 보석이 모두 돌아왔습니다. 발트렌이라는 이름이 다시 뜻을 찾았습니다.</p>
+<p>대관식장에 다시 기도가 울렸습니다. 발트렌의 새로운 성왕은 주인공입니다.</p>
+<p>국경의 전투가 끝나고 상인의 마차가 다시 길에 나섰습니다. 밀렌 마을에도 봄이 왔습니다.</p>
+<p>보수를 받지 못하고 떠돌던 용병이 이제 왕관의 주인입니다. 주인공의 이야기는 계속됩니다.</p>
+<p class="say"><b>이후</b><span>성왕 폐하, 발트렌에 다시 기도가 울립니다. 옛 왕도를 노리는 자가 다시 나타나면 저희를 이끌어 주십시오.</span></p></article></details>
+<article><h3>결투에서 쓰는 보석의 힘</h3><table><tr><th>상대의 HP</th><th>보석</th><th>효과</th></tr><tr><td>75% 아래</td><td>수호</td><td>받는 피해 감소</td></tr><tr><td>50% 아래</td><td>분노</td><td>강하고 빠른 공격</td></tr><tr><td>25% 아래</td><td>생명</td><td>친위대 2명이 일어남</td></tr></table></article></details></section>
+<section id="ko-merc"><h2>용병단</h2><p class="ranks"><b>계급</b> 견습 용병 → 용병 → 숙련 용병 → 선임 용병 → 선봉장 → 백인대장 → 용병대장 → 부단장 → 단장</p>
+<details class="chap" open><summary>1장. 밀렌: 첫 의뢰</summary>
+<article id="ko-merc_1"><h3>1. 숲길 늑대 토벌 <small>레벨 1</small></h3><p class="goal">밀렌 지역 북쪽 숲: 늑대 5</p>
+<p class="say"><b>의뢰</b><span>숲길에 늑대가 늘어서 상단이 지나가지 못해. 복잡한 사정은 없어. 늑대를 처치하고 돈을 받으면 끝이야.</span></p><p class="say"><b>수락</b><span>시원해서 좋네. 살아서 돌아오면 다음 일도 주지.</span></p><p class="say"><b>보고</b><span>벌써 끝냈나? 솜씨가 좋군. 약속한 돈이다. 우리와 계속 일할 생각은 없나?</span></p>
+</article>
+<article><h3>세력 가입</h3><p class="say"><b>제안</b><span>우리 용병단에 들어올래? 선임 용병이 되기 전까지는 물론이고, 선임 용병이 된 뒤에도 떠나는 건 자유야.</span></p><p class="say"><b>가입</b><span>좋아, 이제 한 식구야. 일한 만큼 계급도 오르고 대우도 좋아져.</span></p></article>
+<article id="ko-merc_2"><h3>2. 상단의 저녁거리 <small>레벨 5</small></h3><p class="goal">밀렌 지역 평원: 멧돼지 6</p>
+<p class="say"><b>의뢰</b><span>상단이 고기를 구해 달라는데 값을 후하게 쳐 준대. 평원에서 멧돼지 6마리만 잡아 와.</span></p><p class="say"><b>수락</b><span>쉬운 일이라고 방심하지 마.</span></p><p class="say"><b>보고</b><span>잘했어. 이건 네 몫이야. 우리는 계산이 정확하거든.</span></p>
+</article>
+<article id="ko-merc_3"><h3>3. 통행료 징수꾼 <small>레벨 8</small></h3><p class="goal">밀렌 지역 산길: 도적 7</p>
+<p class="say"><b>의뢰</b><span>산길에서 도적들이 통행료를 걷고 있어. 그건 우리 일인데 말이지. 7명을 처치해 줘.</span></p><p class="say"><b>수락</b><span>뺏은 돈은 가져도 돼.</span></p><p class="say"><b>보고</b><span>산길이 조용해졌군. 단장도 네 이름을 물어보더라.</span></p>
+<p class="rank">승급: 용병 (2단계)</p>
+</article>
+<article id="ko-merc_4"><h3>4. 검은 숲 사냥 <small>레벨 12</small></h3><p class="goal">밀렌 지역 검은 숲: 검은 늑대 8</p>
+<p class="say"><b>의뢰</b><span>검은 늑대 가죽을 찾는 손님이 있어. 검은 숲에서 8마리를 처치해 줘.</span></p><p class="say"><b>수락</b><span>숲이 깊으니까 물약은 넉넉히 챙겨.</span></p><p class="say"><b>보고</b><span>좋은 가죽이야. 그런데 그 손님, 가죽보다 숲에 떨어진 물건에 관심이 많더군.</span></p>
+</article>
+<article id="ko-merc_5"><h3>5. 바위산 호위 <small>레벨 16</small></h3><p class="goal">밀렌 지역 바위산: 산사자 8</p>
+<p class="say"><b>의뢰</b><span>바위산을 넘는 손님을 호위해야 해. 산사자 8마리를 먼저 처치해 줘.</span></p><p class="say"><b>수락</b><span>손님 얼굴은 기억하지 마. 그게 규칙이야.</span></p><p class="say"><b>보고</b><span>손님이 두고 간 소문이 있어. 왕관의 보석이 사라졌대. 비싼 이야기 아닌가? 너도 이제 숙련 용병이니까 이런 얘기를 들을 자격이 있지.</span></p>
+<p class="rank">승급: 숙련 용병 (3단계)</p>
+</article>
+</details>
+<details class="chap"><summary>2장. 카르논: 세력 결정</summary>
+<article id="ko-merc_6"><h3>6. 하르벤의 빚 <small>레벨 21</small></h3><p class="goal">하르벤 지역 하르벤 들판: 도적 궁수 8</p>
+<p class="say"><b>의뢰</b><span>하르벤 들판의 궁수들이 우리 짐을 가로챘어. 8명을 처치하고 되찾아 와.</span></p><p class="say"><b>수락</b><span>하르벤은 동쪽 길로 계속 가면 나와.</span></p><p class="say"><b>보고</b><span>짐 속의 장부를 보니 우리 창고에 왕관 장식과 닮은 돌이 있대. 이제 네가 선임 용병이다. 카르논에서 보자.</span></p>
+<p class="rank">승급: 선임 용병 (4단계)</p>
+</article>
+<article><h3>세력 결정 <small>카르논. 결정하면 세력을 옮길 수 없습니다</small></h3><p class="say"><b>제안</b><span>네가 그 선임 용병이구나. 선봉장 자리가 비었어. 대신 이 계약에 서명하면 다른 데로 못 가.</span></p><p class="say"><b>서약</b><span>좋아, 계약 끝. 이제 네 이름만 들어도 다들 길을 비킬 거야.</span></p><p class="rank">승급: 선봉장 (5단계)</p></article>
+<article id="ko-merc_7"><h3>7. 은화 수송 <small>레벨 30</small></h3><p class="goal">카르논 지역 광산 들판: 도적 궁수 9</p>
+<p class="say"><b>의뢰</b><span>광부들 품삯을 옮겨야 하는데 궁수들이 길을 막고 있어. 광산 들판에서 9명을 처치해 줘.</span></p><p class="say"><b>수락</b><span>상자는 세지 마. 이미 세 번 셌으니까.</span></p><p class="say"><b>보고</b><span>한 푼도 안 빠졌네. 선봉장이라면 이 정도는 해야지.</span></p>
+</article>
+<article id="ko-merc_8"><h3>8. 밤길의 마차 <small>레벨 32</small></h3><p class="goal">카르논 지역 소나무 숲: 곰 9</p>
+<p class="say"><b>의뢰</b><span>밤마다 소나무 숲을 지나는 우리 마차가 있어. 곰 9마리를 처치해서 길을 비워 줘.</span></p><p class="say"><b>수락</b><span>무엇을 싣는지는 단장만 알아.</span></p><p class="say"><b>보고</b><span>마차가 무사히 지나갔어. 왕국군이 냄새를 맡은 것 같으니 당분간 길을 바꿔야겠다.</span></p>
+</article>
+<article id="ko-merc_9"><h3>9. 골렘의 핵 <small>레벨 34</small></h3><p class="goal">카르논 지역 폐광 지대: 바위 골렘 9</p>
+<p class="say"><b>의뢰</b><span>골렘의 핵을 비싸게 사겠다는 손님이 있어. 폐광 지대에서 9마리를 처치하고 가져와.</span></p><p class="say"><b>수락</b><span>핵은 가슴 안쪽에 있어. 깨뜨리지 않게 조심해.</span></p><p class="say"><b>보고</b><span>핵이 우리 창고의 돌과 같은 빛을 내네. 단장에게 바로 알려야겠어.</span></p>
+</article>
+<article id="ko-merc_10"><h3>10. 협곡으로 가는 길 <small>레벨 36</small></h3><p class="goal">카르논 지역 무쇠 산맥: 산사자 10</p>
+<p class="say"><b>의뢰</b><span>붉은 협곡에 큰 건이 있어. 무쇠 산맥의 산사자 10마리를 처치해서 지나갈 길을 만들어 줘.</span></p><p class="say"><b>수락</b><span>이번 건이 끝나면 한동안 쉬어도 돼.</span></p><p class="say"><b>보고</b><span>길이 열렸네. 왕국군도 협곡으로 움직이고 있대. 곧 부를 테니 멀리 가지 마.</span></p>
+</article>
+<article id="ko-merc_11"><h3>11. 벌판의 산사자 <small>레벨 38</small></h3><p class="goal">붉은 협곡 붉은 벌판: 산사자 10</p>
+<p class="say"><b>의뢰</b><span>잘 왔어. 왕국군이랑 붙기 전에 할 일이 있어. 붉은 벌판의 산사자 때문에 보급 마차가 못 들어와. 10마리를 처치해 줘.</span></p><p class="say"><b>수락</b><span>벌판은 야영지의 북쪽이랑 남쪽에 있어.</span></p><p class="say"><b>보고</b><span>마차가 들어왔어. 이제 배부르게 싸울 수 있겠네. 아, 단장이 너한테 부대 하나를 맡기래. 축하해, 백인대장.</span></p>
+<p class="rank">승급: 백인대장 (6단계)</p>
+</article>
+</details>
+<details class="chap"><summary>3장. 첫 분쟁 지역</summary>
+<article id="ko-merc_12"><h3>12. 협곡 입구 점령 <small>레벨 39</small></h3><p class="goal">붉은 협곡: 협곡 입구 점령, 적 처치 6</p>
+<p class="say"><b>의뢰</b><span>첫 목표는 협곡 입구야. 우리 애들이랑 같이 가서 왕국군을 몰아내고 깃발을 세워.</span></p><p class="say"><b>수락</b><span>요새 안에 우리 쪽이 더 많아야 점령할 수 있어.</span></p><p class="say"><b>보고</b><span>깃발이 올라갔네. 시작이 좋아.</span></p>
+</article>
+<article id="ko-merc_13"><h3>13. 마른 우물 점령 <small>레벨 41</small></h3><p class="goal">붉은 협곡: 마른 우물 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>왕국군이 물도 안 나오는 우물을 지키고 있어. 뭔가 숨겼다는 뜻이지. 빼앗아 와.</span></p><p class="say"><b>수락</b><span>적은 계속 증원돼. 오래 끌지 마.</span></p><p class="say"><b>보고</b><span>우물 바닥에서 왕국군의 상자가 나왔어. 비어 있었지만 안쪽이 아직 따뜻하더라.</span></p>
+</article>
+<article id="ko-merc_14"><h3>14. 바위 아치 점령 <small>레벨 43</small></h3><p class="goal">붉은 협곡: 바위 아치 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>바위 아치가 협곡 한가운데야. 거기를 차지하면 양쪽 길이 다 보여. 왕국군을 몰아내.</span></p><p class="say"><b>수락</b><span>둘러싸이지 않게 조심해. 죽으면 돈도 못 받아.</span></p><p class="say"><b>보고</b><span>아치는 우리 거야! 단장이 한턱낸대.</span></p>
+</article>
+<article id="ko-merc_15"><h3>15. 아치 탈환 <small>레벨 44</small></h3><p class="goal">붉은 협곡: 바위 아치 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>밤사이 왕국군이 아치를 다시 빼앗았어. 술 마시다 당했지, 뭐. 가서 되찾아 줘.</span></p><p class="say"><b>수락</b><span>이번에는 저쪽도 준비를 했을 거야.</span></p><p class="say"><b>보고</b><span>되찾았네. 포로 말로는 왕국군이 보석을 실은 마차를 찾고 있대.</span></p>
+</article>
+<article id="ko-merc_16"><h3>16. 버려진 마차 점령 <small>레벨 46</small></h3><p class="goal">붉은 협곡: 버려진 마차 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>그 마차들이 아치 너머에 버려져 있어. 왕국군보다 먼저 뒤져야 해. 요새를 점령해.</span></p><p class="say"><b>수락</b><span>아치를 지나면 왕국군 땅이야. 물약을 확인해.</span></p><p class="say"><b>보고</b><span>마차 바닥에 우리 창고의 돌과 같은 자국이 있어. 보석을 옮긴 건 사라진 순찰대였어.</span></p>
+</article>
+<article id="ko-merc_17"><h3>17. 붉은 고개 점령 <small>레벨 48</small></h3><p class="goal">붉은 협곡: 붉은 고개 점령, 적 군단장 처치 1</p>
+<p class="say"><b>의뢰</b><span>마지막 요새야. 붉은 고개만 차지하면 협곡은 우리 거야.</span></p><p class="say"><b>수락</b><span>왕국군 야영지에는 들어가지 마. 정예 경비병이 지키고 있어.</span></p><p class="say"><b>보고</b><span>해냈네! 붉은 협곡은 이제 용병단 땅이야. 단장이 너를 용병대장으로 올렸어. 왕국군이 또 올 테니 자주 들러 줘.</span></p>
+<p class="rank">승급: 용병대장 (7단계)</p>
+</article>
+</details>
+<details class="chap"><summary>4장. 세력의 도시</summary>
+<article id="ko-merc_18"><h3>18. 황야의 산사자 <small>레벨 50</small></h3><p class="goal">브란가르 지역 붉은 황야: 산사자 10</p>
+<p class="say"><b>의뢰</b><span>브란가르에 잘 왔다. 내가 단장이다. 상단이 산사자 때문에 못 들어오고 있어. 붉은 황야에서 10마리를 처치해라.</span></p><p class="say"><b>수락</b><span>황야는 성문 동쪽이다. 길을 따라가면 금방 만날 거다.</span></p><p class="say"><b>보고</b><span>상단이 들어왔다. 오늘 저녁 술은 내가 사지.</span></p>
+</article>
+<article id="ko-merc_19"><h3>19. 창고를 노리는 자들 <small>레벨 51</small></h3><p class="goal">브란가르 지역 붉은 황야: 도적 10</p>
+<p class="say"><b>의뢰</b><span>우리 창고를 살피는 놈들이 있다. 평범한 도적이 아니야. 황야에서 10명을 처치하고 누가 보냈는지 알아 와라.</span></p><p class="say"><b>수락</b><span>살려 보내도 다시 온다. 확실하게 끝내라.</span></p><p class="say"><b>보고</b><span>왕국 금화를 받은 놈들이군. 창고의 돌이 진짜 보석이라는 걸 왕국도 안다는 뜻이다.</span></p>
+</article>
+<article id="ko-merc_20"><h3>20. 골짜기의 도마뱀 전사 <small>레벨 52</small></h3><p class="goal">브란가르 지역 도마뱀 골짜기: 도마뱀 전사 10</p>
+<p class="say"><b>의뢰</b><span>보석을 숨길 새 장소가 필요하다. 도마뱀 골짜기가 좋은데 주인이 있어. 도마뱀 전사 10마리를 처치해라.</span></p><p class="say"><b>수락</b><span>골짜기는 황야의 남쪽과 북쪽 끝이다. 창이 기니까 거리를 잘 봐라.</span></p><p class="say"><b>보고</b><span>동굴 하나를 비웠군. 그런데 벌써 누가 다녀간 흔적이 있었다고?</span></p>
+</article>
+<article id="ko-merc_21"><h3>21. 동굴 앞의 뱀 <small>레벨 54</small></h3><p class="goal">브란가르 지역 도마뱀 골짜기: 늪뱀 11</p>
+<p class="say"><b>의뢰</b><span>동굴 앞에 뱀을 풀어 놓은 놈이 있다. 11마리를 처치하고 안을 살펴봐라.</span></p><p class="say"><b>수락</b><span>물리면 바로 물약을 마셔라. 참다가 죽은 놈을 여럿 봤다.</span></p><p class="say"><b>보고</b><span>동굴에 우리 부단장의 단검이 있었다고? 그 녀석이 보석을 팔려고 했군.</span></p>
+</article>
+<article id="ko-merc_22"><h3>22. 고원으로 달아난 부단장 <small>레벨 55</small></h3><p class="goal">브란가르 지역 오우거 고원: 오우거 11</p>
+<p class="say"><b>의뢰</b><span>부단장이 오우거 고원으로 달아났다. 오우거한테 돈을 주고 숨었다더군. 11마리를 처치하고 찾아라.</span></p><p class="say"><b>수락</b><span>고원은 도시 서쪽이다. 몽둥이가 올라가면 물러나라.</span></p><p class="say"><b>보고</b><span>부단장은 이미 죽어 있었다고? 오우거 짓이겠지. 상처가 칼자국이었다고? 네가 잘못 본 거다. 문제는 그놈이 가진 열쇠야.</span></p>
+</article>
+<article id="ko-merc_23"><h3>23. 열쇠를 쫓아서 <small>레벨 56</small></h3><p class="goal">브란가르 지역 검은 바위 땅: 늑대인간 11</p>
+<p class="say"><b>의뢰</b><span>창고 열쇠가 오우거 족장에게 넘어갔다. 족장이 있는 검은 바위 땅에 늑대인간이 진을 쳤어. 11마리를 처치해라.</span></p><p class="say"><b>수락</b><span>밤눈이 밝은 놈들이다. 숨어서 갈 생각은 하지 마라.</span></p><p class="say"><b>보고</b><span>길은 열렸다. 이제 족장 차례다.</span></p>
+</article>
+<article id="ko-merc_24"><h3>24. 오우거 족장 <small>레벨 58</small></h3><p class="goal">브란가르 지역 검은 바위 땅: 오우거 족장 1</p>
+<p class="say"><b>의뢰</b><span>오우거 족장이 열쇠를 목에 걸고 다닌다. 용병단의 이름을 걸고 되찾아 와라. 이 일이 끝나면 너는 내 오른팔이다.</span></p><p class="say"><b>수락</b><span>덩치가 큰 만큼 느리다. 한 대도 맞지 않겠다는 생각으로 싸워라.</span></p><p class="say"><b>보고</b><span>열쇠를 되찾았군! 오늘부터 네가 부단장이다. 전 부단장처럼 쓸데없는 걸 캐고 다니지는 마라. 교단이 보석을 들고 불탄 숲으로 간다는 소식이 있다. 다음은 우리가 빼앗을 차례다.</span></p>
+<p class="rank">승급: 부단장 (8단계)</p>
+</article>
+</details>
+<details class="chap"><summary>5장. 두 번째 분쟁 지역</summary>
+<article id="ko-merc_25"><h3>25. 걸어 다니는 나무 <small>레벨 58</small></h3><p class="goal">불탄 숲 잿빛 숲: 숯나무 파수꾼 10</p>
+<p class="say"><b>의뢰</b><span>왔구나. 교단이 보석을 들고 이 숲으로 들어왔어. 그런데 숯이 된 나무가 걸어 다녀서 마차가 못 움직여. 10마리만 처치해 줘.</span></p><p class="say"><b>수락</b><span>잿빛 숲은 야영지의 북쪽이랑 남쪽에 있어.</span></p><p class="say"><b>보고</b><span>길이 뚫렸어. 나무까지 상대하게 될 줄은 몰랐네.</span></p>
+</article>
+<article id="ko-merc_26"><h3>26. 투석기 점령 <small>레벨 59</small></h3><p class="goal">불탄 숲: 부러진 투석기 점령, 적 처치 6</p>
+<p class="say"><b>의뢰</b><span>교단이 우리 투석기를 부쉈어. 그 자리부터 되찾자. 병사들이랑 같이 가서 깃발을 세워.</span></p><p class="say"><b>수락</b><span>투석기는 못 쓰지만 자리는 좋아. 꼭 차지해.</span></p><p class="say"><b>보고</b><span>좋아, 첫 요새야. 수리비는 교단한테 받아 내자.</span></p>
+</article>
+<article id="ko-merc_27"><h3>27. 개울 점령 <small>레벨 61</small></h3><p class="goal">불탄 숲: 검은 개울 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>검은 개울을 건너야 교단을 쫓을 수 있어. 건너는 길을 지키는 놈들을 몰아내.</span></p><p class="say"><b>수락</b><span>개울물은 마시지 마. 재가 섞여서 배탈 나.</span></p><p class="say"><b>보고</b><span>개울가에 교단의 마차 자국이 있어. 무거운 걸 싣고 갔네.</span></p>
+</article>
+<article id="ko-merc_28"><h3>28. 마을 점령 <small>레벨 63</small></h3><p class="goal">불탄 숲: 타버린 마을 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>교단이 타버린 마을에 모여 있어. 거기가 숲 한가운데라 차지하면 양쪽 길이 다 우리 거야.</span></p><p class="say"><b>수락</b><span>무너진 집 사이로 둘러싸이지 않게 조심해.</span></p><p class="say"><b>보고</b><span>마을을 차지했어! 교단이 급하게 떠나면서 기도서까지 두고 갔네.</span></p>
+</article>
+<article id="ko-merc_29"><h3>29. 마을 되찾기 <small>레벨 64</small></h3><p class="goal">불탄 숲: 타버린 마을 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>교단이 밤에 마을을 다시 빼앗았어. 두고 간 기도서에 중요한 게 적혀 있었나 봐. 가서 되찾아 줘.</span></p><p class="say"><b>수락</b><span>이번에는 심문 기사들이 왔대. 만만하지 않아.</span></p><p class="say"><b>보고</b><span>잘했어. 기도서에 보석을 숨긴 곳이 적혀 있더라. 숯가마터야.</span></p>
+</article>
+<article id="ko-merc_30"><h3>30. 가마터 점령 <small>레벨 66</small></h3><p class="goal">불탄 숲: 숯가마터 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>숯가마터를 뒤져야 해. 교단보다 먼저 가마를 열어 보려면 요새부터 점령해.</span></p><p class="say"><b>수락</b><span>여기부터는 교단 땅이야. 물약을 확인해.</span></p><p class="say"><b>보고</b><span>가마 안에 빈 함이 있었어. 한발 늦었네. 언덕 쪽으로 달아난 게 틀림없어.</span></p>
+</article>
+<article id="ko-merc_31"><h3>31. 언덕 점령 <small>레벨 68</small></h3><p class="goal">불탄 숲: 재의 언덕 점령, 적 군단장 처치 1</p>
+<p class="say"><b>의뢰</b><span>마지막이야. 교단의 군단장이 재의 언덕에서 버티고 있어. 쓰러뜨리고 숲을 우리 걸로 만들자.</span></p><p class="say"><b>수락</b><span>교단 야영지에는 들어가지 마. 정예 경비병이 지키고 있어.</span></p><p class="say"><b>보고</b><span>불탄 숲은 이제 용병단 땅이야! 그리고 단장이 이제부터 자기를 용병왕이라고 부르래. 그래서 단장 자리는 네 거야. 좀 이상하지만 축하해. 보석은 중앙으로 갔대.</span></p>
+<p class="rank">승급: 단장 (9단계)</p>
+</article>
+</details>
+<details class="chap"><summary>6장. 로셀과 셀바르: 바다로 간 보석</summary>
+<article id="ko-merc_32"><h3>32. 우리 짐에 손대는 놈들 <small>레벨 69</small></h3><p class="goal">로셀 지역 난파선 해안: 해적 11</p>
+<p class="say"><b>의뢰</b><span>단장! 로셀까지 오느라 고생했어. 중앙으로 갔다는 건 우리가 퍼뜨린 소문이야. 진짜는 배로 옮겼는데 앞바다에서 침몰했어. 해적이 우리 짐을 뒤지고 있으니까 11명을 처치해 줘.</span></p><p class="say"><b>수락</b><span>해안은 도시 서쪽 끝이야. 바닷길만 따라가.</span></p><p class="say"><b>보고</b><span>짐은 조금 찾았어. 그런데 제일 중요한 상자가 없네.</span></p>
+</article>
+<article id="ko-merc_33"><h3>33. 침몰한 이유 <small>레벨 71</small></h3><p class="goal">로셀 지역 소금 늪: 집게 괴물 11</p>
+<p class="say"><b>의뢰</b><span>멀쩡한 배가 왜 침몰했는지 알아야겠어. 선원 말로는 집게가 배를 부쉈대. 소금 늪에 그런 놈들이 있으니까 11마리를 처치하고 확인해 줘.</span></p><p class="say"><b>수락</b><span>늪은 도시 동쪽이야. 껍질 틈을 노려.</span></p><p class="say"><b>보고</b><span>진짜였네. 이런 놈들보다 훨씬 큰 게 바다에 있다는 거잖아.</span></p>
+</article>
+<article id="ko-merc_34"><h3>34. 집게 값을 받을 시간 <small>레벨 74</small></h3><p class="goal">로셀 지역 난파선 해안: 거대 집게 1</p>
+<p class="say"><b>의뢰</b><span>거대 집게가 해안에 올라왔어. 우리 배를 부순 값을 받아야지. 쓰러뜨리고 상자를 찾아 줘.</span></p><p class="say"><b>수락</b><span>해안 서쪽 끝이야. 물약은 넉넉히 챙겨.</span></p><p class="say"><b>보고</b><span>상자는 찾았는데 비어 있어? 해적 선장 짓이야. 그놈 배가 셀바르로 가는 걸 봤대.</span></p>
+</article>
+<article id="ko-merc_35"><h3>35. 훔친 물건은 창고에 <small>레벨 75</small></h3><p class="goal">셀바르 지역 버려진 창고: 해적 12</p>
+<p class="say"><b>의뢰</b><span>셀바르에 잘 왔어. 여기서는 훔친 물건이 전부 버려진 창고로 모여. 해적 12명을 처치하고 우리 물건을 찾아 줘.</span></p><p class="say"><b>수락</b><span>창고는 도시 동쪽이야.</span></p><p class="say"><b>보고</b><span>보석은 없고 장부만 있네. 왕국군이랑 교단이 서로 값을 올리고 있었어. 그런데 판 사람 이름에 우리 용병단 표식이 있어. 배가 지나갈 길을 해적한테 알려 준 놈이 우리 안에 있다는 거잖아.</span></p>
+</article>
+<article id="ko-merc_36"><h3>36. 돈으로 산 경비병 <small>레벨 78</small></h3><p class="goal">셀바르 지역 해적왕의 곶: 오우거 12</p>
+<p class="say"><b>의뢰</b><span>해적 선장이 해적왕의 곶에 숨었어. 오우거를 돈으로 고용했더라. 12마리를 처치하고 길을 열어 줘.</span></p><p class="say"><b>수락</b><span>곶은 창고보다 더 동쪽이야.</span></p><p class="say"><b>보고</b><span>잘했어. 돈으로 산 경비병은 오래 못 간다니까. 우리는 빼고.</span></p>
+</article>
+<article id="ko-merc_37"><h3>37. 선장과의 마지막 거래 <small>레벨 80</small></h3><p class="goal">셀바르 지역 해적왕의 곶: 해적 선장 1</p>
+<p class="say"><b>의뢰</b><span>해적 선장이 보석을 우리한테 되팔겠대. 값은 배 열 척. 그럴 돈은 없으니까 네가 대신 거래해 줘. 칼로.</span></p><p class="say"><b>수락</b><span>곶 끝에 있어. 칼이 빠르니까 조심해.</span></p><p class="say"><b>보고</b><span>보석은 우리가 되찾았어! 그런데 용병왕이 바로 중앙으로 가져갔어. 누가 배신했는지 찾자니까 못 들은 척하더라. 왕국군이랑 교단도 중앙으로 몰려오고 있어.</span></p>
+</article>
+</details>
+<details class="spoil"><summary>마지막 이야기와 결말 보기<small>배신자의 정체와 결말이 나옵니다</small></summary>
+<div class="foe"><img loading="lazy" width="300" height="300" alt="옛 단장 그레고르" src="img/story_merc.jpg"><div><p><b>마지막 상대</b> 옛 단장 그레고르</p><p>왕관을 혼자 차지하려고 동료들을 적에게 팔아넘겼습니다.</p><p><b>숨은 단서</b></p><ul><li><a href="#ko-merc_22">의뢰 22</a> 부단장의 몸에 남은 칼자국</li><li><a href="#ko-merc_31">의뢰 31</a> 스스로 용병왕이라 부르라는 단장</li><li><a href="#ko-merc_35">의뢰 35</a> 장부에 남은 용병단 표식</li><li><a href="#ko-merc_39">의뢰 39</a> 몫을 나누자는 말에 답하지 않는 용병왕</li></ul></div></div>
+<details class="chap" open><summary>7장. 옛 왕도: 왕관의 완성</summary>
+<article id="ko-merc_38"><h3>38. 교단의 보석 상자 <small>레벨 82</small></h3><p class="goal">옛 왕도: 왕의 분수 점령, 적 처치 8</p>
+<p class="say"><b>의뢰</b><span>여기가 옛 왕도야. 서쪽 거리는 교단이 먼저 차지했어. 왕의 분수까지 밀고 들어가서 걔네가 가진 보석을 가져와.</span></p><p class="say"><b>수락</b><span>보석은 성기사들이 지키고 있어. 우리 애들이랑 같이 가.</span></p><p class="say"><b>보고</b><span>와, 진짜 보석이다. 이제 우리한테 두 개야. 하나만 더 있으면 이 나라가 우리 거라고.</span></p>
+</article>
+<article id="ko-merc_39"><h3>39. 대관식장은 우리가 쓴다 <small>레벨 90</small></h3><p class="goal">옛 왕도: 왕립 시장 점령, 적 처치 10</p>
+<p class="say"><b>의뢰</b><span>교단이 빠지니까 이번에는 왕국군이 대관식장을 막았어. 거기를 지나서 왕립 시장까지 밀어내 줘.</span></p><p class="say"><b>수락</b><span>왕국군은 정면으로만 와. 침착하게 하나씩 상대해.</span></p><p class="say"><b>보고</b><span>대관식장에 우리 깃발을 걸었어. 용병왕이 왕좌에 앉더니 일어나질 않아. 몫을 나누자는 말에는 대답도 안 하고. 왕국군은 근위대 탑까지 물러났어.</span></p>
+</article>
+<article id="ko-merc_40"><h3>40. 용병이 쓰는 왕관 <small>레벨 98</small></h3><p class="goal">옛 왕도: 근위대 탑 점령, 적 군단장 처치 1</p>
+<p class="say"><b>의뢰</b><span>왕국군 군단장이 마지막 보석을 가지고 근위대 탑에 있어. 걔만 쓰러뜨리면 끝이야. 용병왕은 뒤에서 기다리겠대. 이번에도 네가 이끌어, 단장.</span></p><p class="say"><b>수락</b><span>보수는 나라 하나야. 이보다 큰 의뢰는 없을걸.</span></p><p class="say"><b>보고</b><span>보석 세 개가 다 들어갔는데 용병왕이 왕관을 혼자 차지했어! 몫을 달라던 애들은 적한테 팔아넘겼고. 배가 지나갈 길을 판 것도 그놈이었어. 이제 네 목에 현상금까지 걸렸어, 단장.</span></p>
+</article>
+<article><h3>배신 이후 <small>자기 도시에 돌아갔을 때</small></h3><p class="say"><b>대사</b><span>용병왕이 네 목에 현상금을 걸었어. 옛 왕도의 야영지로 가. 다들 거기서 널 기다려, 단장.</span></p></article>
+</details>
+<details class="chap" open><summary>8장. 왕좌의 결투</summary>
+<article id="ko-merc_41"><h3>41. 부단장의 마지막 편지 <small>레벨 98</small></h3><p class="goal">옛 왕도 옛 성벽: 가고일 12</p>
+<p class="say"><b>의뢰</b><span>죽은 부단장이 옛 성벽에 편지를 숨겨 뒀대. 용병왕이 그걸 알고 가고일을 깨워서 지키게 했어. 12마리를 처치하고 편지를 가져와 줘. 애들을 설득하려면 증거가 필요해.</span></p><p class="say"><b>수락</b><span>브란가르에서 본 칼자국 기억나지? 네가 잘못 본 게 아니었어.</span></p><p class="say"><b>보고</b><span>부단장은 배신자가 아니었어. 용병왕이 동료를 팔아넘기는 걸 알고 보석을 숨기려다가 죽은 거야. 편지를 읽어 줬더니 다들 네 편에 서겠대. 우리는 계약은 꼭 지키거든. 동료를 판 놈만 빼고.</span></p>
+</article>
+<article id="ko-merc_42"><h3>42. 돈으로 산 친위대 <small>레벨 98</small></h3><p class="goal">옛 왕도 왕궁 정원: 왕의 친위대 10</p>
+<p class="say"><b>의뢰</b><span>용병왕이 왕궁 정원의 왕좌에 틀어박혔어. 우리 몫으로 친위대를 샀는데 보석의 힘까지 먹여 놨대. 10명을 쓰러뜨리고 길을 열어 줘.</span></p><p class="say"><b>수락</b><span>걔네는 맞아도 아픈 줄을 몰라. 한꺼번에 여럿이랑 붙지 마.</span></p><p class="say"><b>보고</b><span>길이 열렸어. 돈으로 산 경비병은 오래 못 간다고 했잖아. 이제 용병왕 혼자야.</span></p>
+</article>
+<article id="ko-merc_43"><h3>43. 마지막 계약 <small>레벨 99</small></h3><p class="goal">옛 왕도 왕궁 정원: 용병왕 그레고르 1</p>
+<p class="say"><b>의뢰</b><span>의뢰인은 용병단 전원이야. 목표는 용병왕 그레고르. 보석 세 개의 힘을 차례로 꺼내 쓸 거야. 보수는 나라 하나. 이보다 큰 의뢰는 없을걸. 받아 줄 거지, 단장?</span></p><p class="say"><b>수락</b><span>왕궁 정원의 왕좌 앞이야. 장비랑 물약은 전부 챙겨 가.</span></p><p class="say"><b>보고</b><span>그레고르가 쓰러지니까 보석도 꺼졌어. 그런데 네가 왕관을 드니까 세 개가 다시 빛나더라. 그놈은 혼자 가지려고 했지만 너는 우리 모두가 골랐어. 이 왕관은 네가 써. 용병왕 만세!</span></p>
+<p class="rank">승급: 용병왕 (10단계)</p>
+</article>
+</details><details class="chap" open><summary>결말</summary><article>
+<p>왕관에 세 보석이 모두 돌아왔습니다. 발트렌이라는 이름이 다시 뜻을 찾았습니다.</p>
+<p>왕좌 앞에서 용병들이 잔을 들었습니다. 발트렌의 새로운 용병왕은 주인공입니다.</p>
+<p>국경의 전투가 끝나고 상인의 마차가 다시 길에 나섰습니다. 밀렌 마을에도 봄이 왔습니다.</p>
+<p>보수를 받지 못하고 떠돌던 용병이 이제 왕관의 주인입니다. 주인공의 이야기는 계속됩니다.</p>
+<p class="say"><b>이후</b><span>어이, 용병왕. 왕이 됐다고 우리를 잊은 건 아니지? 누가 또 옛 왕도를 노리면 같이 막자.</span></p></article></details>
+<article><h3>결투에서 쓰는 보석의 힘</h3><table><tr><th>상대의 HP</th><th>보석</th><th>효과</th></tr><tr><td>75% 아래</td><td>수호</td><td>받는 피해 감소</td></tr><tr><td>50% 아래</td><td>분노</td><td>강하고 빠른 공격</td></tr><tr><td>25% 아래</td><td>생명</td><td>친위대 2명이 일어남</td></tr></table></article></details></section>
+</div>
+<div class="en">
+<div class="intro"><h1>Valtren Storybook</h1><p>Three gems have vanished from the crown of Valtren. As their power fades, the dead begin to rise, and the Royal Army, the Church and the mercenaries set out to find them. The hero, a wandering mercenary who was never paid, joins one faction at its lowest rank.</p><p>Here are the quests and dialogue of all three factions, in order. The final chapters and endings are folded.</p></div>
+<nav><a href="#en-kingdom">Royal Army</a><a href="#en-church">The Church</a><a href="#en-merc">Mercenary Band</a></nav>
+<section id="en-kingdom"><h2>Royal Army</h2><p class="ranks"><b>Ranks</b> Apprentice Soldier → Soldier → Elite Soldier → Junior Knight → Knight → Senior Knight → Knight Captain → Deputy Knight Commander → Knight Commander</p>
+<details class="chap" open><summary>Chapter 1. Millen: The First Quest</summary>
+<article id="en-kingdom_1"><h3>1. Find the Patrol <small>Level 1</small></h3><p class="goal">Millen Region, Northern Forest: Wolf 3</p>
+<p class="say"><b>Quest</b><span>A patrol went into the northern forest three days ago and has not returned. Sending troops would start rumors, so I need an outsider like you.</span></p><p class="say"><b>Accept</b><span>Good. Whatever you see, report to me first.</span></p><p class="say"><b>Report</b><span>A broken spear and a Royal Army crest. This was no wolf. Speak of it to no one.</span></p>
+</article>
+<article><h3>Joining the Faction</h3><p class="say"><b>Offer</b><span>Would you formally enlist? The Royal Army suits you. You may leave freely until junior knight.</span></p><p class="say"><b>Join</b><span>From today you serve the Royal Army. Earn merit and your rank will rise.</span></p></article>
+<article id="en-kingdom_2"><h3>2. Forest Road Scouting <small>Level 4</small></h3><p class="goal">Millen Region, Eastern Fields: Bandit 6</p>
+<p class="say"><b>Quest</b><span>Bandits are gathering in the Eastern Fields, close to where the patrol vanished. Defeat 6 and find out what they were up to.</span></p><p class="say"><b>Accept</b><span>Good. Do not cause a stir.</span></p><p class="say"><b>Report</b><span>They carried royal spears? Those must be the patrol&#x27;s. Keep investigating.</span></p>
+</article>
+<article id="en-kingdom_3"><h3>3. Securing the Mountain Pass <small>Level 8</small></h3><p class="goal">Millen Region, Mountain Pass: Bandit Archer 6</p>
+<p class="say"><b>Quest</b><span>Archers on the mountain pass are stopping our messengers. Defeat 6 and open the way.</span></p><p class="say"><b>Accept</b><span>Mind the arrows. Stand still and you become a target.</span></p><p class="say"><b>Report</b><span>The messenger got through. I will recommend you as a full soldier.</span></p>
+<p class="rank">Promoted: Soldier (rank 2)</p>
+</article>
+<article id="en-kingdom_4"><h3>4. Wasteland Raiders <small>Level 11</small></h3><p class="goal">Millen Region, Wasteland: Bandit 8</p>
+<p class="say"><b>Quest</b><span>Bandits in the Wasteland are after a supply wagon. Defeat 8 of them.</span></p><p class="say"><b>Accept</b><span>Do not ask what the wagon carries.</span></p><p class="say"><b>Report</b><span>The wagon arrived, but one chest was empty. This stays between us.</span></p>
+</article>
+<article id="en-kingdom_5"><h3>5. Traces in the Cave <small>Level 15</small></h3><p class="goal">Black Forest Cave, Crystal Cavern: Skeleton Soldier 10</p>
+<p class="say"><b>Quest</b><span>A witness saw the missing patrol enter the Black Forest Cave. Defeat 10 skeletons and look inside.</span></p><p class="say"><b>Accept</b><span>If you find anyone alive, bring them back.</span></p><p class="say"><b>Report</b><span>If the crest came this far, the patrol was carrying something. Have you ever heard of the crown&#x27;s gems? From today you are an Elite Soldier.</span></p>
+<p class="rank">Promoted: Elite Soldier (rank 3)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 2. Karnon: Choosing a Faction</summary>
+<article id="en-kingdom_6"><h3>6. The Road to Harben <small>Level 21</small></h3><p class="goal">Harben Region, Harben Fields: Bandit 10</p>
+<p class="say"><b>Quest</b><span>Someone who knows where the gems went has left for Harben. Defeat 10 bandits in the Harben Fields and secure the road.</span></p><p class="say"><b>Accept</b><span>Harben lies at the end of the eastern road. Prepare well.</span></p><p class="say"><b>Report</b><span>Excellent. You are a junior knight now. Your next orders will come from Karnon.</span></p>
+<p class="rank">Promoted: Junior Knight (rank 4)</p>
+</article>
+<article><h3>Choosing a Faction <small>Karnon. Once you choose, you cannot change factions</small></h3><p class="say"><b>Offer</b><span>I have heard of your deeds, junior knight. It is time you became a knight. But a knight can never leave the Royal Army.</span></p><p class="say"><b>Oath</b><span>Rise, knight. The kingdom&#x27;s enemies are now yours.</span></p><p class="rank">Promoted: Knight (rank 5)</p></article>
+<article id="en-kingdom_7"><h3>7. Mine Supply Line <small>Level 30</small></h3><p class="goal">Karnon Region, Mine Fields: Goblin Miner 10</p>
+<p class="say"><b>Quest</b><span>Your first duty as a knight. Goblins in the Mine Fields are stealing iron ore. Defeat 10 and protect the supply line.</span></p><p class="say"><b>Accept</b><span>Every sword in the Royal Army is made from this iron.</span></p><p class="say"><b>Report</b><span>The ore is coming in again. The goblins carried sacks with the Church&#x27;s mark? I will make a note of it.</span></p>
+</article>
+<article id="en-kingdom_8"><h3>8. The Silent Watchpost <small>Level 32</small></h3><p class="goal">Karnon Region, Pine Forest: Black Wolf 10</p>
+<p class="say"><b>Quest</b><span>We lost contact with a watchpost in the Pine Forest. Defeat 10 black wolves and bring back its log.</span></p><p class="say"><b>Accept</b><span>The watchpost is in the forest off the western road.</span></p><p class="say"><b>Report</b><span>The log says a mercenary wagon passed every night. One crate, thirty guards.</span></p>
+</article>
+<article id="en-kingdom_9"><h3>9. Papers in the Old Mine <small>Level 34</small></h3><p class="goal">Karnon Region, Old Mines: Rock Golem 9</p>
+<p class="say"><b>Quest</b><span>Old royal papers are said to remain in the abandoned mines. Defeat 9 golems and find them.</span></p><p class="say"><b>Accept</b><span>Golems are slow but tough. Bring plenty of potions.</span></p><p class="say"><b>Report</b><span>It says the crown awakens when the three gems are gathered. This is the record the King has been seeking.</span></p>
+</article>
+<article id="en-kingdom_10"><h3>10. Scouting the Range <small>Level 36</small></h3><p class="goal">Karnon Region, Iron Range: Mountain Lion 10</p>
+<p class="say"><b>Quest</b><span>We must know what moves beyond the Iron Range. Defeat 10 mountain lions and secure a scouting route.</span></p><p class="say"><b>Accept</b><span>If you see banners, remember their colors.</span></p><p class="say"><b>Report</b><span>The Church&#x27;s banners beyond the mountains? Fighting will soon break out at the Broken Bridge. Await your next orders.</span></p>
+</article>
+<article id="en-kingdom_11"><h3>11. Clear the Camp <small>Level 38</small></h3><p class="goal">Broken Bridge, Abandoned Farms: Bandit 10</p>
+<p class="say"><b>Quest</b><span>Welcome to the Broken Bridge. We cannot fight the Church with enemies behind us. Defeat 10 bandits in the Abandoned Farms.</span></p><p class="say"><b>Accept</b><span>The farms are north and south of the camp.</span></p><p class="say"><b>Report</b><span>Now our soldiers can move freely. For leading the way, you are now a Senior Knight. We march soon.</span></p>
+<p class="rank">Promoted: Senior Knight (rank 6)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 3. The First Battleground</summary>
+<article id="en-kingdom_12"><h3>12. Take the East Post <small>Level 39</small></h3><p class="goal">Broken Bridge: capture East Post, defeat 6 enemies</p>
+<p class="say"><b>Quest</b><span>Our first target is the East Post. Go with the soldiers, drive out the Church and raise our banner.</span></p><p class="say"><b>Accept</b><span>You can only take a post while our side outnumbers theirs there.</span></p><p class="say"><b>Report</b><span>Our banner flies over the post. A good start.</span></p>
+</article>
+<article id="en-kingdom_13"><h3>13. Take the Ruined Watch <small>Level 41</small></h3><p class="goal">Broken Bridge: capture Ruined Watch, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>From the watchtower we can see across the river. The Church holds it. Take it from them.</span></p><p class="say"><b>Accept</b><span>The enemy keeps sending more men. Do not drag it out.</span></p><p class="say"><b>Report</b><span>From the tower we saw the Church searching under the bridge. It may be a gem.</span></p>
+</article>
+<article id="en-kingdom_14"><h3>14. Take the Broken Bridge <small>Level 43</small></h3><p class="goal">Broken Bridge: capture Broken Bridge, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>Whoever holds the bridge wins this fight. Drive the Church off it.</span></p><p class="say"><b>Accept</b><span>The bridge is narrow. Do not get surrounded.</span></p><p class="say"><b>Report</b><span>The bridge is ours! But the Church will not simply retreat.</span></p>
+</article>
+<article id="en-kingdom_15"><h3>15. Retake the Bridge <small>Level 44</small></h3><p class="goal">Broken Bridge: capture Broken Bridge, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>The Church retook the bridge overnight. Many of our men are hurt. Go and win it back.</span></p><p class="say"><b>Accept</b><span>This time the enemy will be well prepared.</span></p><p class="say"><b>Report</b><span>You won it back. A prisoner says the Church believes a crown gem is here.</span></p>
+</article>
+<article id="en-kingdom_16"><h3>16. Take the River Bastion <small>Level 46</small></h3><p class="goal">Broken Bridge: capture River Bastion, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>If we hold the bastion across the river, the Church cannot reach the bridge. Cross over and take it.</span></p><p class="say"><b>Accept</b><span>Beyond the bridge is their land. Check your potions.</span></p><p class="say"><b>Report</b><span>The bastion is ours. Only the West Post remains.</span></p>
+</article>
+<article id="en-kingdom_17"><h3>17. Take the West Post <small>Level 48</small></h3><p class="goal">Broken Bridge: capture West Post, defeat the enemy commander (1)</p>
+<p class="say"><b>Quest</b><span>This is the last post. Take the West Post and this land belongs to the kingdom.</span></p><p class="say"><b>Accept</b><span>Stay out of the Church&#x27;s camp. Elite guards protect it.</span></p><p class="say"><b>Report</b><span>You did it! The Broken Bridge belongs to the kingdom. From today you are a Knight Captain. The Church will attack again, so come by often.</span></p>
+<p class="rank">Promoted: Knight Captain (rank 7)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 4. The Faction&#x27;s City</summary>
+<article id="en-kingdom_18"><h3>18. Bandits at the Capital <small>Level 50</small></h3><p class="goal">Erheim Region, Royal Fields: Bandit 10</p>
+<p class="say"><b>Quest</b><span>Welcome to Erheim. It is a disgrace that bandits have come right up to the capital. Defeat 10 bandits in Royal Fields.</span></p><p class="say"><b>Accept</b><span>They are in the fields west and south of the gate. They move in groups, so take care.</span></p><p class="say"><b>Report</b><span>A bandit was carrying a key to the royal vault? Then someone inside handed it over.</span></p>
+</article>
+<article id="en-kingdom_19"><h3>19. The Royal Vault&#x27;s Lock <small>Level 51</small></h3><p class="goal">Erheim Region, Royal Fields: Mountain Lion 10</p>
+<p class="say"><b>Quest</b><span>The locksmith who will reseal the vault cannot cross the fields because of the mountain lions. Defeat 10 of them.</span></p><p class="say"><b>Accept</b><span>The locksmith is coming along the western road.</span></p><p class="say"><b>Report</b><span>The vault is sealed again. I tell this to you alone: one of the crown&#x27;s gems is inside.</span></p>
+</article>
+<article id="en-kingdom_20"><h3>20. Werewolves in the King&#x27;s Woods <small>Level 52</small></h3><p class="goal">Erheim Region, King&#x27;s Woods: Werewolf 10</p>
+<p class="say"><b>Quest</b><span>Wolves that walk like men have appeared in the King&#x27;s Woods. Three rangers are missing. Defeat 10 of them.</span></p><p class="say"><b>Accept</b><span>The King&#x27;s Woods lie at the western end of Royal Fields.</span></p><p class="say"><b>Report</b><span>A werewolf wore a royal army bracelet? Then our missing soldiers were turned into those things.</span></p>
+</article>
+<article id="en-kingdom_21"><h3>21. The Ranger&#x27;s Log <small>Level 54</small></h3><p class="goal">Erheim Region, King&#x27;s Woods: Bear 11</p>
+<p class="say"><b>Quest</b><span>A missing ranger must have left a log. Bears have taken over the lodge. Defeat 11 of them and find it.</span></p><p class="say"><b>Accept</b><span>The lodge is deep in the woods. Bring potions.</span></p><p class="say"><b>Report</b><span>The log names the Knight Commander. It says he led soldiers to the Ruined Wall every night.</span></p>
+</article>
+<article id="en-kingdom_22"><h3>22. Trials Beneath the Wall <small>Level 55</small></h3><p class="goal">Erheim Region, Ruined Wall: Skeleton Soldier 11</p>
+<p class="say"><b>Quest</b><span>I need proof that the Knight Commander tested the gem&#x27;s power beneath the wall. Defeat 11 skeletons and investigate.</span></p><p class="say"><b>Accept</b><span>The wall is east of the capital. The Commander&#x27;s men may be there, so be careful.</span></p><p class="say"><b>Report</b><span>He tried to use the gem on soldiers. Those who broke became skeletons, and those who endured became beasts. The Knight Commander could not have planned this alone.</span></p>
+</article>
+<article id="en-kingdom_23"><h3>23. Ogres of Hawk Rock <small>Level 56</small></h3><p class="goal">Erheim Region, Hawk Rock Highlands: Ogre 11</p>
+<p class="say"><b>Quest</b><span>The Knight Commander fled to Hawk Rock Highlands. He has tamed ogres to block the way. Defeat 11 and clear the path.</span></p><p class="say"><b>Accept</b><span>An ogre&#x27;s club hits hard. Do not stand toe to toe for long.</span></p><p class="say"><b>Report</b><span>The way is open. Now he has nowhere to run.</span></p>
+</article>
+<article id="en-kingdom_24"><h3>24. The Rebel Commander <small>Level 58</small></h3><p class="goal">Erheim Region, Hawk Rock Highlands: Rebel Commander 1</p>
+<p class="say"><b>Quest</b><span>The Commander has made camp at the far end of the highlands. He was a knight of this kingdom, so a knight must end this. Go.</span></p><p class="say"><b>Accept</b><span>His blade is quick. Bring plenty of potions and fight only when you are ready.</span></p><p class="say"><b>Report</b><span>You have done a great deed. I will name you Deputy Knight Commander. But his orders carried the King&#x27;s own seal. Only the two of us may know this. For now, reclaim the gem the Church is moving.</span></p>
+<p class="rank">Promoted: Deputy Knight Commander (rank 8)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 5. The Second Battleground</summary>
+<article id="en-kingdom_25"><h3>25. Scorpions of the Sands <small>Level 58</small></h3><p class="goal">Inner Red Canyon, Red Sands: Canyon Scorpion 10</p>
+<p class="say"><b>Quest</b><span>Good, you are here. The mercenaries robbed the Church&#x27;s gem wagon and hid it in the inner canyon. First, defeat 10 scorpions near camp and open the supply line.</span></p><p class="say"><b>Accept</b><span>The scorpions are on the sands north and south of camp.</span></p><p class="say"><b>Report</b><span>The supplies arrived safely. Now we can march.</span></p>
+</article>
+<article id="en-kingdom_26"><h3>26. Take the Deep Spring <small>Level 59</small></h3><p class="goal">Inner Red Canyon: capture Deep Spring, defeat 6 enemies</p>
+<p class="say"><b>Quest</b><span>The Deep Spring is the only water in this canyon. Take it from the mercenaries.</span></p><p class="say"><b>Accept</b><span>Without water they cannot last. Expect them to fight hard.</span></p><p class="say"><b>Report</b><span>The spring is ours. The soldiers can drink at last.</span></p>
+</article>
+<article id="en-kingdom_27"><h3>27. Take the Lookout <small>Level 61</small></h3><p class="goal">Inner Red Canyon: capture Lookout, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>The mercenaries watch our every move from the Lookout. Take it and blind them.</span></p><p class="say"><b>Accept</b><span>Do not stop below the tower. They shoot from above.</span></p><p class="say"><b>Report</b><span>From the Lookout we can see wagon tracks leading to the King&#x27;s Statue.</span></p>
+</article>
+<article id="en-kingdom_28"><h3>28. Take the King&#x27;s Statue <small>Level 63</small></h3><p class="goal">Inner Red Canyon: capture King&#x27;s Statue, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>The statue of the First King stands there, and the mercenaries have pitched tents before it. Drive them out as a knight of the kingdom.</span></p><p class="say"><b>Accept</b><span>The ground around the statue is wide. Watch every side.</span></p><p class="say"><b>Report</b><span>There are three hollows in the statue&#x27;s crown. That is where the gems belong.</span></p>
+</article>
+<article id="en-kingdom_29"><h3>29. Retake the Statue <small>Level 64</small></h3><p class="goal">Inner Red Canyon: capture King&#x27;s Statue, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>The mercenaries retook the statue at dawn. They must have understood the hollows too. Take it back.</span></p><p class="say"><b>Accept</b><span>This time their lieutenants came in person. Stay alert.</span></p><p class="say"><b>Report</b><span>Well done. A prisoner says the gem was carried down the Pillar Road.</span></p>
+</article>
+<article id="en-kingdom_30"><h3>30. Take the Pillar Road <small>Level 66</small></h3><p class="goal">Inner Red Canyon: capture Pillar Road, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>If we block the Pillar Road, they cannot move the gem. Take the road.</span></p><p class="say"><b>Accept</b><span>From here on it is mercenary land. Check your potions.</span></p><p class="say"><b>Report</b><span>We found a wagon left on the road. The case inside bore the Church&#x27;s crest, but it was empty.</span></p>
+</article>
+<article id="en-kingdom_31"><h3>31. Take Scorpion Pass <small>Level 68</small></h3><p class="goal">Inner Red Canyon: capture Scorpion Pass, defeat the enemy commander (1)</p>
+<p class="say"><b>Quest</b><span>Only Scorpion Pass remains. A mercenary warlord holds it. Defeat them and reclaim the canyon.</span></p><p class="say"><b>Accept</b><span>Do not enter the mercenary camp. Elite guards protect it.</span></p><p class="say"><b>Report</b><span>The inner canyon belongs to the kingdom! The empty post of Knight Commander is yours. They say the gem was moved to the center. The last battle will be fought there.</span></p>
+<p class="rank">Promoted: Knight Commander (rank 9)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 6. Rosel and Selvar: The Gem Lost at Sea</summary>
+<article id="en-kingdom_32"><h3>32. Scavengers of the Wreck <small>Level 69</small></h3><p class="goal">Rosel Region, Wreck Coast: Pirate 11</p>
+<p class="say"><b>Quest</b><span>You made it to Rosel. The rumor that the gem went to the center was false. The ship carrying it sank off this coast. Pirates are already searching it, so defeat 11 of them on the Wreck Coast.</span></p><p class="say"><b>Accept</b><span>The coast is at the western end of the city. Follow the shore road.</span></p><p class="say"><b>Report</b><span>The pirates had a chest with the Mercenary crest? Then that is the ship that sank.</span></p>
+</article>
+<article id="en-kingdom_33"><h3>33. The Claw That Broke the Ship <small>Level 71</small></h3><p class="goal">Rosel Region, Salt Marsh: Claw Beast 11</p>
+<p class="say"><b>Quest</b><span>A surviving sailor says a giant claw broke the ship. The same beasts gather in the Salt Marsh. Defeat 11 of them and investigate.</span></p><p class="say"><b>Accept</b><span>The marsh is east of the city. Their shells are hard, so do not rush.</span></p><p class="say"><b>Report</b><span>There were splinters of the ship stuck in the claws. The sailor told the truth.</span></p>
+</article>
+<article id="en-kingdom_34"><h3>34. Giant Claw of the Sea <small>Level 74</small></h3><p class="goal">Rosel Region, Wreck Coast: Giant Claw 1</p>
+<p class="say"><b>Quest</b><span>The Giant Claw has come ashore. The cargo of the sunken ship should be in its nest. Defeat it and find the gem.</span></p><p class="say"><b>Accept</b><span>It is at the western end of the coast. Bring plenty of potions.</span></p><p class="say"><b>Report</b><span>Only an empty gem case in the nest? The pirate captain got there first. His ship sailed for Selvar.</span></p>
+</article>
+<article id="en-kingdom_35"><h3>35. Smuggling at the Warehouses <small>Level 75</small></h3><p class="goal">Selvar Region, Abandoned Warehouses: Pirate 12</p>
+<p class="say"><b>Quest</b><span>Welcome to Selvar. Pirates are trading stolen goods in the Abandoned Warehouses. Defeat 12 of them and find the ledger.</span></p><p class="say"><b>Accept</b><span>The warehouses are east of the city.</span></p><p class="say"><b>Report</b><span>One red stone is priced at three ships. It must be the gem. But the buyer&#x27;s name bears the royal mark. No one told us about this.</span></p>
+</article>
+<article id="en-kingdom_36"><h3>36. Ogres Guarding the Cape <small>Level 78</small></h3><p class="goal">Selvar Region, Pirate King&#x27;s Cape: Ogre 12</p>
+<p class="say"><b>Quest</b><span>The pirate captain is hiding on the Pirate King&#x27;s Cape. He hired ogres to block the way. Defeat 12 of them and open the road.</span></p><p class="say"><b>Accept</b><span>The cape is east of the warehouses. The sea wind is strong, so watch your step.</span></p><p class="say"><b>Report</b><span>The way is open. The captain has not set sail yet.</span></p>
+</article>
+<article id="en-kingdom_37"><h3>37. Pirate Captain <small>Level 80</small></h3><p class="goal">Selvar Region, Pirate King&#x27;s Cape: Pirate Captain 1</p>
+<p class="say"><b>Quest</b><span>Only the pirate captain remains. Make him answer for selling the kingdom&#x27;s gem, and learn who bought it.</span></p><p class="say"><b>Accept</b><span>He is at the tip of the cape. His blade is fast, so stay alert.</span></p><p class="say"><b>Report</b><span>I read the captain&#x27;s letter. The Mercenaries bought the gem back and took it to the center. This time it is no rumor. I will gather the whole army there in your name, Commander.</span></p>
+</article>
+</details>
+<details class="spoil"><summary>Show the final chapters and the ending<small>Reveals the traitor and the ending</small></summary>
+<div class="foe"><img loading="lazy" width="300" height="300" alt="King Osric" src="img/story_kingdom.jpg"><div><p><b>Final opponent</b> King Osric</p><p>He sacrificed his own soldiers to gain the power of the crown.</p><p><b>Hidden clues</b></p><ul><li><a href="#en-kingdom_22">Quest 22</a> The suspicion that the Knight Commander could not have planned it alone</li><li><a href="#en-kingdom_24">Quest 24</a> The King&#x27;s seal on the written orders</li><li><a href="#en-kingdom_35">Quest 35</a> A royal mark beside the buyer&#x27;s name in the pirates&#x27; ledger</li><li><a href="#en-kingdom_39">Quest 39</a> A King who drives his exhausted soldiers onward</li></ul></div></div>
+<details class="chap" open><summary>Chapter 7. The Old Capital: The Crown Restored</summary>
+<article id="en-kingdom_38"><h3>38. The Church&#x27;s Gem <small>Level 82</small></h3><p class="goal">Old Capital: capture Royal Market, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>This is the old capital, where the First King took his crown. The Church holds the eastern streets. Take back everything up to the Royal Market and bring me the gem they carry.</span></p><p class="say"><b>Accept</b><span>Holy knights guard the gem. Move with the soldiers.</span></p><p class="say"><b>Report</b><span>Look at this light. It is a gem from the crown, no doubt. Now we have two. The Mercenaries hold the last one.</span></p>
+</article>
+<article id="en-kingdom_39"><h3>39. The Mercenary Line <small>Level 90</small></h3><p class="goal">Old Capital: capture King&#x27;s Fountain, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>The Church has withdrawn, and now the Mercenaries block the Coronation Hall. Push them past the hall and back to the King&#x27;s Fountain.</span></p><p class="say"><b>Accept</b><span>The kingdom began in the Coronation Hall. We must take it back.</span></p><p class="say"><b>Report</b><span>The kingdom&#x27;s banner hangs in the Coronation Hall again. The Mercenaries fell back to the Broken Gate. But the King himself is coming here with the crown. Our soldiers are worn out, yet he only tells us to hurry.</span></p>
+</article>
+<article id="en-kingdom_40"><h3>40. The Crown of Three Gems <small>Level 98</small></h3><p class="goal">Old Capital: capture Broken Gate, defeat the enemy commander (1)</p>
+<p class="say"><b>Quest</b><span>The Mercenary warlord holds the gate with the last gem. Defeat him and the crown is whole. You will lead the army.</span></p><p class="say"><b>Accept</b><span>The name of the kingdom rides on this battle. I trust you.</span></p><p class="say"><b>Report</b><span>The three gems are back in the crown. But the moment the King put it on, the soldiers beside him fell. The gems are draining their lives! And because you tried to stop him, he has named you a traitor, Commander.</span></p>
+</article>
+<article><h3>After the Betrayal <small>On returning to your faction's city</small></h3><p class="say"><b>Line</b><span>The King has branded you a traitor, Commander. The soldiers await you at the camp in the old capital.</span></p></article>
+</details>
+<details class="chap" open><summary>Chapter 8. Duel for the Throne</summary>
+<article id="en-kingdom_41"><h3>41. The King&#x27;s Seal <small>Level 98</small></h3><p class="goal">Old Capital, Old City Wall: Gargoyle 12</p>
+<p class="say"><b>Quest</b><span>The soldiers still fear the King. We need proof that he ordered the trials beneath the wall. Gargoyles guard the Old Ramparts where the orders are hidden. Defeat 12 and bring the orders back.</span></p><p class="say"><b>Accept</b><span>The Chancellor remembers that seal too. We must find it.</span></p><p class="say"><b>Report</b><span>It is the King&#x27;s seal. It was the King who turned soldiers into beasts and put the blame on the old Commander. The soldiers who read the orders have gathered before you. From now on, we follow you.</span></p>
+</article>
+<article id="en-kingdom_42"><h3>42. The King&#x27;s Guard <small>Level 98</small></h3><p class="goal">Old Capital, Palace Garden: The King&#x27;s Guard 10</p>
+<p class="say"><b>Quest</b><span>The King has taken the throne in the Palace Garden. His guard, filled with the gems&#x27; power, blocks the way. They were knights who once fought beside us. Defeat 10 and let them rest.</span></p><p class="say"><b>Accept</b><span>The guards feel no pain. Do not fight too many at once.</span></p><p class="say"><b>Report</b><span>The way to the throne is open. The King stands alone now. But the crown&#x27;s power is still his.</span></p>
+</article>
+<article id="en-kingdom_43"><h3>43. Duel for the Throne <small>Level 99</small></h3><p class="goal">Old Capital, Palace Garden: King Osric 1</p>
+<p class="say"><b>Quest</b><span>To save the kingdom, the King must fall. King Osric will draw on the three gems one after another. Only you can do this, Commander. You began as a wandering mercenary and came all this way.</span></p><p class="say"><b>Accept</b><span>He waits before the throne in the Palace Garden. Bring your best gear and every potion you can.</span></p><p class="say"><b>Report</b><span>When the King fell, the gems went dark. But when you lifted the crown, all three shone again. Soldiers, knights and the Chancellor have all knelt. Your Majesty, our new King, we await your command.</span></p>
+<p class="rank">Promoted: King (rank 10)</p>
+</article>
+</details><details class="chap" open><summary>Ending</summary><article>
+<p>All three gems are back in the crown. The name Valtren has found its meaning again.</p>
+<p>The knights of the Royal Army knelt. The new King of Valtren is the hero.</p>
+<p>The fighting at the border has ended, and merchant wagons are on the road again. Spring has come to Millen.</p>
+<p>The wandering mercenary who was never paid now owns the crown. The story of the hero goes on.</p>
+<p class="say"><b>After</b><span>Your Majesty, the kingdom is at peace again. If anyone covets the old capital again, please lead us.</span></p></article></details>
+<article><h3>Gem Powers in the Duel</h3><table><tr><th>Opponent&#x27;s HP</th><th>Gem</th><th>Effect</th></tr><tr><td>Below 75%</td><td>Guard</td><td>Takes less damage</td></tr><tr><td>Below 50%</td><td>Rage</td><td>Stronger, faster attacks</td></tr><tr><td>Below 25%</td><td>Life</td><td>Two guards rise</td></tr></table></article></details></section>
+<section id="en-church"><h2>The Church</h2><p class="ranks"><b>Ranks</b> Initiate → Squire → Novice Knight → Paladin → Senior Paladin → Inquisitor Knight → Paladin Captain → Deputy Grand Paladin → Grand Paladin</p>
+<details class="chap" open><summary>Chapter 1. Millen: The First Quest</summary>
+<article id="en-church_1"><h3>1. Recover the Relic Box <small>Level 1</small></h3><p class="goal">Millen Region, Northern Forest: Bandit 3</p>
+<p class="say"><b>Quest</b><span>A relic box was stolen from the Church. The thieves are hiding in the forest. Bring it back, and never open it.</span></p><p class="say"><b>Accept</b><span>A wise choice. Do not ask what is inside the box.</span></p><p class="say"><b>Report</b><span>The box is intact. I trust you did not open it. The Church will remember this.</span></p>
+</article>
+<article><h3>Joining the Faction</h3><p class="say"><b>Offer</b><span>You are worthy. Will you join the Church? You may leave freely until you become a paladin.</span></p><p class="say"><b>Join</b><span>Welcome to the Church. Your rank will rise with your devotion.</span></p></article>
+<article id="en-church_2"><h3>2. Clearing the Pilgrim Road <small>Level 4</small></h3><p class="goal">Millen Region, Western Fields: Wolf 6</p>
+<p class="say"><b>Quest</b><span>Wolves haunt the pilgrim road in the Western Fields. Defeat 6 and protect the pilgrims.</span></p><p class="say"><b>Accept</b><span>May the light be with you.</span></p><p class="say"><b>Report</b><span>The pilgrims arrived safely. They prayed for you.</span></p>
+</article>
+<article id="en-church_3"><h3>3. The Forest Altar <small>Level 8</small></h3><p class="goal">Millen Region, Western Forest: Bear 5</p>
+<p class="say"><b>Quest</b><span>Bears have settled around the old altar in the Western Forest. Please defeat 5.</span></p><p class="say"><b>Accept</b><span>It is best not to read the carvings on the altar.</span></p><p class="say"><b>Report</b><span>You saw the words? They are a prayer about three gems. That is all I can say for now.</span></p>
+<p class="rank">Promoted: Squire (rank 2)</p>
+</article>
+<article id="en-church_4"><h3>4. Relic in the Swamp <small>Level 11</small></h3><p class="goal">Millen Region, Swamp: Forest Spider 8</p>
+<p class="say"><b>Quest</b><span>A relic of the Church lies in the Swamp. Defeat 8 forest spiders and bring it back.</span></p><p class="say"><b>Accept</b><span>Beware of poison.</span></p><p class="say"><b>Report</b><span>This case once held a gem. Empty, as expected.</span></p>
+</article>
+<article id="en-church_5"><h3>5. Cleansing the Crypt <small>Level 15</small></h3><p class="goal">Black Forest Cave, Ruined Tomb: Skeleton Soldier 10</p>
+<p class="say"><b>Quest</b><span>The dead have risen in the cave&#x27;s crypt. Lay 10 skeletons to rest.</span></p><p class="say"><b>Accept</b><span>They were once knights who guarded the king.</span></p><p class="say"><b>Report</b><span>The record was true: when the gems&#x27; power fades, the dead rise. I will hide nothing from you. From today you are a Trainee Knight.</span></p>
+<p class="rank">Promoted: Novice Knight (rank 3)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 2. Karnon: Choosing a Faction</summary>
+<article id="en-church_6"><h3>6. Envoy in the Misty Forest <small>Level 22</small></h3><p class="goal">Harben Region, Misty Forest: Black Wolf 8</p>
+<p class="say"><b>Quest</b><span>Our envoy to Harben went silent in the Misty Forest. Defeat 8 black wolves and find them.</span></p><p class="say"><b>Accept</b><span>Bring back the envoy&#x27;s letter unopened.</span></p><p class="say"><b>Report</b><span>The Church already holds one gem. Few know this. Paladin, let us meet again in Karnon.</span></p>
+<p class="rank">Promoted: Paladin (rank 4)</p>
+</article>
+<article><h3>Choosing a Faction <small>Karnon. Once you choose, you cannot change factions</small></h3><p class="say"><b>Offer</b><span>I have been waiting, paladin. To become a high paladin you must take a vow. After the vow you can never leave the Church.</span></p><p class="say"><b>Oath</b><span>Your vow is accepted. Now help us guard the Church&#x27;s secrets.</span></p><p class="rank">Promoted: Senior Paladin (rank 5)</p></article>
+<article id="en-church_7"><h3>7. Stolen Offerings <small>Level 30</small></h3><p class="goal">Karnon Region, Mine Fields: Bandit 10</p>
+<p class="say"><b>Quest</b><span>Bandits took the offerings the miners had gathered. Defeat 10 bandits in the Mine Fields and recover them.</span></p><p class="say"><b>Accept</b><span>The offerings pay for the care of injured miners.</span></p><p class="say"><b>Report</b><span>Thank you. Tell no one that the bandits carried Royal Army passes.</span></p>
+</article>
+<article id="en-church_8"><h3>8. The Forest Chapel <small>Level 32</small></h3><p class="goal">Karnon Region, Pine Forest: Bear 9</p>
+<p class="say"><b>Quest</b><span>Bears have taken the chapel in the Pine Forest and pilgrims cannot rest there. Defeat 9.</span></p><p class="say"><b>Accept</b><span>Do not open the door to the chapel cellar.</span></p><p class="say"><b>Report</b><span>Was the cellar untouched? Good. The Church&#x27;s gem once rested there.</span></p>
+</article>
+<article id="en-church_9"><h3>9. Candlesticks in the Old Mine <small>Level 34</small></h3><p class="goal">Karnon Region, Old Mines: Goblin Miner 11</p>
+<p class="say"><b>Quest</b><span>Goblins carried our holy candlesticks into the old mines. Defeat 11 and bring them back.</span></p><p class="say"><b>Accept</b><span>Goblins take anything that shines.</span></p><p class="say"><b>Report</b><span>All the candlesticks are back. They burn blue only near a gem. The flame is blue now.</span></p>
+</article>
+<article id="en-church_10"><h3>10. Waking Stones <small>Level 36</small></h3><p class="goal">Karnon Region, Iron Range: Rock Golem 10</p>
+<p class="say"><b>Quest</b><span>The gems&#x27; power is leaking and the stones of the Iron Range have begun to move. Defeat 10 golems.</span></p><p class="say"><b>Accept</b><span>The golems bear no guilt. End them without suffering.</span></p><p class="say"><b>Report</b><span>Those who seek the gem are gathering at the Broken Bridge. I will call you when the time comes.</span></p>
+</article>
+<article id="en-church_11"><h3>11. Clear the Camp <small>Level 38</small></h3><p class="goal">Broken Bridge, Abandoned Farms: Bandit 10</p>
+<p class="say"><b>Quest</b><span>Welcome to the Broken Bridge. Bandits hide in the farms where pilgrims pass. Please defeat 10 of them.</span></p><p class="say"><b>Accept</b><span>The farms lie north and south of the camp.</span></p><p class="say"><b>Report</b><span>The pilgrims can pass in peace. The High Priest has named you an Inquisitor Knight. Now we prepare to march.</span></p>
+<p class="rank">Promoted: Inquisitor Knight (rank 6)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 3. The First Battleground</summary>
+<article id="en-church_12"><h3>12. Take the West Post <small>Level 39</small></h3><p class="goal">Broken Bridge: capture West Post, defeat 6 enemies</p>
+<p class="say"><b>Quest</b><span>The Royal Army holds the West Post. Go with our soldiers, take it and raise the Church&#x27;s banner.</span></p><p class="say"><b>Accept</b><span>You can only take a post while our side outnumbers theirs there.</span></p><p class="say"><b>Report</b><span>The Church&#x27;s banner flies over the post. The light is with us.</span></p>
+</article>
+<article id="en-church_13"><h3>13. Take the River Bastion <small>Level 41</small></h3><p class="goal">Broken Bridge: capture River Bastion, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>Paladins of old built the bastion by the river. Please take it back from the Royal Army.</span></p><p class="say"><b>Accept</b><span>The enemy keeps sending more men. Do not let it drag on.</span></p><p class="say"><b>Report</b><span>The prayer of the gems was still carved in the bastion wall. I fear the Royal Army has read it.</span></p>
+</article>
+<article id="en-church_14"><h3>14. Take the Broken Bridge <small>Level 43</small></h3><p class="goal">Broken Bridge: capture Broken Bridge, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>Our records say a gem sleeps beneath the bridge. Please take the bridge before the Royal Army does.</span></p><p class="say"><b>Accept</b><span>The bridge is narrow. Take care not to be surrounded.</span></p><p class="say"><b>Report</b><span>The bridge is ours. Now we can search the riverbed.</span></p>
+</article>
+<article id="en-church_15"><h3>15. Retake the Bridge <small>Level 44</small></h3><p class="goal">Broken Bridge: capture Broken Bridge, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>The Royal Army retook the bridge overnight and captured the priests who were searching. Please win it back.</span></p><p class="say"><b>Accept</b><span>This time the enemy will be well prepared too.</span></p><p class="say"><b>Report</b><span>The priests are safe. They found only an empty case in the riverbed. Someone took the gem first.</span></p>
+</article>
+<article id="en-church_16"><h3>16. Take the Ruined Watch <small>Level 46</small></h3><p class="goal">Broken Bridge: capture Ruined Watch, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>The Royal Army watches us from the watchtower. Please cross the bridge and take it.</span></p><p class="say"><b>Accept</b><span>Beyond the bridge is the Royal Army&#x27;s land. Check your potions.</span></p><p class="say"><b>Report</b><span>We found a Royal Army map in the tower. The Red Canyon is marked. That is where the mercenaries are.</span></p>
+</article>
+<article id="en-church_17"><h3>17. Take the East Post <small>Level 48</small></h3><p class="goal">Broken Bridge: capture East Post, defeat the enemy commander (1)</p>
+<p class="say"><b>Quest</b><span>This is the last post. Take the East Post and this land belongs to the Church.</span></p><p class="say"><b>Accept</b><span>Do not enter the Royal Army camp. Elite guards protect it.</span></p><p class="say"><b>Report</b><span>The Broken Bridge now belongs to the Church. You are named Paladin Captain. The Royal Army will attack again, so please come by often.</span></p>
+<p class="rank">Promoted: Paladin Captain (rank 7)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 4. The Faction&#x27;s City</summary>
+<article id="en-church_18"><h3>18. The Pilgrims&#x27; Road <small>Level 50</small></h3><p class="goal">Lumentia Region, Pilgrim Fields: Mountain Lion 10</p>
+<p class="say"><b>Quest</b><span>Welcome to Lumentia. Mountain lions keep the pilgrims from reaching our gate. Please defeat 10 in Pilgrim Fields.</span></p><p class="say"><b>Accept</b><span>The fields are east of the gate. Follow the shrines along the road.</span></p><p class="say"><b>Report</b><span>The pilgrims arrived safely. Yet one of them recognized the blue candlestick. That troubles me.</span></p>
+</article>
+<article id="en-church_19"><h3>19. False Pilgrims <small>Level 51</small></h3><p class="goal">Lumentia Region, Pilgrim Fields: Bandit 10</p>
+<p class="say"><b>Quest</b><span>Bandits dressed as pilgrims are watching our gate. Please defeat 10 bandits in the fields.</span></p><p class="say"><b>Accept</b><span>Do not be fooled by appearances. Pilgrims carry no weapons.</span></p><p class="say"><b>Report</b><span>We found bird skull charms inside their robes. It is the mark of heretics banished long ago.</span></p>
+</article>
+<article id="en-church_20"><h3>20. The Silent Forest <small>Level 52</small></h3><p class="goal">Lumentia Region, The Silent Forest: Heretic 10</p>
+<p class="say"><b>Quest</b><span>The heretics are gathering in the Silent Forest. Please defeat 10 of them. It is better not to listen to their words.</span></p><p class="say"><b>Accept</b><span>The forest is at the eastern end of the fields. No birds sing there.</span></p><p class="say"><b>Report</b><span>They said the gem does not belong to the Church? Forget you heard that.</span></p>
+</article>
+<article id="en-church_21"><h3>21. Records Hidden in the Forest <small>Level 54</small></h3><p class="goal">Lumentia Region, The Silent Forest: Forest Spider 11</p>
+<p class="say"><b>Quest</b><span>A missing scripture is said to be hidden near the spider nests. Please defeat 11 spiders and find it.</span></p><p class="say"><b>Accept</b><span>Beware of the poison. Bring the scripture without opening it.</span></p><p class="say"><b>Report</b><span>So you opened it. Yes. The King did not entrust the gem to us. The Church took it. Only you, I and the Heresiarch know this.</span></p>
+</article>
+<article id="en-church_22"><h3>22. The Sunken Abbey <small>Level 55</small></h3><p class="goal">Lumentia Region, The Sunken Abbey: Lizardman 11</p>
+<p class="say"><b>Quest</b><span>The abbey that first housed the gem lies sunken in the swamp. Please defeat 11 lizardmen and check the altar.</span></p><p class="say"><b>Accept</b><span>The abbey is west of the city. The swamp is deep, so keep to the road.</span></p><p class="say"><b>Report</b><span>So the altar was dug up. The heretics are looking for where the gem was moved: this very cathedral.</span></p>
+</article>
+<article id="en-church_23"><h3>23. Heretics&#x27; Hill <small>Level 56</small></h3><p class="goal">Lumentia Region, Heretics&#x27; Hill: Heretic 12</p>
+<p class="say"><b>Quest</b><span>The heretics are preparing to attack the cathedral. Please go to the hill and defeat 12 of them.</span></p><p class="say"><b>Accept</b><span>The hill is beyond the abbey. Golems guard it too, so be careful.</span></p><p class="say"><b>Report</b><span>The attack has been stopped. Only the high priest who leads them remains.</span></p>
+</article>
+<article id="en-church_24"><h3>24. The Heresiarch <small>Level 58</small></h3><p class="goal">Lumentia Region, Heretics&#x27; Hill: The Heresiarch 1</p>
+<p class="say"><b>Quest</b><span>The Heresiarch was once my teacher. He is at the altar on the hill. Please put an end to this.</span></p><p class="say"><b>Accept</b><span>He shakes people with words. Do not hesitate.</span></p><p class="say"><b>Report</b><span>You are now a Deputy Grand Paladin. What did he say at the end? To stop the one who would wear the crown? A heretic&#x27;s lie. Forget it. The Mercenaries are moving a gem to the Burnt Forest. Every gem must be in my keeping.</span></p>
+<p class="rank">Promoted: Deputy Grand Paladin (rank 8)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 5. The Second Battleground</summary>
+<article id="en-church_25"><h3>25. The Charred Sentinels <small>Level 58</small></h3><p class="goal">Burnt Forest, Ashen Woods: Charwood Sentinel 10</p>
+<p class="say"><b>Quest</b><span>Welcome to the Burnt Forest. The mercenaries moved the gem here. First, defeat 10 Charwood Sentinels in the Ashen Woods.</span></p><p class="say"><b>Accept</b><span>The trees still walk though the forest burned. Look north and south of camp.</span></p><p class="say"><b>Report</b><span>When trees walk, a gem is near. We must hurry.</span></p>
+</article>
+<article id="en-church_26"><h3>26. Take Ash Hill <small>Level 59</small></h3><p class="goal">Burnt Forest: capture Ash Hill, defeat 6 enemies</p>
+<p class="say"><b>Quest</b><span>From Ash Hill you can see the whole forest. Drive out the mercenaries and raise the Church&#x27;s banner.</span></p><p class="say"><b>Accept</b><span>The ash makes it hard to see. Stay close to the soldiers.</span></p><p class="say"><b>Report</b><span>The banner flies on the hill. The soldiers take heart.</span></p>
+</article>
+<article id="en-church_27"><h3>27. Take the Charcoal Kilns <small>Level 61</small></h3><p class="goal">Burnt Forest: capture Charcoal Kilns, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>The mercenaries use the kilns as a storehouse. The gem may be there. Take the kilns.</span></p><p class="say"><b>Accept</b><span>Enemies may be hiding behind the kilns.</span></p><p class="say"><b>Report</b><span>We found the mercenaries&#x27; ledger in a kiln. It says the gem passed through the village.</span></p>
+</article>
+<article id="en-church_28"><h3>28. Take the Burnt Village <small>Level 63</small></h3><p class="goal">Burnt Forest: capture Burnt Village, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>The people of this village were once pilgrims of the Church. The mercenaries camp on their ruined homes. Take it back.</span></p><p class="say"><b>Accept</b><span>Ruined houses narrow the paths. Be careful.</span></p><p class="say"><b>Report</b><span>Thank you. A villager hiding by the well says a cart carried the gem past here.</span></p>
+</article>
+<article id="en-church_29"><h3>29. Retake the Village <small>Level 64</small></h3><p class="goal">Burnt Forest: capture Burnt Village, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>The mercenaries retook the village at night and captured the villager who spoke to us. Please save them.</span></p><p class="say"><b>Accept</b><span>Their lieutenants hold the village. Prepare well.</span></p><p class="say"><b>Report</b><span>Everyone is safe. The cart crossed the stream and went east.</span></p>
+</article>
+<article id="en-church_30"><h3>30. Take the Black Stream <small>Level 66</small></h3><p class="goal">Burnt Forest: capture Black Stream, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>There is only one way across the stream. Block it and the mercenaries have nowhere to retreat. Take it.</span></p><p class="say"><b>Accept</b><span>Beyond the stream is mercenary land. Check your potions.</span></p><p class="say"><b>Report</b><span>We found the cart by the stream. The gem was gone, but we are close now.</span></p>
+</article>
+<article id="en-church_31"><h3>31. Take the Broken Catapult <small>Level 68</small></h3><p class="goal">Burnt Forest: capture Broken Catapult, defeat the enemy commander (1)</p>
+<p class="say"><b>Quest</b><span>This is the last post. A mercenary warlord waits by the catapult. End this with your blade.</span></p><p class="say"><b>Accept</b><span>Do not enter the mercenary camp. Elite guards protect it.</span></p><p class="say"><b>Report</b><span>The Burnt Forest belongs to the Church. The last Grand Paladin was cast out for opposing the High Priest. Now the title is yours. The gem was moved to the center. Everything will be decided there.</span></p>
+<p class="rank">Promoted: Grand Paladin (rank 9)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 6. Rosel and Selvar: The Gem Lost at Sea</summary>
+<article id="en-church_32"><h3>32. The Relic Beneath the Sea <small>Level 69</small></h3><p class="goal">Rosel Region, Wreck Coast: Pirate 11</p>
+<p class="say"><b>Quest</b><span>Welcome to Rosel. The gem never went to the center. The Mercenaries secretly loaded it on a ship, and that ship sank off this coast. Please defeat 11 pirates searching the wreck.</span></p><p class="say"><b>Accept</b><span>The coast is at the western end of the city. Follow the shore road.</span></p><p class="say"><b>Report</b><span>The Church&#x27;s crest was found among the pirates&#x27; cargo. The gem was surely on that ship.</span></p>
+</article>
+<article id="en-church_33"><h3>33. Monsters of the Salt Marsh <small>Level 71</small></h3><p class="goal">Rosel Region, Salt Marsh: Claw Beast 11</p>
+<p class="say"><b>Quest</b><span>Since the gem sank, the crabs of the Salt Marsh have grown as large as men. The gem&#x27;s power has touched the sea. Please defeat 11 of them.</span></p><p class="say"><b>Accept</b><span>The marsh is east of the city. Their shells are hard, so take care.</span></p><p class="say"><b>Report</b><span>The shells gave off a blue light? That is a trace of the gem lying underwater.</span></p>
+</article>
+<article id="en-church_34"><h3>34. The Beast That Held the Gem <small>Level 74</small></h3><p class="goal">Rosel Region, Wreck Coast: Giant Claw 1</p>
+<p class="say"><b>Quest</b><span>The Giant Claw has come ashore. No creature has taken in more of the gem&#x27;s power. Please defeat it and recover the gem.</span></p><p class="say"><b>Accept</b><span>It is at the western end of the coast. Prepare plenty of potions.</span></p><p class="say"><b>Report</b><span>The gem case was empty? Then the pirate captain took it first. They say his ship headed for Selvar.</span></p>
+</article>
+<article id="en-church_35"><h3>35. A Gem Among Stolen Goods <small>Level 75</small></h3><p class="goal">Selvar Region, Abandoned Warehouses: Pirate 12</p>
+<p class="say"><b>Quest</b><span>Welcome to Selvar. Pirates are selling holy relics in the Abandoned Warehouses. Please defeat 12 of them and find out who is buying.</span></p><p class="say"><b>Accept</b><span>The warehouses are east of the city.</span></p><p class="say"><b>Report</b><span>The ledger lists the Royal Army. Below it is the cathedral&#x27;s name. The High Priest tried to buy the gem with the pilgrims&#x27; offerings. He never said a word to us.</span></p>
+</article>
+<article id="en-church_36"><h3>36. The Road to the Cape <small>Level 78</small></h3><p class="goal">Selvar Region, Pirate King&#x27;s Cape: Ogre 12</p>
+<p class="say"><b>Quest</b><span>The pirate captain has fled to the Pirate King&#x27;s Cape. Hired ogres block the way. Please defeat 12 of them.</span></p><p class="say"><b>Accept</b><span>The cape is east of the warehouses.</span></p><p class="say"><b>Report</b><span>The way is open. We must stop the captain before he sets sail.</span></p>
+</article>
+<article id="en-church_37"><h3>37. The Captain&#x27;s Confession <small>Level 80</small></h3><p class="goal">Selvar Region, Pirate King&#x27;s Cape: Pirate Captain 1</p>
+<p class="say"><b>Quest</b><span>The pirate captain is waiting for a ship at the tip of the cape. He alone knows where the gem went. Please stop him.</span></p><p class="say"><b>Accept</b><span>His blade is fast. Do not let your guard down.</span></p><p class="say"><b>Report</b><span>The answer was in the captain&#x27;s letter. The Mercenaries bought the gem back and moved it to the center. Now all three gems will gather there.</span></p>
+</article>
+</details>
+<details class="spoil"><summary>Show the final chapters and the ending<small>Reveals the traitor and the ending</small></summary>
+<div class="foe"><img loading="lazy" width="300" height="300" alt="High Priest Servan" src="img/story_church.jpg"><div><p><b>Final opponent</b> High Priest Servan</p><p>He declared himself Holy King and executed the faithful who opposed him.</p><p><b>Hidden clues</b></p><ul><li><a href="#en-church_21">Quest 21</a> The gem was taken by the Church, not entrusted to it by the king</li><li><a href="#en-church_24">Quest 24</a> The Heresiarch&#x27;s last words: stop the one who would wear the crown</li><li><a href="#en-church_35">Quest 35</a> The High Priest tried to buy the gem with the pilgrims&#x27; offerings</li><li><a href="#en-church_39">Quest 39</a> A coronation prepared without saying for whom</li></ul></div></div>
+<details class="chap" open><summary>Chapter 7. The Old Capital: The Crown Restored</summary>
+<article id="en-church_38"><h3>38. The Royal Army&#x27;s Gem <small>Level 82</small></h3><p class="goal">Old Capital: capture King&#x27;s Fountain, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>This is the old capital, where the First King received his crown. The Royal Army holds the western streets. Advance to the King&#x27;s Fountain and bring back the gem they carry.</span></p><p class="say"><b>Accept</b><span>Knights guard the gem. Go forward with your brothers.</span></p><p class="say"><b>Report</b><span>It is a gem from the crown without question. Now we hold two. The last is with the Mercenaries.</span></p>
+</article>
+<article id="en-church_39"><h3>39. A Prayer in the Coronation Hall <small>Level 90</small></h3><p class="goal">Old Capital: capture Royal Market, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>The Mercenaries have taken the ground the Royal Army left. Advance past the Coronation Hall to the Royal Market.</span></p><p class="say"><b>Accept</b><span>The crown was raised before God in that hall. We cannot let it be defiled.</span></p><p class="say"><b>Report</b><span>We prayed in the Coronation Hall again. The Mercenaries have gathered at the Guard Tower. But the High Priest has ordered a coronation to be prepared. He did not say whose.</span></p>
+</article>
+<article id="en-church_40"><h3>40. The Crown God Chose <small>Level 98</small></h3><p class="goal">Old Capital: capture Guard Tower, defeat the enemy commander (1)</p>
+<p class="say"><b>Quest</b><span>The Mercenary warlord is at the Guard Tower with the last gem. Defeat him and the crown is whole. Every holy knight will follow you.</span></p><p class="say"><b>Accept</b><span>God&#x27;s will goes with your every step.</span></p><p class="say"><b>Report</b><span>The three gems are back in the crown. But the High Priest crowned himself and claimed the title of Holy King. The priests who said it was not God&#x27;s will were executed. You too have been declared a heretic.</span></p>
+</article>
+<article><h3>After the Betrayal <small>On returning to your faction's city</small></h3><p class="say"><b>Line</b><span>The false Holy King has branded you a heretic. The paladins await you at the camp in the old capital.</span></p></article>
+</details>
+<details class="chap" open><summary>Chapter 8. Duel for the Throne</summary>
+<article id="en-church_41"><h3>41. The Imprisoned Priests <small>Level 98</small></h3><p class="goal">Old Capital, Old City Wall: Gargoyle 12</p>
+<p class="say"><b>Quest</b><span>The priests who opposed the High Priest are held at the Old Ramparts. Gargoyles woken by the gems guard them. Defeat 12 and free the priests.</span></p><p class="say"><b>Accept</b><span>One of them has read the Heresiarch&#x27;s records. He will tell us the truth.</span></p><p class="say"><b>Report</b><span>The priests have all testified. The Heresiarch was no heretic. He was a teacher, cast out for trying to keep his pupil from the crown. The paladins who heard the truth now stand with you.</span></p>
+</article>
+<article id="en-church_42"><h3>42. The Silent Guard <small>Level 98</small></h3><p class="goal">Old Capital, Palace Garden: The King&#x27;s Guard 10</p>
+<p class="say"><b>Quest</b><span>The false Holy King sits on the throne in the Palace Garden. His guards lost their minds to the gems and protect him in silence. Defeat 10 and set their souls free.</span></p><p class="say"><b>Accept</b><span>Not even prayer reaches them. Do not fight too many at once.</span></p><p class="say"><b>Report</b><span>Their souls are at peace. The way to the throne is open. The false Holy King awaits you.</span></p>
+</article>
+<article id="en-church_43"><h3>43. The False Holy King <small>Level 99</small></h3><p class="goal">Old Capital, Palace Garden: False King Servan 1</p>
+<p class="say"><b>Quest</b><span>Servan is no longer our High Priest. He is a tyrant who will draw on the three gems one after another. The paladins who once served him now pray for your victory. Please end this.</span></p><p class="say"><b>Accept</b><span>He waits before the throne in the Palace Garden. Bring your best gear and every potion you can.</span></p><p class="say"><b>Report</b><span>When Servan fell, the gems went dark. But when you lifted the crown, all three shone again. He crowned himself, but you were crowned by us all. Your Holy Majesty, lead Valtren.</span></p>
+<p class="rank">Promoted: Holy King (rank 10)</p>
+</article>
+</details><details class="chap" open><summary>Ending</summary><article>
+<p>All three gems are back in the crown. The name Valtren has found its meaning again.</p>
+<p>Prayers rang through the Coronation Hall again. The new Holy King of Valtren is the hero.</p>
+<p>The fighting at the border has ended, and merchant wagons are on the road again. Spring has come to Millen.</p>
+<p>The wandering mercenary who was never paid now owns the crown. The story of the hero goes on.</p>
+<p class="say"><b>After</b><span>Your Holy Majesty, prayers ring out across Valtren again. If anyone covets the old capital again, please lead us.</span></p></article></details>
+<article><h3>Gem Powers in the Duel</h3><table><tr><th>Opponent&#x27;s HP</th><th>Gem</th><th>Effect</th></tr><tr><td>Below 75%</td><td>Guard</td><td>Takes less damage</td></tr><tr><td>Below 50%</td><td>Rage</td><td>Stronger, faster attacks</td></tr><tr><td>Below 25%</td><td>Life</td><td>Two guards rise</td></tr></table></article></details></section>
+<section id="en-merc"><h2>Mercenary Band</h2><p class="ranks"><b>Ranks</b> Apprentice Mercenary → Mercenary → Veteran Mercenary → Lead Mercenary → Vanguard Captain → Centurion → Mercenary Captain → Vice Commander → Commander</p>
+<details class="chap" open><summary>Chapter 1. Millen: The First Quest</summary>
+<article id="en-merc_1"><h3>1. Forest Road Wolves <small>Level 1</small></h3><p class="goal">Millen Region, Northern Forest: Wolf 5</p>
+<p class="say"><b>Quest</b><span>Too many wolves on the forest road, and the merchants can&#x27;t pass. Nothing complicated. Kill the wolves, take the money, done.</span></p><p class="say"><b>Accept</b><span>I like that. Come back alive and I&#x27;ll have more work for you.</span></p><p class="say"><b>Report</b><span>Done already? Good work. Here&#x27;s your pay. Ever think of working with us for good?</span></p>
+</article>
+<article><h3>Joining the Faction</h3><p class="say"><b>Offer</b><span>Want to join our company? You can leave whenever you like, even after you make lead mercenary.</span></p><p class="say"><b>Join</b><span>Good, you are one of us now. The more you work, the higher you climb.</span></p></article>
+<article id="en-merc_2"><h3>2. Supper for the Caravan <small>Level 5</small></h3><p class="goal">Millen Region, Plains: Boar 6</p>
+<p class="say"><b>Quest</b><span>A caravan wants meat and pays well. Bring down 6 boars on the Plains.</span></p><p class="say"><b>Accept</b><span>Easy work, but stay sharp.</span></p><p class="say"><b>Report</b><span>Nice. Here is your share. We always settle up.</span></p>
+</article>
+<article id="en-merc_3"><h3>3. Toll Collectors <small>Level 8</small></h3><p class="goal">Millen Region, Mountain Pass: Bandit 7</p>
+<p class="say"><b>Quest</b><span>Bandits are charging tolls on the mountain pass. That is our business. Defeat 7.</span></p><p class="say"><b>Accept</b><span>Keep whatever they took.</span></p><p class="say"><b>Report</b><span>The pass is quiet now. Even the captain asked your name.</span></p>
+<p class="rank">Promoted: Mercenary (rank 2)</p>
+</article>
+<article id="en-merc_4"><h3>4. Black Forest Hunt <small>Level 12</small></h3><p class="goal">Millen Region, Black Forest: Black Wolf 8</p>
+<p class="say"><b>Quest</b><span>A client wants black wolf pelts. Defeat 8 in the Black Forest.</span></p><p class="say"><b>Accept</b><span>It is deep in there, so bring plenty of potions.</span></p><p class="say"><b>Report</b><span>Fine pelts. Odd, though: the client cared more about something lost in the forest.</span></p>
+</article>
+<article id="en-merc_5"><h3>5. Rocky Mountain Escort <small>Level 16</small></h3><p class="goal">Millen Region, Rocky Mountains: Mountain Lion 8</p>
+<p class="say"><b>Quest</b><span>We are escorting a client over the Rocky Mountain. Defeat 8 mountain lions first.</span></p><p class="say"><b>Accept</b><span>Forget the client&#x27;s face. That is the rule.</span></p><p class="say"><b>Report</b><span>The client left us a rumor. The crown&#x27;s gems are gone. Sounds expensive, right? You are a Skilled Mercenary now, so you have earned the right to hear it.</span></p>
+<p class="rank">Promoted: Veteran Mercenary (rank 3)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 2. Karnon: Choosing a Faction</summary>
+<article id="en-merc_6"><h3>6. A Debt in Harben <small>Level 21</small></h3><p class="goal">Harben Region, Harben Fields: Bandit Archer 8</p>
+<p class="say"><b>Quest</b><span>Archers in the Harben Fields stole our cargo. Defeat 8 and get it back.</span></p><p class="say"><b>Accept</b><span>Follow the eastern road and you will reach Harben.</span></p><p class="say"><b>Report</b><span>The ledger says our storehouse has a stone much like the crown&#x27;s. You are a lead mercenary now. See you in Karnon.</span></p>
+<p class="rank">Promoted: Lead Mercenary (rank 4)</p>
+</article>
+<article><h3>Choosing a Faction <small>Karnon. Once you choose, you cannot change factions</small></h3><p class="say"><b>Offer</b><span>So you are that lead mercenary. The vanguard captain post is open. But once you sign this contract, there is no leaving.</span></p><p class="say"><b>Oath</b><span>Good, it is signed. From now on people will step aside at your name.</span></p><p class="rank">Promoted: Vanguard Captain (rank 5)</p></article>
+<article id="en-merc_7"><h3>7. Silver Transport <small>Level 30</small></h3><p class="goal">Karnon Region, Mine Fields: Bandit Archer 9</p>
+<p class="say"><b>Quest</b><span>We have to move the miners&#x27; wages, but archers block the road. Defeat 9 in the Mine Fields.</span></p><p class="say"><b>Accept</b><span>Do not count the boxes. We already counted them three times.</span></p><p class="say"><b>Report</b><span>Not a coin missing. That is what I expect from a vanguard captain.</span></p>
+</article>
+<article id="en-merc_8"><h3>8. The Night Wagon <small>Level 32</small></h3><p class="goal">Karnon Region, Pine Forest: Bear 9</p>
+<p class="say"><b>Quest</b><span>One of our wagons crosses the Pine Forest every night. Clear 9 bears off the road.</span></p><p class="say"><b>Accept</b><span>Only the commander knows what it carries.</span></p><p class="say"><b>Report</b><span>The wagon got through. The Royal Army seems to have noticed, so we will change routes for a while.</span></p>
+</article>
+<article id="en-merc_9"><h3>9. Golem Cores <small>Level 34</small></h3><p class="goal">Karnon Region, Old Mines: Rock Golem 9</p>
+<p class="say"><b>Quest</b><span>A customer pays well for golem cores. Defeat 9 in the Old Mines and bring them back.</span></p><p class="say"><b>Accept</b><span>The core sits inside the chest. Try not to break it.</span></p><p class="say"><b>Report</b><span>The cores glow just like the stone in our storehouse. I need to tell the commander right away.</span></p>
+</article>
+<article id="en-merc_10"><h3>10. The Way to the Canyon <small>Level 36</small></h3><p class="goal">Karnon Region, Iron Range: Mountain Lion 10</p>
+<p class="say"><b>Quest</b><span>There is a big job in the Red Canyon. Defeat 10 mountain lions in the Iron Range and open a way through.</span></p><p class="say"><b>Accept</b><span>After this one you can rest for a while.</span></p><p class="say"><b>Report</b><span>The way is open. The Royal Army is moving on the canyon too. I will call soon, so stay close.</span></p>
+</article>
+<article id="en-merc_11"><h3>11. Lions of the Red Plain <small>Level 38</small></h3><p class="goal">Red Canyon, Red Plain: Mountain Lion 10</p>
+<p class="say"><b>Quest</b><span>Good, you made it. One job before we fight the Royal Army. Lions on the Red Plain keep our supply wagons out. Defeat 10 of them.</span></p><p class="say"><b>Accept</b><span>The plain is north and south of the camp.</span></p><p class="say"><b>Report</b><span>The wagons are in. Now we can fight on a full stomach. Oh, and the chief is giving you a company of your own. Congratulations, Centurion.</span></p>
+<p class="rank">Promoted: Centurion (rank 6)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 3. The First Battleground</summary>
+<article id="en-merc_12"><h3>12. Take the Canyon Mouth <small>Level 39</small></h3><p class="goal">Red Canyon: capture Canyon Mouth, defeat 6 enemies</p>
+<p class="say"><b>Quest</b><span>Our first target is the Canyon Mouth. Go with our crew, drive out the Royal Army and raise our banner.</span></p><p class="say"><b>Accept</b><span>We need more people inside the post than they have to take it.</span></p><p class="say"><b>Report</b><span>Our banner is up. A good start.</span></p>
+</article>
+<article id="en-merc_13"><h3>13. Take the Dry Well <small>Level 41</small></h3><p class="goal">Red Canyon: capture Dry Well, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>The Royal Army is guarding a well with no water. That means they hid something. Take it from them.</span></p><p class="say"><b>Accept</b><span>They keep sending more men. Do not drag it out.</span></p><p class="say"><b>Report</b><span>We pulled a Royal Army chest out of the well. It was empty, but the inside was still warm.</span></p>
+</article>
+<article id="en-merc_14"><h3>14. Take the Stone Arch <small>Level 43</small></h3><p class="goal">Red Canyon: capture Stone Arch, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>The Stone Arch is the middle of the canyon. Hold it and you see both roads. Drive the Royal Army out.</span></p><p class="say"><b>Accept</b><span>Do not get surrounded. The dead do not get paid.</span></p><p class="say"><b>Report</b><span>The arch is ours! The captain is buying drinks.</span></p>
+</article>
+<article id="en-merc_15"><h3>15. Retake the Arch <small>Level 44</small></h3><p class="goal">Red Canyon: capture Stone Arch, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>The Royal Army retook the arch overnight. We were drinking, so there it is. Go and win it back.</span></p><p class="say"><b>Accept</b><span>They will be ready for us this time.</span></p><p class="say"><b>Report</b><span>We have it back. A prisoner says the Royal Army is looking for a wagon that carried a gem.</span></p>
+</article>
+<article id="en-merc_16"><h3>16. Take the Lost Wagons <small>Level 46</small></h3><p class="goal">Red Canyon: capture Lost Wagons, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>Those wagons lie abandoned past the arch. We must search them before the Royal Army does. Take the post.</span></p><p class="say"><b>Accept</b><span>Past the arch is Royal Army land. Check your potions.</span></p><p class="say"><b>Report</b><span>The wagon floor has the same marks as the stone in our storehouse. It was the lost patrol that moved the gem.</span></p>
+</article>
+<article id="en-merc_17"><h3>17. Take the Red Pass <small>Level 48</small></h3><p class="goal">Red Canyon: capture Red Pass, defeat the enemy commander (1)</p>
+<p class="say"><b>Quest</b><span>This is the last post. Take the Red Pass and the canyon is ours.</span></p><p class="say"><b>Accept</b><span>Stay out of the Royal Army camp. Elite guards hold it.</span></p><p class="say"><b>Report</b><span>You did it! The Red Canyon is ours. The chief made you a Mercenary Captain. The Royal Army will be back, so drop by often.</span></p>
+<p class="rank">Promoted: Mercenary Captain (rank 7)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 4. The Faction&#x27;s City</summary>
+<article id="en-merc_18"><h3>18. Lions of the Red Waste <small>Level 50</small></h3><p class="goal">Brangar Region, Red Waste: Mountain Lion 10</p>
+<p class="say"><b>Quest</b><span>Welcome to Brangar. I am the Captain. The caravans can&#x27;t get in because of mountain lions. Defeat 10 in the Red Waste.</span></p><p class="say"><b>Accept</b><span>The waste is east of the gate. Follow the road and you&#x27;ll meet them soon enough.</span></p><p class="say"><b>Report</b><span>The caravans are in. Drinks are on me tonight.</span></p>
+</article>
+<article id="en-merc_19"><h3>19. Eyes on the Storehouse <small>Level 51</small></h3><p class="goal">Brangar Region, Red Waste: Bandit 10</p>
+<p class="say"><b>Quest</b><span>Someone is watching our storehouse, and they&#x27;re no ordinary bandits. Defeat 10 in the waste and find out who sent them.</span></p><p class="say"><b>Accept</b><span>Let them go and they&#x27;ll only come back. Finish it.</span></p><p class="say"><b>Report</b><span>They were paid in royal gold. So the kingdom also knows the stone in our storehouse is a real gem.</span></p>
+</article>
+<article id="en-merc_20"><h3>20. Lizardmen of the Ravine <small>Level 52</small></h3><p class="goal">Brangar Region, Lizard Ravine: Lizardman 10</p>
+<p class="say"><b>Quest</b><span>We need a new place to hide the gem. Lizard Ravine would do, but it&#x27;s taken. Defeat 10 lizardmen.</span></p><p class="say"><b>Accept</b><span>The ravine is at the north and south ends of the waste. Their spears are long, so mind your distance.</span></p><p class="say"><b>Report</b><span>You cleared one of the caves. But someone had already been there?</span></p>
+</article>
+<article id="en-merc_21"><h3>21. Snakes at the Cave <small>Level 54</small></h3><p class="goal">Brangar Region, Lizard Ravine: Swamp Snake 11</p>
+<p class="say"><b>Quest</b><span>Somebody let snakes loose at the cave. Defeat 11 and take a look inside.</span></p><p class="say"><b>Accept</b><span>If you&#x27;re bitten, drink a potion right away. I&#x27;ve seen plenty die trying to tough it out.</span></p><p class="say"><b>Report</b><span>You found our Vice Commander&#x27;s dagger in the cave? So he was trying to sell the gem.</span></p>
+</article>
+<article id="en-merc_22"><h3>22. Flight to the Plateau <small>Level 55</small></h3><p class="goal">Brangar Region, Ogre Plateau: Ogre 11</p>
+<p class="say"><b>Quest</b><span>The Vice Commander fled to Ogre Plateau. They say he paid the ogres to hide him. Defeat 11 and find him.</span></p><p class="say"><b>Accept</b><span>The plateau is west of the city. When the club goes up, step back.</span></p><p class="say"><b>Report</b><span>The vice commander was already dead? Must have been the ogres. A sword wound, you say? You saw it wrong. What matters is the key he had.</span></p>
+</article>
+<article id="en-merc_23"><h3>23. Chasing the Key <small>Level 56</small></h3><p class="goal">Brangar Region, Black Crags: Werewolf 11</p>
+<p class="say"><b>Quest</b><span>The storehouse key went to the Ogre Chieftain. Werewolves hold the Black Crags where he lives. Defeat 11.</span></p><p class="say"><b>Accept</b><span>They see well in the dark. Don&#x27;t bother sneaking.</span></p><p class="say"><b>Report</b><span>The way is open. The Chieftain is next.</span></p>
+</article>
+<article id="en-merc_24"><h3>24. The Ogre Chieftain <small>Level 58</small></h3><p class="goal">Brangar Region, Black Crags: The Ogre Chieftain 1</p>
+<p class="say"><b>Quest</b><span>The Ogre Chieftain wears the key around his neck. Take it back in our name. When it&#x27;s done, you&#x27;re my right hand.</span></p><p class="say"><b>Accept</b><span>He&#x27;s as slow as he is big. Fight as if you can&#x27;t afford a single hit.</span></p><p class="say"><b>Report</b><span>You got the key back! From today you are vice commander. Just do not go digging into things like the last one did. Word is the Church is taking a gem to the Burnt Forest. Our turn to take it.</span></p>
+<p class="rank">Promoted: Vice Commander (rank 8)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 5. The Second Battleground</summary>
+<article id="en-merc_25"><h3>25. The Walking Trees <small>Level 58</small></h3><p class="goal">Burnt Forest, Ashen Woods: Charwood Sentinel 10</p>
+<p class="say"><b>Quest</b><span>There you are. The Church carried a gem into this forest, but charred trees are walking around and our wagons can&#x27;t move. Defeat 10 of them.</span></p><p class="say"><b>Accept</b><span>The Ashen Woods are north and south of camp.</span></p><p class="say"><b>Report</b><span>The road is clear. Never thought we&#x27;d be fighting trees.</span></p>
+</article>
+<article id="en-merc_26"><h3>26. Take the Catapult <small>Level 59</small></h3><p class="goal">Burnt Forest: capture Broken Catapult, defeat 6 enemies</p>
+<p class="say"><b>Quest</b><span>The Church broke our catapult. Let&#x27;s take that spot back first. Go with the soldiers and raise our banner.</span></p><p class="say"><b>Accept</b><span>The catapult is useless, but the spot is good. Make sure you take it.</span></p><p class="say"><b>Report</b><span>Good, that&#x27;s our first post. We&#x27;ll bill the Church for repairs.</span></p>
+</article>
+<article id="en-merc_27"><h3>27. Take the Stream <small>Level 61</small></h3><p class="goal">Burnt Forest: capture Black Stream, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>We have to cross the Black Stream to chase the Church. Drive off whoever guards the crossing.</span></p><p class="say"><b>Accept</b><span>Don&#x27;t drink from the stream. The ash will upset your stomach.</span></p><p class="say"><b>Report</b><span>There are Order wagon tracks by the stream. They were hauling something heavy.</span></p>
+</article>
+<article id="en-merc_28"><h3>28. Take the Village <small>Level 63</small></h3><p class="goal">Burnt Forest: capture Burnt Village, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>The Church has gathered in the Burnt Village. It&#x27;s the middle of the forest, so both roads are ours if we take it.</span></p><p class="say"><b>Accept</b><span>Careful not to get surrounded among the ruined houses.</span></p><p class="say"><b>Report</b><span>The village is ours! The Church left in such a hurry they forgot their prayer books.</span></p>
+</article>
+<article id="en-merc_29"><h3>29. Win Back the Village <small>Level 64</small></h3><p class="goal">Burnt Forest: capture Burnt Village, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>The Church took the village back last night. There must have been something important in those prayer books. Go win it back.</span></p><p class="say"><b>Accept</b><span>Inquisitors came this time, I hear. They&#x27;re no pushovers.</span></p><p class="say"><b>Report</b><span>Nice work. The prayer book named where they hid the gem. The Charcoal Kilns.</span></p>
+</article>
+<article id="en-merc_30"><h3>30. Take the Kilns <small>Level 66</small></h3><p class="goal">Burnt Forest: capture Charcoal Kilns, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>We need to search the kilns. Take the post first if we want to open them before the Church does.</span></p><p class="say"><b>Accept</b><span>From here on it&#x27;s Order land. Check your potions.</span></p><p class="say"><b>Report</b><span>There was an empty case in the kiln. We&#x27;re one step behind. They must have fled toward the hill.</span></p>
+</article>
+<article id="en-merc_31"><h3>31. Take the Hill <small>Level 68</small></h3><p class="goal">Burnt Forest: capture Ash Hill, defeat the enemy commander (1)</p>
+<p class="say"><b>Quest</b><span>This is the last one. An Order warlord is holding Ash Hill. Bring them down and make this forest ours.</span></p><p class="say"><b>Accept</b><span>Don&#x27;t go into the Church&#x27;s camp. Elite guards protect it.</span></p><p class="say"><b>Report</b><span>The Burnt Forest is ours! And the chief says to call him the Mercenary King from now on. So the title of chief is yours. A bit odd, but congratulations. Word is the gem went to the center.</span></p>
+<p class="rank">Promoted: Commander (rank 9)</p>
+</article>
+</details>
+<details class="chap"><summary>Chapter 6. Rosel and Selvar: The Gem Lost at Sea</summary>
+<article id="en-merc_32"><h3>32. Hands Off Our Cargo <small>Level 69</small></h3><p class="goal">Rosel Region, Wreck Coast: Pirate 11</p>
+<p class="say"><b>Quest</b><span>Long way to Rosel, huh? The story about the center was a rumor we spread. The real cargo went by ship and sank off this coast. Pirates are digging through our stuff, so take out 11 of them.</span></p><p class="say"><b>Accept</b><span>The coast is at the west end of the city. Just follow the shore road.</span></p><p class="say"><b>Report</b><span>We got some of the cargo back. But the most important chest is missing.</span></p>
+</article>
+<article id="en-merc_33"><h3>33. Why It Sank <small>Level 71</small></h3><p class="goal">Rosel Region, Salt Marsh: Claw Beast 11</p>
+<p class="say"><b>Quest</b><span>I need to know why a good ship went down. A sailor says a claw smashed it. There are things like that in the Salt Marsh, so take out 11 and check.</span></p><p class="say"><b>Accept</b><span>The marsh is east of the city. Aim for the gaps in the shell.</span></p><p class="say"><b>Report</b><span>So it was true. That means something much bigger is out in the sea.</span></p>
+</article>
+<article id="en-merc_34"><h3>34. Payback for Our Ship <small>Level 74</small></h3><p class="goal">Rosel Region, Wreck Coast: Giant Claw 1</p>
+<p class="say"><b>Quest</b><span>The Giant Claw has come ashore. Time to collect for our ship. Bring it down and find the chest.</span></p><p class="say"><b>Accept</b><span>West end of the coast. Bring plenty of potions.</span></p><p class="say"><b>Report</b><span>You found the chest, but it was empty? That was the pirate captain. Someone saw his ship heading for Selvar.</span></p>
+</article>
+<article id="en-merc_35"><h3>35. Stolen Goods in the Warehouse <small>Level 75</small></h3><p class="goal">Selvar Region, Abandoned Warehouses: Pirate 12</p>
+<p class="say"><b>Quest</b><span>Welcome to Selvar. Everything stolen around here ends up in the Abandoned Warehouses. Take out 12 pirates and find our goods.</span></p><p class="say"><b>Accept</b><span>The warehouses are east of the city.</span></p><p class="say"><b>Report</b><span>No gem, just a ledger. The Royal Army and the Church were outbidding each other. But the seller&#x27;s name has our mark on it. Someone among us told the pirates which way the ship would sail.</span></p>
+</article>
+<article id="en-merc_36"><h3>36. Guards Bought with Gold <small>Level 78</small></h3><p class="goal">Selvar Region, Pirate King&#x27;s Cape: Ogre 12</p>
+<p class="say"><b>Quest</b><span>The pirate captain is hiding on the Pirate King&#x27;s Cape. He paid ogres to guard him. Take out 12 of them and open the road.</span></p><p class="say"><b>Accept</b><span>The cape is east of the warehouses.</span></p><p class="say"><b>Report</b><span>Nice work. Guards bought with gold never last. Except us, of course.</span></p>
+</article>
+<article id="en-merc_37"><h3>37. Last Deal with the Captain <small>Level 80</small></h3><p class="goal">Selvar Region, Pirate King&#x27;s Cape: Pirate Captain 1</p>
+<p class="say"><b>Quest</b><span>The pirate captain wants to sell the gem back to us for ten ships. We do not have that kind of money, so close the deal for us. With a blade.</span></p><p class="say"><b>Accept</b><span>He is at the tip of the cape. His blade is fast, so be careful.</span></p><p class="say"><b>Report</b><span>We got the gem back! But the Mercenary King took it straight to the center. When I said we should find the traitor, he pretended not to hear. The Royal Army and the Church are heading there too.</span></p>
+</article>
+</details>
+<details class="spoil"><summary>Show the final chapters and the ending<small>Reveals the traitor and the ending</small></summary>
+<div class="foe"><img loading="lazy" width="300" height="300" alt="Gregor, the Former Commander" src="img/story_merc.jpg"><div><p><b>Final opponent</b> Gregor, the Former Commander</p><p>He sold out his own comrades to keep the crown for himself.</p><p><b>Hidden clues</b></p><ul><li><a href="#en-merc_22">Quest 22</a> The blade marks left on the Vice Commander&#x27;s body</li><li><a href="#en-merc_31">Quest 31</a> A commander who tells everyone to call him the Mercenary King</li><li><a href="#en-merc_35">Quest 35</a> The Mercenary Band&#x27;s mark left in the ledger</li><li><a href="#en-merc_39">Quest 39</a> A Mercenary King who will not answer when asked to share the spoils</li></ul></div></div>
+<details class="chap" open><summary>Chapter 7. The Old Capital: The Crown Restored</summary>
+<article id="en-merc_38"><h3>38. The Church&#x27;s Gem Box <small>Level 82</small></h3><p class="goal">Old Capital: capture King&#x27;s Fountain, defeat 8 enemies</p>
+<p class="say"><b>Quest</b><span>This is the old capital. The Church grabbed the western streets first. Push in to the King&#x27;s Fountain and bring me the gem they&#x27;ve got.</span></p><p class="say"><b>Accept</b><span>Holy knights are guarding it. Take our people with you.</span></p><p class="say"><b>Report</b><span>Wow, it&#x27;s the real thing. That makes two for us. One more and this country is ours.</span></p>
+</article>
+<article id="en-merc_39"><h3>39. The Coronation Hall Is Ours <small>Level 90</small></h3><p class="goal">Old Capital: capture Royal Market, defeat 10 enemies</p>
+<p class="say"><b>Quest</b><span>Now that the Church is out, the Royal Army is blocking the Coronation Hall. Push through it and drive them back to the Royal Market.</span></p><p class="say"><b>Accept</b><span>The Royal Army only comes straight at you. Stay calm and take them one at a time.</span></p><p class="say"><b>Report</b><span>Our flag is up in the Coronation Hall. The Mercenary King sat on the throne and will not get up. He does not even answer when we ask about our shares. The Royal Army fell back to the Guard Tower.</span></p>
+</article>
+<article id="en-merc_40"><h3>40. A Crown for a Mercenary <small>Level 98</small></h3><p class="goal">Old Capital: capture Guard Tower, defeat the enemy commander (1)</p>
+<p class="say"><b>Quest</b><span>The Royal Army warlord is at the Guard Tower with the last gem. Take him down and it&#x27;s over. The Mercenary King says he will wait in the back. You lead again, chief.</span></p><p class="say"><b>Accept</b><span>The pay is a whole country. You&#x27;ll never see a bigger job.</span></p><p class="say"><b>Report</b><span>All three gems are in, but the Mercenary King kept the crown for himself! He sold off everyone who asked for a share. He is the one who sold the ship&#x27;s route too. Now there is a bounty on your head, chief.</span></p>
+</article>
+<article><h3>After the Betrayal <small>On returning to your faction's city</small></h3><p class="say"><b>Line</b><span>The Mercenary King put a bounty on your head. Go to the camp in the old capital. Everyone is waiting for you there, chief.</span></p></article>
+</details>
+<details class="chap" open><summary>Chapter 8. Duel for the Throne</summary>
+<article id="en-merc_41"><h3>41. The Vice Commander&#x27;s Last Letter <small>Level 98</small></h3><p class="goal">Old Capital, Old City Wall: Gargoyle 12</p>
+<p class="say"><b>Quest</b><span>The dead vice commander hid a letter at the Old Ramparts. The Mercenary King knows, and woke gargoyles to guard it. Defeat 12 and bring the letter. We need proof to win the others over.</span></p><p class="say"><b>Accept</b><span>Remember the sword wound back in Brangar? You did not see it wrong.</span></p><p class="say"><b>Report</b><span>The vice commander was no traitor. He found out the Mercenary King was selling his own people, tried to hide the gem, and died for it. I read the letter aloud and everyone is with you. We always honor a contract. Except with someone who sells his friends.</span></p>
+</article>
+<article id="en-merc_42"><h3>42. A Guard Bought with Gold <small>Level 98</small></h3><p class="goal">Old Capital, Palace Garden: The King&#x27;s Guard 10</p>
+<p class="say"><b>Quest</b><span>The Mercenary King is holed up at the throne in the Palace Garden. He bought a guard with our shares and fed them the gems&#x27; power. Defeat 10 and clear the way.</span></p><p class="say"><b>Accept</b><span>They do not feel a thing when hit. Do not take on too many at once.</span></p><p class="say"><b>Report</b><span>The way is open. I told you hired guards never last. Now the Mercenary King is alone.</span></p>
+</article>
+<article id="en-merc_43"><h3>43. The Last Contract <small>Level 99</small></h3><p class="goal">Old Capital, Palace Garden: Gregor the Mercenary King 1</p>
+<p class="say"><b>Quest</b><span>The client is the whole company. The target is Gregor, the Mercenary King. He will draw on the three gems one after another. The pay is a kingdom. There will never be a bigger job. You will take it, right, chief?</span></p><p class="say"><b>Accept</b><span>He is before the throne in the Palace Garden. Take all your gear and potions.</span></p><p class="say"><b>Report</b><span>When Gregor fell, the gems went out. But when you picked up the crown, all three lit up again. He wanted it all for himself, but you were chosen by all of us. This crown is yours. Long live the Mercenary King!</span></p>
+<p class="rank">Promoted: Mercenary King (rank 10)</p>
+</article>
+</details><details class="chap" open><summary>Ending</summary><article>
+<p>All three gems are back in the crown. The name Valtren has found its meaning again.</p>
+<p>The mercenaries raised their cups before the throne. The new Mercenary King of Valtren is the hero.</p>
+<p>The fighting at the border has ended, and merchant wagons are on the road again. Spring has come to Millen.</p>
+<p>The wandering mercenary who was never paid now owns the crown. The story of the hero goes on.</p>
+<p class="say"><b>After</b><span>Hey, Mercenary King. You have not forgotten us now that you wear a crown, have you? If anyone goes after the old capital again, we stop them together.</span></p></article></details>
+<article><h3>Gem Powers in the Duel</h3><table><tr><th>Opponent&#x27;s HP</th><th>Gem</th><th>Effect</th></tr><tr><td>Below 75%</td><td>Guard</td><td>Takes less damage</td></tr><tr><td>Below 50%</td><td>Rage</td><td>Stronger, faster attacks</td></tr><tr><td>Below 25%</td><td>Life</td><td>Two guards rise</td></tr></table></article></details></section>
+</div>
+<footer><p>&copy; 2026 <a href="../">HappyLucky</a></p></footer>
+</div>
+<script>
+  function setLang(l){
+    document.body.setAttribute('data-lang', l);
+    document.documentElement.lang = l;
+    document.getElementById('b-ko').classList.toggle('on', l === 'ko');
+    document.getElementById('b-en').classList.toggle('on', l === 'en');
+    try { localStorage.setItem('lang', l); } catch(e){}
+  }
+  // 접힌 장 안의 의뢰로 가는 링크: 감싼 details 를 먼저 연다
+  function reveal(){
+    var t = document.getElementById(location.hash.slice(1)); if (!t) return;
+    for (var d = t.closest('details'); d; d = d.parentElement.closest('details')) d.open = true;
+    t.scrollIntoView();
+  }
+  (function(){
+    var l = (location.hash.match(/^#(ko|en)(-|$)/) || [])[1] || null;
+    if (!l) { try { l = localStorage.getItem('lang'); } catch(e){} }
+    if (!l) l = /^ko/i.test(navigator.language || '') ? 'ko' : 'en';
+    setLang(l); reveal();
+    window.addEventListener('hashchange', reveal);
+  })();
+</script>
+<script src="../stars.js"></script>
+</body>
+</html>
