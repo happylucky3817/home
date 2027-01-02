@@ -23,45 +23,53 @@
     "ko": [
       {
         "title": "전투와 의뢰",
-        "text": "직접 이동하고 적을 골라 공격하고 스킬을 사용합니다. 먼 의뢰 장소로 이동하거나 반복 사냥을 할 때는 자동 기능을 켤 수 있습니다."
+        "text": "직접 이동하고 적을 골라 공격하고 스킬을 사용합니다. 먼 의뢰 장소로 이동하거나 반복 사냥을 할 때는 자동 기능을 켤 수 있습니다. 물약과 주문서는 슬롯 10칸에 원하는 대로 담습니다."
       },
       {
         "title": "세력 선택",
-        "text": "왕국군, 교단, 용병단의 의뢰를 하며 명성을 쌓습니다. 카르논에서 한 세력을 결정하면 바꿀 수 없으며, 공을 세우면 직급이 오릅니다."
+        "text": "왕국군, 교단, 용병단의 의뢰를 하며 명성을 쌓습니다. 카르논에서 한 세력을 결정하면 바꿀 수 없으며, 공을 세우면 계급이 오릅니다. 세력마다 이야기와 결말이 다릅니다."
       },
       {
         "title": "점령전",
-        "text": "끊어진 다리와 붉은 협곡에서 거점 5곳을 두고 싸웁니다. 거점을 모두 점령하면 왕국 지도에 세력의 깃발이 표시됩니다."
+        "text": "끊어진 다리와 붉은 협곡에서 시작해 불탄 숲, 옛 왕도까지 이어지는 요새 점령전입니다. 아군 병사와 함께 싸우고, 요새를 모두 점령하면 왕국 지도에 세력의 깃발이 표시됩니다."
       },
       {
         "title": "장비와 강화",
-        "text": "일반부터 유니크까지 6개 등급의 장비가 있습니다. 두루마리로 무기와 방어구를 강화하고, 장검과 양손검 중 맞는 무기를 고릅니다."
+        "text": "일반, 고급, 희귀, 영웅, 전설, 신화의 6개 등급이 있습니다. 무기와 방어구는 종류마다 모양과 특성이 다르고, 신화 무기에는 고유한 효과가 있습니다. 주문서로 장비를 강화합니다."
+      },
+      {
+        "title": "무기별 스킬",
+        "text": "장검은 연속 베기, 돌진, 수호의 방패, 찌르기, 반격 태세를, 양손검은 강타, 회전 베기, 전투 함성, 돌격 베기, 처형을 사용합니다. 무기마다 스킬 4개를 골라 슬롯에 담습니다."
       },
       {
         "title": "지역과 던전",
-        "text": "시작 마을 밀렌, 분수가 있는 도시 하르벤, 광산 마을 카르논을 오가며 검은 숲 동굴과 카르논 갱도에서 우두머리와 싸웁니다."
+        "text": "밀렌, 하르벤, 카르논에서 시작해 세력의 도시 에르하임, 루멘티아, 브란가르와 항구 도시 로셀, 셀바르, 옛 왕도까지 이어집니다. 검은 숲 동굴, 카르논 갱도, 초대 왕의 무덤에서 우두머리와 싸웁니다."
       }
     ],
     "en": [
       {
         "title": "Combat and quests",
-        "text": "Move freely, choose your own targets and use skills by hand. Turn on auto features for long trips to quest locations or repeated hunting."
+        "text": "Move freely, choose your own targets and use skills by hand. Turn on auto features for long trips to quest locations or repeated hunting. Fill ten item slots with the potions and scrolls you want."
       },
       {
         "title": "Choose your faction",
-        "text": "Take quests for the Royal Army, the Church and the Mercenary Band to earn fame. In Karnon you commit to one faction for good, then rise through its ranks."
+        "text": "Take quests for the Royal Army, the Church and the Mercenary Band to earn fame. In Karnon you commit to one faction for good, then rise through its ranks. Each faction has its own story and ending."
       },
       {
         "title": "Territory battles",
-        "text": "Fight over five posts at the Broken Bridge and the Red Canyon. Capture every post to raise your faction's banner on the kingdom map."
+        "text": "Fight for posts from the Broken Bridge and the Red Canyon to the Burnt Forest and the Old Capital. Battle alongside allied soldiers and capture every post to raise your faction's banner on the kingdom map."
       },
       {
         "title": "Gear and enhancement",
-        "text": "Gear comes in six grades, from Common to Unique. Enhance weapons and armor with scrolls, and choose between longswords and greatswords."
+        "text": "Six grades: Common, Uncommon, Rare, Heroic, Legendary and Mythic. Each type of weapon and armor has its own look and trait, and Mythic weapons carry special effects. Enhance your gear with scrolls."
+      },
+      {
+        "title": "Weapon skills",
+        "text": "The longsword uses Triple Slash, Charge, Guardian Shield, Thrust and Riposte. The greatsword uses Heavy Blow, Whirlwind, War Cry, Charging Slash and Execution. Choose four skills for each weapon."
       },
       {
         "title": "Regions and dungeons",
-        "text": "Travel between the village of Millen, the fountain city of Harben and the mining town of Karnon, and face bosses in the Black Forest Cave and the Karnon Mine."
+        "text": "Start in Millen, Harben and Karnon, then travel to the faction cities of Erheim, Lumentia and Brangar, the port cities of Rosel and Selvar, and the Old Capital. Face bosses in the Black Forest Cave, the Karnon Mine and the Tomb of the First King."
       }
     ]
   },
@@ -69,8 +77,8 @@
     "ko": [
       {
         "file": "img/ss_ko_01.jpg",
-        "alt": "다리 점령전",
-        "desc": "아군 병사와 함께 끊어진 다리의 거점을 두고 싸우는 장면"
+        "alt": "옛 왕도 점령전",
+        "desc": "세 세력이 맞서는 옛 왕도에서 싸우는 장면"
       },
       {
         "file": "img/ss_ko_02.jpg",
@@ -80,12 +88,12 @@
       {
         "file": "img/ss_ko_03.jpg",
         "alt": "던전 우두머리",
-        "desc": "카르논 갱도에서 만난 수정 거인"
+        "desc": "초대 왕의 무덤에서 만난 무덤지기"
       },
       {
         "file": "img/ss_ko_04.jpg",
-        "alt": "붉은 협곡",
-        "desc": "바위 아치 거점을 점령하는 장면"
+        "alt": "불탄 숲 점령전",
+        "desc": "타버린 마을에서 아군과 함께 싸우는 장면"
       },
       {
         "file": "img/ss_ko_05.jpg",
@@ -94,8 +102,8 @@
       },
       {
         "file": "img/ss_ko_06.jpg",
-        "alt": "장비 강화",
-        "desc": "두루마리로 무기와 방어구를 강화하는 화면"
+        "alt": "항구 도시 로셀",
+        "desc": "게이트와 상점이 있는 항구 도시"
       },
       {
         "file": "img/ss_ko_07.jpg",
@@ -104,15 +112,15 @@
       },
       {
         "file": "img/ss_ko_08.jpg",
-        "alt": "도시 하르벤",
-        "desc": "분수와 상점, 게이트가 있는 도시"
+        "alt": "세력의 도시 에르하임",
+        "desc": "게이트와 동상이 있는 도시 광장"
       }
     ],
     "en": [
       {
         "file": "img/ss_en_01.jpg",
-        "alt": "Battle for the bridge",
-        "desc": "Fight over the posts of the Broken Bridge alongside allied soldiers"
+        "alt": "Battle for the Old Capital",
+        "desc": "Three factions clash in the Old Capital"
       },
       {
         "file": "img/ss_en_02.jpg",
@@ -122,12 +130,12 @@
       {
         "file": "img/ss_en_03.jpg",
         "alt": "Dungeon bosses",
-        "desc": "The Crystal Colossus of the Karnon Mine"
+        "desc": "The Warden in the Tomb of the First King"
       },
       {
         "file": "img/ss_en_04.jpg",
-        "alt": "Red Canyon",
-        "desc": "Capturing the Stone Arch"
+        "alt": "Battle for the Burnt Forest",
+        "desc": "Fight alongside allies in a burned village"
       },
       {
         "file": "img/ss_en_05.jpg",
@@ -136,8 +144,8 @@
       },
       {
         "file": "img/ss_en_06.jpg",
-        "alt": "Enhancement",
-        "desc": "Enhance weapons and armor with scrolls"
+        "alt": "Port city of Rosel",
+        "desc": "A port city with a gate and shops"
       },
       {
         "file": "img/ss_en_07.jpg",
@@ -146,8 +154,8 @@
       },
       {
         "file": "img/ss_en_08.jpg",
-        "alt": "City of Harben",
-        "desc": "A city with a fountain, shops and a gate"
+        "alt": "Faction city of Erheim",
+        "desc": "A city square with a statue and a gate"
       }
     ]
   },

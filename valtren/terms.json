@@ -1,6 +1,6 @@
 {
   "effective": "2026-12-29",
-  "updated": "2026-12-29",
+  "updated": "2027-01-01",
   "products": [
     {
       "id": "premium_pack",
@@ -13,9 +13,14 @@
       "en": "Remove Ads"
     },
     {
-      "id": "bag_row_1 ~ bag_row_6",
+      "id": "bag_row_1 ~ bag_row_3",
       "ko": "가방 한 줄 확장",
       "en": "Bag Row Expansion"
+    },
+    {
+      "id": "vault_tab_1, vault_tab_3",
+      "ko": "창고 보관 탭",
+      "en": "Storage Tab"
     }
   ]
 }
